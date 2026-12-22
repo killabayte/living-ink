@@ -12,6 +12,7 @@ RUN uv sync --locked --no-dev --no-cache --no-python-downloads \
 COPY manage.py start.sh ./
 COPY config config
 COPY accounts accounts
+COPY lessons lessons
 COPY templates templates
 
 RUN useradd --uid 10001 --no-create-home reader \

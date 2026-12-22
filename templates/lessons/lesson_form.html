@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{% if lesson %}Edit the lesson{% else %}New lesson{% endif %} · Living Ink{% endblock %}
+{% block content %}
+<h1>{% if lesson %}Edit the lesson{% else %}New lesson{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>Save</button>
+</form>
+{% endblock %}

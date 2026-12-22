@@ -1,6 +1,6 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far only signs a reader in.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons and their key points.
 
 **Write it down, retell it, see what you missed.**
 

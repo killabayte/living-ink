@@ -5,5 +5,6 @@
 !start.sh
 !config
 !accounts
+!lessons
 !templates
 **/__pycache__

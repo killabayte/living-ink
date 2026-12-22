@@ -1,5 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Hello, {{ user.get_username }}</h1>
-<p>There is nothing here yet.</p>
+<p><a href="{% url 'lesson-new' %}">Add a lesson</a></p>
+{% if lesson_list %}
+<h2>Your lessons</h2>
+<ul>
+  {% for lesson in lesson_list %}
+  <li><a href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a><br><small>{{ lesson.get_kind_display }} · {{ lesson.source }}</small></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>A lesson is a chapter of a book, a part of a course or a video. You have none yet.</p>
+{% endif %}
 {% endblock %}

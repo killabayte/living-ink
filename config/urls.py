@@ -1,11 +1,10 @@
 from django.contrib.auth.views import LoginView, LogoutView
-from django.urls import path
-from django.views.generic import TemplateView
+from django.urls import include, path
 
 from accounts.forms import LimitedLoginForm
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="home.html"), name="home"),
+    path("", include("lessons.urls")),
     path(
         "login/",
         LoginView.as_view(
