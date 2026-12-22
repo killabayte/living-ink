@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} · Living Ink{% endblock %}
+{% block content %}
+<h1>{{ lesson.title }}</h1>
+<p>{{ lesson.get_kind_display }} · {{ lesson.source }}</p>
+<h2>Key points</h2>
+{% if lesson.points %}
+<ol>
+  {% for point in lesson.points %}
+  <li>{{ point }}</li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>None yet. Name them when your notes are ready.</p>
+{% endif %}
+<p class="actions"><a href="{% url 'lesson-edit' lesson.pk %}">Edit</a> <a href="{% url 'lesson-delete' lesson.pk %}">Delete</a></p>
+{% endblock %}
