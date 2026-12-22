@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Concept](CONCEPT.md) · [Pilot design](MVP.md)
 
-> **Working analysis · 22 December 2026.** The product direction, pricing and designs are hypotheses for discussion. The product design still needs brainstorming and testing with readers.
+> **Working analysis · 22 December 2026.** The product direction, pricing and designs are hypotheses for discussion. The product design still needs brainstorming and testing with readers. The later [system design](SYSTEM-DESIGN.md) replaces the calendar event in the comparison described here with the same reminders for both groups.
 
 **Recommendation.** Run a small developer pilot before building a subscription service. Actium and Mentorist already offer personalized actions and follow-up. The question worth testing is whether a reader can use one technique repeatedly at work, even after reminders stop. A second question is whether linking practice across books helps the reader choose what to try next.
 

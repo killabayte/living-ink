@@ -1,39 +1,40 @@
 # Developer MVP · Two 14-day practice plans
 
-[Overview](../README.md) · [Reader journey](CONCEPT.md) · [Market research](MARKET-RESEARCH.md)
+[Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Reader journey](CONCEPT.md) · [Market research](MARKET-RESEARCH.md)
 
-> **Draft for design brainstorming.** Both walkthroughs, the interaction flow, dates and success thresholds are provisional. No final UX or implementation has been chosen. See the [open design questions](CONCEPT.md#design-questions-for-the-next-session).
+> **Draft for design brainstorming.** Both walkthroughs, the screens and the success thresholds are provisional. This page covers the engineering routine from a book, for invited readers and the pilot. The owner's own first run uses a course and is described in the [system design](SYSTEM-DESIGN.md), which also settles the implementation, the date rules and what counts as practice. See also the [open design questions](CONCEPT.md#design-questions-for-the-next-session).
 
-**Decision to make** — Does guided practice lead more readers to use one idea repeatedly than their own note and a calendar reminder? All sample sizes, prices, intervals and thresholds below are proposals. This is a plan for a future trial.
+**Decision to make** — Does guided practice lead more readers to use one idea repeatedly than their own note and the same scheduled reminders? All sample sizes, prices, intervals and thresholds below are proposals. This is a plan for a future trial.
 
 ## Smallest usable version
 
 Start with a developer who wants to catch assumptions before shipping a change. The first pilot uses [The Pragmatic Programmer](#the-pragmatic-programmer). [A Dog Called Money](#a-dog-called-money) shows how the same developer could practice a personal routine outside work in a separate program. Test the second design independently. Keep its results out of the engineering scorecard.
 
-Use one original exercise template for each walkthrough. A facilitator can prepare the first plans with permission. The reader approves every practice prompt. For the rehearsal, a form and a calendar event are enough.
+Use one original exercise template for each walkthrough. A facilitator can prepare the first plans with permission. The reader approves every practice prompt. The rehearsal needs no reminders.
 
 | Step | Proposed behavior |
 | --- | --- |
-| Account and goal | Register, set a time zone and enter a book title, reading stage, original note, goal, likely cue, available days and time budget. Allow one active challenge. |
-| Plan and calendar | Preview and edit a recall question, answer key and small action. Schedule local practice events. Move, skip or pause an event. Offer one optional reminder per chosen day with neutral text. |
-| Today's card | Request an answer before revealing the key. Start reviews on days 1, 3 and 7. A partial or missed answer adds a retry on the next available day through day 13. Merge duplicates and never stack missed cards. |
-| Practice log | Offer **Tried**, **No opportunity** and **Skipped**. A tried action needs a date, context, action and observed result to count. The reader can report an unexpected outcome. |
+| Account and goal | Sign in to an account the operator created, set a time zone and enter a book title, reading stage, original note, goal, likely cue, available days and time budget. Allow one active challenge. |
+| Plan and calendar | Preview and edit a recall question, answer key and small action. Schedule local practice events. In the MVP, move, skip or pause an event. In the pilot, offer both groups one optional reminder per chosen day with neutral text. |
+| Today's card | Request an answer before revealing the key. Start reviews on days 1, 3 and 7. A partial or missed answer adds a retry on the next available day through day 13. Merge duplicates and never stack missed cards. The [date rules](SYSTEM-DESIGN.md#date-rules) are exact. |
+| Practice log | Offer **Tried**, **No opportunity** and **Skipped**. An engineering entry needs a date, a real situation, a boundary case, a prediction made before checking and the observed result to count. The reader can report an unexpected outcome. |
 | Progress | Show a [one-skill view](CONCEPT.md#skill-map) with the source note, recall attempts, distinct practice days, missed opportunities and the next event. Allow corrections, export and deletion. |
 
 Test the flow once across a missed day and a time-zone change. A rescheduled event must leave prior attempts intact and produce at most one reminder. Deletion must cancel future events.
 
 **Outside this version** — a book catalog, full-text ingestion, generated summaries, open-ended coaching, native apps, two-way calendar sync, repository access, financial integrations, social challenges, leaderboards, a cross-book graph, automatic skill matching and automated billing.
 
-### A possible two-week build
+### Build order
 
-Time-box a first prototype to two weeks after interviews and a paper rehearsal. This is a planning estimate. The 14 days of practice start separately for each participant.
+The owner's [proof of concept](SYSTEM-DESIGN.md#what-we-build-first) comes first and does not wait for the interviews. It builds the parts below that a course and a book share. The 14 days of practice start separately for each participant.
 
-| When | Deliverable | How to check it |
+| Stage | Deliverable | How to check it |
 | --- | --- | --- |
-| Week 1 | Onboarding, a reader-approved task, an editable card and a calendar with one active challenge | Walk through both examples. Changing the cue should move the next event without losing the original note. |
-| Week 2 | Spaced review, a private diary, a single skill history and the reminder-only comparison path | Replay a missed day, a retry, an edited attempt and the end of day 14. Check that the diary counts one day once, both groups get the same assessment and practice reminders stop. |
+| Proof of concept | Approved questions and tasks, a two-week calendar, spaced review, a private diary and a history for each item | Replay a missed day, a retry, an edited entry and the end of day 14, also for a book challenge with one item. The diary counts one day once, and prompts stop. |
+| MVP | Movable events, changes to the cue, export, deletion and a privacy notice | Changing the cue keeps the original note and past attempts. Five readers try the flow. |
+| Pilot | The comparison path, optional reminders, assessments and blind scoring | Both groups get the same diary, assessment and reminders. |
 
-Keep adaptation simple. If a reader struggles with recall, repeat the card sooner. If they recall it but miss the moment, change the cue. After two successful attempts in the same context, offer the reader a different setting. Let them decline or reschedule.
+A partial or missed recall brings the card back sooner. In the MVP, readers can change the cue or reduce the action themselves. Offering a different setting after repeated use is a possible pilot intervention. The proof of concept and MVP do not classify contexts or recommend new exercises automatically.
 
 ## The Pragmatic Programmer
 
@@ -102,23 +103,25 @@ For this separate test, record opportunity days, including days when the cue was
 - When a reader remembers a card but misses the real moment, should the next step change the cue, reduce the task or let them pause?
 - Can readers tell when a skill entry came from a rehearsal, a prompted attempt or independent use?
 
-Try both workflows with paper sketches before settling the [interaction design](CONCEPT.md#design-questions-for-the-next-session). The comparison below tests the engineering routine only.
+Try the engineering workflow with paper sketches before the rehearsal. See the [interaction questions](CONCEPT.md#design-questions-for-the-next-session). The comparison below tests the engineering routine only.
 
 ## Validate the developer pilot in stages
 
-1. **Interview 10 developers who read practical nonfiction.** Ask for the last idea they tried to apply, the moment they missed and what they did with their notes. Proceed to a pilot if at least six describe a concrete missed opportunity in the past month and at least five agree to try the workflow. Otherwise revisit the audience.
+1. **Interview 10 developers who read practical nonfiction.** Ask for the last idea they tried to apply, the moment they missed and what they did with their notes. Run the interviews while the proof of concept is being built, and walk through the flow on paper once. Record a positive interview result if at least six describe a concrete missed opportunity in the past month and at least five agree to try the workflow. Otherwise revisit the audience.
 2. **Rehearse with five readers.** Have each pick a cue, predict a result and schedule a check without coaching. Aim for four to do so in five minutes. Fix unclear tasks before recruiting a fresh pilot cohort.
 3. **Run a directional comparison.** Enroll 30 adult engineers who expect at least three relevant work opportunities per week and do not already use the routine consistently. Record the previous week's frequency. Randomly assign 15 per group, balancing prior use where possible.
 4. **Follow up with both groups.** Collect the same short diary and assessments. Ask participants who stopped what got in the way. Complete the day-30 assessment before showing the cross-book map or offering a paid challenge.
 
 ### Fair comparison
 
-Both groups choose their own note about checking assumptions, define the same target behavior and select a reminder schedule on day 0. Day 1 is the next local calendar day. Freeze the enrollment time zone for analysis.
+Both groups choose their own note about checking assumptions, define the same target behavior and select a reminder schedule on day 0, the date of enrollment and assignment. Record baseline use before assignment. Day 1 is the next local calendar day. Schedule enrollment so that day 1 is an available day for the participant. A late approval of the plan does not move day 0. Freeze the enrollment time zone for analysis.
 
 - **Guided group** receives recall cards, an editable action at the chosen cue and feedback on what to try next.
-- **Comparison group** receives its own note and a recurring calendar event at the same chosen cadence. It receives no guided cards or task adaptation.
+- **Comparison group** receives its own note and the same in-app calendar. It receives no guided cards or task adaptation.
 
-Give both groups an identical private diary. Count reports from this diary for both groups. A guided practice entry goes into that same diary once. Neither opening a reminder nor answering a card qualifies as practice. Collect a neutral diary check on days 7 and 14. Stop all practice prompts after day 14. On day 30, ask about use during days 15–29 before showing any hint.
+Both groups can choose the same neutral email reminders at the same cadence. The pilot therefore tests what guidance adds to a note with reminders. It does not test one reminder channel against another.
+
+Give both groups an identical private diary. Count reports from this diary for both groups. A guided practice entry goes into that same diary once. Neither opening a reminder nor answering a card qualifies as practice. Collect a neutral diary check on days 7 and 14. Stop all practice prompts at the start of day 14. A real use on day 14 still counts. On day 30, ask about use during days 15–29 before showing any hint.
 
 ### What counts
 
