@@ -6,6 +6,7 @@ from django.urls import reverse
 
 MIN_POINTS = 3
 MAX_POINTS = 12
+MAX_PAGES = 10
 
 
 class Lesson(models.Model):
@@ -44,3 +45,20 @@ class Lesson(models.Model):
     @property
     def points(self) -> list[str]:
         return self.key_points.splitlines()
+
+
+class NotePage(models.Model):
+    """A photographed page of the reader's handwritten notes."""
+
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="pages")
+    # A JPEG made by lessons.photos, kept here so that one backup covers everything.
+    image = models.BinaryField()
+
+    class Meta:
+        ordering = ["pk"]
+
+    def __str__(self) -> str:
+        return f"Page {self.pk}"
+
+    def get_absolute_url(self) -> str:
+        return reverse("page", args=[self.pk])

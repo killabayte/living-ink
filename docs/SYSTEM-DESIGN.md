@@ -29,10 +29,10 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 
 | Area | Decision | Reconsider when |
 | --- | --- | --- |
-| Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. No JavaScript build. | A screen that readers need cannot work as a form |
+| Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos and displays them when opened. No JavaScript build. | A screen that readers need cannot work as a form |
 | Accounts | Django's standard user model. The operator creates accounts by hand. No public sign-up. | Creating accounts by hand becomes a burden |
 | Database | SQLite in WAL mode on the server's volume, with short write transactions. | Measured lock contention, or a second Machine |
-| Hosting | Fly.io in Frankfurt: one always-on Machine with 512 MB, a 1 GB volume and a neutral `*.fly.dev` address. About US$4.50 a month at the prices of 22 December 2026. | Readers need more uptime than one Machine gives |
+| Hosting | Fly.io in Frankfurt with one always-on shared-cpu-1x Machine, 256 MB of memory, one Gunicorn worker with two threads, a 1 GB volume and a neutral `*.fly.dev` address. About US$2.70 per 30 days for the Machine and volume at the prices of 22 December 2026. | Measured memory use exceeds the budget below or readers need more uptime than one Machine gives |
 | Deployment | One Docker image, deployed by hand from a commit that passed the checks. Migrations run when the container starts, because Fly's release command cannot see the volume. | Deploying by hand slows the work down |
 | Checks | One GitHub Actions workflow: Ruff, pytest, image build and a smoke test of the container. Dependencies are locked with uv. | |
 | Voice | The dictation built into the reader's phone or computer, in an ordinary text field. The application receives text and never audio. | At least two of three real retellings are abandoned or need heavy correction |
@@ -42,11 +42,19 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 
 **Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A self-managed server costs about the same as Fly.io and adds the operating system to look after.
 
+## Light by design
+
+- Memory. One 256 MB Machine. Keep peak memory for the whole application, including the Gunicorn master, below 192 MiB during 20 consecutive full-size uploads with two requests in flight.
+- Notes. Aim for 300 KB or less per photographed handwritten page. Enforce 2 MB per stored page and ten pages per lesson. Load photos only when opened.
+- Pages. Keep a cold page load within 50 KB transferred for HTML, CSS and JavaScript combined, excluding reader content. Use system fonts.
+- Dependencies. Use no client libraries, JavaScript build or additional services. Pillow is the only new runtime dependency for photos. Justify any further dependency by a measured need.
+- Cost. Keep hosting within US$3 per 30 days at ordinary single-reader use, including storage and traffic, before credits and taxes. Revisit this rule before exceeding any budget.
+
 ## Notes
 
 The application asks the reader to write by hand, on paper. The reader photographs each page and adds it to the lesson, up to ten pages. Pages can be added and removed at any time, so the notes grow with every pass through the material.
 
-Accept JPEG or PNG up to 10 MB and 30 million pixels, which covers the 24-megapixel photos that recent iPhones take by default. Check the actual image format and dimensions before fully decoding it. Apply the orientation, reduce the long side to at most 2,000 pixels without enlarging smaller images, and re-encode without metadata. Store only the processed image in the database, so one backup and one deletion cover everything. Serve it through an authenticated owner-only endpoint with `Cache-Control: private, no-store`.
+Add one photo at a time, up to ten per lesson. The reader's browser prepares an image it can read, up to 10 MB and 30 million pixels. This includes JPEG, PNG and, where supported, HEIC/HEIF. A small script applies the orientation, reduces the long side to at most 2,000 pixels without enlarging the image, and submits only a JPEG of at most 2 MB through an ordinary form. If preparation fails, explain how to try again and send nothing. The server accepts one JPEG of at most 2 MB, checks its actual format and dimensions before fully decoding it, and refuses either side over 2,000 pixels. Apply any remaining orientation and re-encode the pixels without source metadata. Store only the resulting JPEG, at most 2 MB, in the database, so one backup and one deletion cover everything. Serve it only to the authenticated owner of the lesson with `Content-Type: image/jpeg`, `Cache-Control: private, no-store` and `X-Content-Type-Options: nosniff`.
 
 We do not promise that writing by hand works better than typing. Repeated studies of note-taking found small and unreliable differences.
 
@@ -91,7 +99,7 @@ Two scores of one lesson can be compared only when the key points were the same.
 | Record | Holds |
 | --- | --- |
 | `Lesson` | Owner, source kind (book, course or video), source title, title of the chapter or lesson, current key points |
-| `NotePage` | Lesson, processed image, time added |
+| `NotePage` | Lesson, processed image |
 | `Retelling` | Lesson, text, time submitted, a frozen copy of the key points, one label per point |
 
 There are no tables for books, courses, audio, schedules or scores. The score is computed from the labels.

@@ -1,0 +1,80 @@
+<p id="no-photos">Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson.</p>
+<form id="add-page" method="post" enctype="multipart/form-data" hidden>
+  {% csrf_token %}
+  <label for="original">Photo of a page</label>
+  {# It has no name, so the browser never sends the original file. #}
+  <input type="file" id="original" accept="image/*">
+  <p id="photo-status" role="status"></p>
+  <button disabled>Add the page</button>
+</form>
+<script>
+{
+  const form = document.getElementById("add-page");
+  const original = document.getElementById("original");
+  const status = document.getElementById("photo-status");
+  const button = form.querySelector("button");
+  let page = null;
+
+  class Refused extends Error {}
+
+  async function open(file) {
+    const photo = new Image();
+    photo.src = URL.createObjectURL(file);
+    try {
+      await new Promise((done, fail) => { photo.onload = done; photo.onerror = fail; });
+    } catch {
+      throw new Refused("This browser cannot open the photo. Save it as a JPEG and try again.");
+    } finally {
+      URL.revokeObjectURL(photo.src);
+    }
+    return photo;
+  }
+
+  // Turn the photo upright and make it small here, so that little is sent and stored.
+  async function prepare(file) {
+    const tooLarge = new Refused("Choose a photo up to 10 MB and 30 megapixels.");
+    if (file.size > 10e6) throw tooLarge;
+    const photo = await open(file);
+    const [width, height] = [photo.naturalWidth, photo.naturalHeight];
+    if (width * height > 30e6) throw tooLarge;
+    const scale = Math.min(1, 2000 / Math.max(width, height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const pen = canvas.getContext("2d");
+    pen.imageSmoothingQuality = "high";
+    pen.fillStyle = "white";
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.drawImage(photo, 0, 0, canvas.width, canvas.height);
+    const jpeg = await new Promise(done => canvas.toBlob(done, "image/jpeg", 0.85));
+    if (jpeg?.type !== "image/jpeg" || jpeg.size > 2e6) throw new Error();
+    return jpeg;
+  }
+
+  original.addEventListener("change", async () => {
+    page = null;
+    button.disabled = true;
+    if (!original.files.length) return;
+    status.textContent = "Preparing photo…";
+    original.disabled = true;
+    try {
+      page = await prepare(original.files[0]);
+      button.disabled = false;
+      status.textContent = "";
+    } catch (error) {
+      original.value = "";
+      status.textContent = error instanceof Refused ? error.message
+        : "Could not prepare this photo. Try a smaller photo or export it as a JPEG.";
+    }
+    original.disabled = false;
+  });
+
+  form.addEventListener("formdata", event => event.formData.set("photo", page, "page.jpg"));
+  form.addEventListener("submit", () => { button.disabled = true; });
+
+  if ("FormDataEvent" in window) {
+    document.getElementById("no-photos").hidden = true;
+    form.hidden = false;
+  }
+}
+</script>
