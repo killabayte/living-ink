@@ -1,14 +1,14 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The product idea, the skill map and the practice plans still need testing with readers. The application so far only signs a reader in.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far only signs a reader in.
 
-**Tell Living Ink what you remember, discover what you missed, and practise the parts worth keeping.**
+**Write it down, retell it, see what you missed.**
 
-Living Ink is a proposed SaaS for people who learn from books, courses and videos. After a chapter or a lesson, the reader retells it from memory, by voice or by typing, and sees which key points are missing or wrong. Up to three of them become short quiz questions for the next two weeks. A private diary records where the reader tried the idea and what happened.
+Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader makes notes by hand, photographs them, and names the key points. Then they retell the chapter or lesson from memory, by voice or by typing, and see which points came back, which are missing and which conflict with their notes. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
 
 *A line to test with readers* — “Turn what you read into who you become.”
 
-## Two ways to try the idea
+## Earlier ideas for applying a book
 
 | Book | A moment in a developer's day | A question to revisit a month later |
 | --- | --- | --- |
@@ -19,11 +19,12 @@ A proposed [skill map](docs/CONCEPT.md#skill-map) brings examples from different
 
 ## First decision
 
-First build a small private application that the project owner uses with one lesson of a Kubernetes course. Interviews with developers run in parallel. After the owner's run, a positive interview result lets five readers try one engineering routine from a book. The two tracks are evaluated separately. Only after that, compare 14 days of guided practice with a personal note and the same scheduled reminders, and check on day 30 whether the routine continued. The second book remains a separate design exercise.
+The first version has notes and retelling only, and the project owner is its only reader. They use it for two weeks with real lessons and then choose the next step. The quiz, the practice exercises and the pilot with other readers are on hold.
 
 | Document | What to review |
 | --- | --- |
-| [System design](docs/SYSTEM-DESIGN.md) | What is built first, on which components, where it runs, and the exact rules for dates, evidence and privacy |
+| [System design](docs/SYSTEM-DESIGN.md) | What the first version does, on which components, where it runs, and the rules for the score and privacy |
+| [Later](docs/LATER.md) | Rules worked out for the quiz, practice and automatic assessment, on hold |
 | [Concept and skill map](docs/CONCEPT.md) | How several books can support one skill, how readers choose the next exercise and [what to brainstorm](docs/CONCEPT.md#design-questions-for-the-next-session) |
 | [MVP and pilot](docs/MVP.md) | Two worked schedules, sample cards, evidence of practice, the comparison group and decision thresholds |
 | [Market research](docs/MARKET-RESEARCH.md) | Nine alternatives, possible differentiation, pricing hypotheses and reasons to stop or continue |
