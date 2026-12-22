@@ -2,20 +2,59 @@
 
 [Overview](../README.md) · [Concept](CONCEPT.md) · [Pilot design](MVP.md)
 
-**Desk review · 22 December 2026.** This is a snapshot of first-party product descriptions, developer listings and original studies. No app testing, interviews or sales data are included. Prices can change. Feature claims describe what providers advertise. A missing mention on a page tells us little about the rest of the product.
+> **Working analysis · 22 December 2026.** The product direction, pricing and designs are hypotheses for discussion. The product design still needs brainstorming and testing with readers.
+
+**Recommendation.** Run a small developer pilot before building a subscription service. Actium and Mentorist already offer personalized actions and follow-up. The question worth testing is whether a reader can use one technique repeatedly at work, even after reminders stop. A second question is whether linking practice across books helps the reader choose what to try next.
 
 ## What readers can already choose
 
-| Alternative | Documented offer | Implication for Living Ink |
-| --- | --- | --- |
-| [Actium](https://apps.apple.com/us/app/actium-self-growth-from-books/id6760178039) | Tailors book-based tasks to personal circumstances. Supports notes, mentor responses, daily practices and reminders. Offers free access and paid plans. | The closest overlap in this sample. Personalized tasks and reflection alone give readers little reason to switch. |
-| [Book2Action](https://apps.apple.com/us/app/book2action/id6772409859) | Generates a seven-day plan with chapter-linked tasks and can add steps to the iPhone calendar. | A schedule is already available. Test whether readers still use the idea when the schedule ends. |
-| [Pact](https://play.google.com/store/apps/details?id=com.developed_by_max.pact_android) | Connects reading notes and reflections to one active, time-bound commitment. | Focusing on one change is an existing pattern. Make the action and its outcome easy to describe. |
-| [Readwise Mastery](https://docs.readwise.io/highlights/guides/mastery) and [review scheduling](https://docs.readwise.io/highlights/docs/faqs/reviewing-highlights) | Turns highlights into question-and-answer or fill-in-the-blank cards and schedules review using estimated recall. | Readers with an established review habit may only want help choosing where to apply a card. |
-| [Shortform](https://www.shortform.com/summaries) | Includes practical exercises alongside its book guides. | Readers can already get guided activities without writing their own notes. Measure how much setup time our approach costs. |
-| [Nugget](https://nugget.coach/) | Offers games and interactive scenarios to rehearse ideas from books. | A good simulation can be useful. Track real-world attempts separately from scenario performance. |
+This desk review uses provider websites, developer listings and original studies. The middle column summarizes advertised features. The last column gives our interpretation. We have no hands-on product tests, interviews, competitor retention figures or sales data. An omitted feature on a product page may still exist in the product.
 
-**Commercial context.** The [Readwise pricing page](https://readwise.io/pricing) displayed US$9.99 per month billed annually for Full Readwise, including reading and highlight tools. Actium lists monthly and annual subscriptions. These facts show how adjacent products are packaged. They cannot establish willingness to pay for a narrower challenge.
+### Direct alternatives
+
+| Product | What the provider describes | Implication for Living Ink |
+| --- | --- | --- |
+| [Actium](https://apps.apple.com/us/app/actium-self-growth-from-books/id6760178039) | Pick a book, answer questions about your situation, try daily tasks and receive mentor responses to your notes. Selected tasks can become recurring practices. | Closest match to the proposed reader journey. Ask a reader to compare a task based on their own work situation with one suggested from a book. |
+| [Mentorist](https://www.mentorist.app/) | A mentor draws on a stated catalog of over 700 books, adapts a daily action to the reader's time and follows up on commitments. | Coaching, personalization and short tasks already exist. Test whether engineers value practice tied to the next specific change they make. |
+| [Book2Action](https://apps.apple.com/us/app/book2action/id6772409859) | Turns a title into a seven-day plan and offers calendar events for individual steps. | A schedule is easy to substitute. Check what happens when the schedule ends. |
+| [Pact](https://play.google.com/store/apps/details?id=com.developed_by_max.pact_android) | Connects reading notes and reflections to one active, time-bound commitment. | A single goal already has precedent. Test whether recording a prediction and its outcome helps on the next attempt. |
+
+### Adjacent alternatives
+
+| Product | What the provider describes | Implication for Living Ink |
+| --- | --- | --- |
+| [Readwise Mastery](https://docs.readwise.io/highlights/guides/mastery) and [review scheduling](https://docs.readwise.io/highlights/docs/faqs/reviewing-highlights) | Converts highlights into recall cards and schedules spaced reviews. | Readers with a review routine may prefer to keep it. Ask if they would add a practical task to one existing card. |
+| [Shortform](https://www.shortform.com/summaries) | Includes exercises in its book guides. | Measure the effort of writing a note. Prepared exercises can be faster to start. |
+| [Nugget](https://nugget.coach/) | Offers games, interactive role-play and a commitment to try an idea. | Score a simulated case separately from the reader's next real attempt. |
+| [Smart Reading](https://smartreading.ru/bots) | Describes Russian-language Telegram coaching programs with short exercises on topics including planning and emotional skills. | A conversational pilot can test the workflow before a dedicated app exists. |
+| [roadmap.sh](https://roadmap.sh/about/) and [its team tools](https://roadmap.sh/teams) | Provides developer learning paths, progress tracking and team skill gap analysis. | A map alone is familiar. Test whether past examples from several books help a developer decide what to practice next. |
+
+The cheapest alternative in the pilot is a reader's own note and a calendar event. A general-purpose assistant could also draft a plan. Interview readers about the tools they already use and the last time a plan led to action.
+
+## Where Living Ink might earn a place
+
+| Hypothesis | Test | What would weaken the case |
+| --- | --- | --- |
+| A reader can turn a personal note from a book outside a prepared catalog into a useful action. | Ask five developers to choose a cue, predict a result and schedule a check without coaching. | They need someone to rewrite most tasks or cannot get started in five minutes. |
+| Practice at a recurring work moment carries over after prompts stop. | Compare guided practice against a note and calendar event on days 14 and 30. | Both groups report similar repeated use, or a difference disappears once prompts end. |
+| A [skill map](CONCEPT.md#skill-map) can make a second book more useful. | After follow-up, compare a skill view and a book list using identical notes. Ask readers to find a prior attempt and pick the next exercise. | The list works as well, or readers confuse the number of books with competence. |
+
+These are possible advantages to investigate. This review cannot establish uniqueness, market size or product–market fit.
+
+## Pricing hypotheses
+
+The [Readwise pricing page](https://readwise.io/pricing) displayed US$9.99 per month billed annually for Full Readwise. [Actium](https://apps.apple.com/us/app/actium-self-growth-from-books/id6760178039) lists a free tier and monthly and annual subscriptions. These products bundle different services. Their offers tell us little about demand for a single practice program.
+
+**First test.** Reading may be episodic. Offer one free program and then a second facilitated challenge for **US$9 once** after the day-30 assessment. Track actual purchases, refunds and preparation time. If readers keep returning with new goals, explore recurring plans.
+
+| Later idea | Illustrative offer | Evidence needed first |
+| --- | --- | --- |
+| Free | One active program | Readers can start and try an action independently. |
+| Pro · US$9 per month | Practice across books, a skill history and additional programs | Readers return for another skill within a month. |
+| Pro Plus · US$19 per month | Optional coaching and workflow integrations | A manual test shows that timely feedback changes what people do. |
+| Teams · price open | Shared practice templates and opt-in group learning | A team wants a pilot and individuals can keep their notes private. |
+
+These prices are proposals. The [pilot](MVP.md#payment-experiment) tests only the one-time offer.
 
 ## What research supports
 
@@ -24,19 +63,11 @@
 
 Both studies concern memory. Applying a skill at work, maintaining a habit and buying a subscription each require separate evidence.
 
-## Hypotheses worth testing
-
-1. **Audience.** Engineers with recurring opportunities can describe a specific change they meant to make after reading. Ask about their last real attempt before showing any design.
-2. **Added value.** A self-written note, an unaided recall prompt and a small action at a familiar moment may produce more repeated use than a note plus a calendar event. A do-it-yourself reminder is the practical baseline. If it performs equally well, a new product has a weak case.
-3. **Demand.** Reading may be episodic. Test a US$9 second challenge after a free first one. Consider a subscription only if readers return with another goal and the delivery cost allows it.
-
-**Recommendation.** Run the [small comparison](MVP.md) before investing in content. The strongest question is whether readers can give concrete examples of using the routine across weeks and after prompts stop. This scan gives no defensible estimate of market size, competitor retention or unmet demand.
-
 ## Project name
 
 | Candidate | Preliminary screen | Decision |
 | --- | --- | --- |
-| Living Ink | [Living Ink Technologies](https://www.livingink.co/about) uses the English name in printing. The [living-ink](https://github.com/blendi-remade/living-ink) repository name also appears under other GitHub accounts. | Selected as the English rendering of the project name. The proposed repository slug is `living-ink`. |
+| Living Ink | [Living Ink Technologies](https://www.livingink.co/about) uses the English name in printing. The [living-ink](https://github.com/blendi-remade/living-ink) repository name also appears under other GitHub accounts. | Selected as the English rendering of the project name. The repository slug is `living-ink`. |
 | FolioCue | An existing [FolioCue app](https://apps.apple.com/pl/app/foliocue/id6811365617) turns images into events and reminders. | Drop because the name and calendar context overlap. |
 | ChapterCue | [Dashledge](https://dashledge.com/plugins/audiobookshelf) already uses it for an audiobook widget. | Drop because both relate to books. |
 | MarginCue | [MarginCue](https://margincue.com/) is used by a restaurant software product. | Drop because of the identical software name. |

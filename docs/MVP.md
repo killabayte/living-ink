@@ -1,31 +1,115 @@
-# A 14-day practice challenge
+# Developer MVP · Two 14-day practice plans
 
 [Overview](../README.md) · [Reader journey](CONCEPT.md) · [Market research](MARKET-RESEARCH.md)
+
+> **Draft for design brainstorming.** Both walkthroughs, the interaction flow, dates and success thresholds are provisional. No final UX or implementation has been chosen. See the [open design questions](CONCEPT.md#design-questions-for-the-next-session).
 
 **Decision to make** — Does guided practice lead more readers to use one idea repeatedly than their own note and a calendar reminder? All sample sizes, prices, intervals and thresholds below are proposals. This is a plan for a future trial.
 
 ## Smallest usable version
 
-A private web prototype can use one hand-written exercise template. A facilitator can prepare the first plans with permission. The reader approves every practice prompt. Choosing a technology stack can wait.
+Start with a developer who wants to catch assumptions before shipping a change. The first pilot uses [The Pragmatic Programmer](#the-pragmatic-programmer). [A Dog Called Money](#a-dog-called-money) shows how the same developer could practice a personal routine outside work in a separate program. Test the second design independently. Keep its results out of the engineering scorecard.
 
-| Surface | Required behavior |
+Use one original exercise template for each walkthrough. A facilitator can prepare the first plans with permission. The reader approves every practice prompt. For the rehearsal, a form and a calendar event are enough.
+
+| Step | Proposed behavior |
 | --- | --- |
 | Account and goal | Register, set a time zone and enter a book title, reading stage, original note, goal, likely cue, available days and time budget. Allow one active challenge. |
 | Plan and calendar | Preview and edit a recall question, answer key and small action. Schedule local practice events. Move, skip or pause an event. Offer one optional reminder per chosen day with neutral text. |
 | Today's card | Request an answer before revealing the key. Start reviews on days 1, 3 and 7. A partial or missed answer adds a retry on the next available day through day 13. Merge duplicates and never stack missed cards. |
 | Practice log | Offer **Tried**, **No opportunity** and **Skipped**. A tried action needs a date, context, action and observed result to count. The reader can report an unexpected outcome. |
-| Progress | Display recall attempts, distinct practice days, missed opportunities and the next event separately. Allow export and deletion. |
+| Progress | Show a [one-skill view](CONCEPT.md#skill-map) with the source note, recall attempts, distinct practice days, missed opportunities and the next event. Allow corrections, export and deletion. |
 
 Test the flow once across a missed day and a time-zone change. A rescheduled event must leave prior attempts intact and produce at most one reminder. Deletion must cancel future events.
 
-**Outside this version** — a book catalog, full-text ingestion, generated summaries, open-ended coaching, native apps, two-way calendar sync, repository access, financial integrations, social challenges, leaderboards and automated billing.
+**Outside this version** — a book catalog, full-text ingestion, generated summaries, open-ended coaching, native apps, two-way calendar sync, repository access, financial integrations, social challenges, leaderboards, a cross-book graph, automatic skill matching and automated billing.
 
-## Validate in stages
+### A possible two-week build
 
-1. **Interview 10 readers.** Ask for the last idea they tried to apply, the moment they missed and what they did with their notes. Proceed to a pilot if at least six describe a concrete missed opportunity in the past month and at least five agree to try the workflow. Otherwise revisit the audience.
-2. **Rehearse with five readers.** Have each turn a note into a scheduled task without coaching. Aim for four to do so in five minutes. Fix unclear tasks before recruiting a fresh pilot cohort.
+Time-box a first prototype to two weeks after interviews and a paper rehearsal. This is a planning estimate. The 14 days of practice start separately for each participant.
+
+| When | Deliverable | How to check it |
+| --- | --- | --- |
+| Week 1 | Onboarding, a reader-approved task, an editable card and a calendar with one active challenge | Walk through both examples. Changing the cue should move the next event without losing the original note. |
+| Week 2 | Spaced review, a private diary, a single skill history and the reminder-only comparison path | Replay a missed day, a retry, an edited attempt and the end of day 14. Check that the diary counts one day once, both groups get the same assessment and practice reminders stop. |
+
+Keep adaptation simple. If a reader struggles with recall, repeat the card sooner. If they recall it but miss the moment, change the cue. After two successful attempts in the same context, offer the reader a different setting. Let them decline or reschedule.
+
+## The Pragmatic Programmer
+
+**Developer pilot.** A developer is halfway through [*The Pragmatic Programmer*](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) by David Thomas and Andrew Hunt. They are about to simplify two functions that enforce the same limit. Their private note reads “I assume the two rules agree. I want to test the edge before I change either one.”
+
+**Target skill** · Predict what will happen at a boundary, run a check and compare the observed result with the prediction. The developer chooses a five-minute workday slot before their first local check. The calendar title can simply be “Practice”.
+
+**Example card**
+
+- **Front** — Two functions accept values up to a limit. What could reveal a difference between them?
+- **Back, after an attempt** — Pick the limit itself. State what each function should do at that value, then run each check and compare. A wrong prediction can reveal a useful difference.
+
+The schedule illustrates one possible path. Move practice to the next suitable work item if the opportunity does not arise.
+
+| Day | What the developer does | What Living Ink records or asks |
+| --- | --- | --- |
+| 0 | Choose **Still reading**, save the note, set the cue and approve the plan. | Ask how often the developer used this routine last week. |
+| 1 | Answer the card from memory. Rehearse on an invented example. | Reveal the key. Record recall separately from workplace use. |
+| 2 | Find a real change, such as the two similar rules. Write a prediction before running the first check. | Ask what actually happened and whether the two results agreed. |
+| 3 | Recall the routine again. If the behavior is understood and a refactor is appropriate, make a small change and repeat the check. | Record a new attempt only if the reader made and tested a prediction that day. |
+| 4–6 | Apply the routine to another change, such as an empty collection or a limit of zero. | If no change is available, move the event. If the task is too broad, narrow it to one input. |
+| 7 | Attempt the recall card and review the first week's diary. | Ask which cue worked. Show distinct practice days alongside missed opportunities. |
+| 8–10 | Try a different context, such as a code review. Predict an outcome before inspecting a test or running an authorized local check. | Ask how the outcome was checked. Record an untested suggestion as a rehearsal. |
+| 11–13 | Try again on a different work item with fewer hints. | Ask whether the reader initiated the check before seeing a prompt. |
+| 14 | Recall the routine and solve a fresh case before opening any notes. | Score memory and use in an unfamiliar case separately. End practice prompts. |
+| 15–29 | Continue normal work. The diary remains available without reminders. | Send no exercises or practice notifications. |
+| 30 | Describe any use since day 14 before seeing a hint. | Ask for dates, context and outcomes. Offer a private review of the skill history. |
+
+**Example private entry** · Day 2, local change. “I expected both rules to accept the exact limit. One rejected it. I checked the intended behavior before combining them.” The service needs no branch name, diff, test output, customer data or access to a repository.
+
+## A Dog Called Money
+
+**Separate design exercise.** The same adult developer has finished Bodo Schäfer's [*A Dog Called Money*](https://www.jaicobooks.com/shop/business/personal-finance/a-dog-called-money/). A promotion sometimes takes them straight to checkout. Their note reads “I want to notice what drew me here before I decide.”
+
+**Target skill** · Pause at an ordinary decision point, identify the cue and recall whether the decision was planned. The reader chooses a private check-in after the event. A fictional rehearsal is always available. The exercise never requires a purchase, a change in spending or disclosure of a decision.
+
+**Example card**
+
+- **Front** — An app you use at home displays a limited-time upgrade. What two things could you notice before deciding?
+- **Back, after an attempt** — Name the cue that caught your attention and whether you had already planned to consider the upgrade. Either answer is valid.
+
+| Day | What the reader does | What Living Ink records or asks |
+| --- | --- | --- |
+| 0 | Choose **Finished**, reconstruct the idea in their own words and select a familiar cue. | Preview a neutral calendar event. Give the reader the option to disable notifications. |
+| 1 | Answer the card and rehearse a fictional example. | Record recall only. Hide the answer until the reader tries. |
+| 2–3 | At the next naturally occurring decision, try a short pause. Recall the card again on day 3. | Ask for a date, a broad cue category, whether the reader paused and whether the decision was planned. |
+| 4–6 | If the cue was easy to miss, choose an earlier moment, such as opening a checkout screen. | Let the reader mark **No opportunity**. Never suggest making a purchase to create one. |
+| 7 | Recall the routine, then look back at the week. | Ask where a pause felt easiest. Show opportunities and actual pauses separately. |
+| 8–10 | Try the same pause in a different setting, such as a routine renewal notice, if one appears. | Ask whether the reader noticed the cue in time. Keep the outcome private. |
+| 11–13 | Try recognizing the cue before opening the card. | Record whether a reminder was involved. Offer a fictional exercise when there was no opportunity. |
+| 14 | Recall the routine and describe what to notice in a new fictional situation. | Score recall and the scenario separately. End prompts. |
+| 15–29 | Go about ordinary life. Make a private note only if useful. | Leave the diary available without sending practice prompts. |
+| 30 | Recall any unprompted pauses and the situations in which they occurred. | Ask which cue was useful and whether to keep, change or retire the routine. |
+
+**Example private entry** · Day 3, promotion. “I paused before deciding and noticed I had no prior plan.” A dated pause with an identified cue and planning status counts as an attempt regardless of the eventual decision. A missed pause can still guide the next exercise.
+
+For this separate test, record opportunity days, including days when the cue was missed. Report how many readers had an opportunity in both weeks. Among those readers, count how many described a qualifying pause in each week. At day 30, report who described at least one unprompted pause in days 15–29. Show missing responses and lack of opportunity separately. A scenario rehearsal never counts as real use.
+
+**Privacy boundary** · Use broad categories such as promotion, routine or other. Avoid amounts, merchants, account details, receipts and purchase outcomes. The exercise measures awareness only. It gives no personalized financial advice and has no savings target.
+
+## Questions to resolve before building
+
+- Can readers explain the suggested action in their own words and edit it before scheduling?
+- Does the first screen work better as one card for today or as a two-week calendar?
+- Can readers record an attempt in a few seconds without sharing work or financial details?
+- When a reader remembers a card but misses the real moment, should the next step change the cue, reduce the task or let them pause?
+- Can readers tell when a skill entry came from a rehearsal, a prompted attempt or independent use?
+
+Try both workflows with paper sketches before settling the [interaction design](CONCEPT.md#design-questions-for-the-next-session). The comparison below tests the engineering routine only.
+
+## Validate the developer pilot in stages
+
+1. **Interview 10 developers who read practical nonfiction.** Ask for the last idea they tried to apply, the moment they missed and what they did with their notes. Proceed to a pilot if at least six describe a concrete missed opportunity in the past month and at least five agree to try the workflow. Otherwise revisit the audience.
+2. **Rehearse with five readers.** Have each pick a cue, predict a result and schedule a check without coaching. Aim for four to do so in five minutes. Fix unclear tasks before recruiting a fresh pilot cohort.
 3. **Run a directional comparison.** Enroll 30 adult engineers who expect at least three relevant work opportunities per week and do not already use the routine consistently. Record the previous week's frequency. Randomly assign 15 per group, balancing prior use where possible.
-4. **Follow up with both groups.** Collect the same short diary and assessments. Ask participants who stopped what got in the way. Keep payment offers until after the day-30 assessment.
+4. **Follow up with both groups.** Collect the same short diary and assessments. Ask participants who stopped what got in the way. Complete the day-30 assessment before showing the cross-book map or offering a paid challenge.
 
 ### Fair comparison
 
@@ -52,7 +136,7 @@ Count each person once per measure. Use all 15 assigned participants in each rel
 | Activation | Guided readers who approve a plan and attempt a card by the end of day 1 | At least 10 of 15 |
 | Week-one product retention | Guided readers who attempt a card or record a qualifying action on days 6–8, excluding assessment activity | At least 7 of 15 |
 | Day-14 recall and transfer | People passing each unaided test, reported separately by group | At least 8 of 15 guided on each test. Check both against comparison |
-| Continued use at day 30 | People reporting the routine on at least two distinct days in days 15–29, with context and outcome | At least 4 of 15 guided and more than comparison |
+| Continued use at day 30 | People reporting unprompted use on at least two distinct days in days 15–29, with context and outcome | At least 4 of 15 guided and more than comparison |
 
 **Next decision.** Advance to a larger trial only if repeated application and continued use meet both criteria in their rows. If recall improves alone, revise cues and task size. If people use the skill while product visits fall, test a one-off challenge. If the simple reminder matches the guided group on both behavioral measures, stop expanding features and revisit the premise.
 

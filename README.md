@@ -1,30 +1,30 @@
 # Живые чернила (Living Ink)
 
+> **Design draft.** The product, skill map and both practice plans still need brainstorming and testing with readers. None of these designs is final. This repository contains planning documents only.
+
 **What did you do differently because of a book you read?**
 
-Living Ink is a proposed SaaS for people who want to put nonfiction into practice. A reader picks a book, writes one idea in their own words and chooses a situation where it could help. A short challenge pairs spaced recall cards with real tasks on the reader's calendar.
+Living Ink is a proposed SaaS for people who want to put nonfiction into practice. While reading or after finishing a book, a reader writes one idea in their own words, chooses a recurring situation and schedules a small action. Recall cards help the reader remember the idea. A private diary records where they tried it and what happened.
 
-**Stage** · Early product concept. This repository contains four planning documents. There is no application yet. Demand, learning outcomes and willingness to pay remain open questions.
+*A line to test with readers* — “Turn what you read into who you become.”
 
-## Try one exercise
+## Two ways to try the idea
 
-Imagine finishing *The Pragmatic Programmer* and wanting to make fewer assumptions when changing code.
+| Book | A moment in a developer's day | A question to revisit a month later |
+| --- | --- | --- |
+| [The Pragmatic Programmer](docs/MVP.md#the-pragmatic-programmer) | Before running a check on a change, predict how one unusual input will behave. Compare the prediction with what actually happens. | When did you catch an assumption without a reminder? |
+| [A Dog Called Money](docs/MVP.md#a-dog-called-money) | At an ordinary personal checkout, pause to notice what prompted the decision and whether you had planned it. | Where else did you notice that cue on your own? |
 
-1. **Before your next change**, close your notes. What could go wrong at a boundary?
-2. **At your desk**, pick one unusual input. Predict the result before you run the check.
-3. **After the check**, record what surprised you, even if your prediction held. Keep the code and work details private.
-4. **Next week**, try the same habit on a different change. Can you do it without opening the card?
-
-A correct answer tells us something about memory. A dated example tells us whether the reader reports using the skill. We want to measure both.
+A proposed [skill map](docs/CONCEPT.md#skill-map) brings examples from different books together. A reader could see that they remember a testing technique, used it on three separate days and have yet to try it in code review.
 
 ## First decision
 
-Run a 14-day pilot with engineers, followed by a quiet period and a day-30 check. Compare the guided challenge with the same reader-written note and a simple calendar reminder. If the simpler approach works just as well, reconsider the product before building a catalog.
+Start with developers and one engineering routine. Compare 14 days of guided practice with a personal note and a calendar reminder. Stop practice prompts, then check on day 30 whether the routine continued. Use the second book to explore how the design travels beyond work. Keep the two sets of results separate.
 
-| Document | What it covers |
+| Document | What to review |
 | --- | --- |
-| [Concept](docs/CONCEPT.md) | The reader journey, two original exercises and the limits on content and personal data |
-| [MVP and pilot](docs/MVP.md) | The smallest usable experience, comparison group, outcome definitions and decision rules |
-| [Market research](docs/MARKET-RESEARCH.md) | Direct alternatives, adjacent tools, research evidence, pricing assumptions and name checks |
+| [Concept and skill map](docs/CONCEPT.md) | How several books can support one skill, how readers choose the next exercise and [what to brainstorm](docs/CONCEPT.md#design-questions-for-the-next-session) |
+| [MVP and pilot](docs/MVP.md) | Two worked schedules, sample cards, evidence of practice, the comparison group and decision thresholds |
+| [Market research](docs/MARKET-RESEARCH.md) | Nine alternatives, possible differentiation, pricing hypotheses and reasons to stop or continue |
 
-The exercises are independent illustrations. The named authors and publishers have no implied affiliation with this project.
+The exercises are original examples. The project is independent of the named authors and publishers.
