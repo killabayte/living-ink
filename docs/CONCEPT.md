@@ -1,8 +1,8 @@
 # From a reading note to a repeatable skill
 
-[Overview](../README.md) · [Pilot design](MVP.md) · [Market research](MARKET-RESEARCH.md)
+[Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Pilot design](MVP.md) · [Market research](MARKET-RESEARCH.md)
 
-> **Concept draft.** The skill map, interactions and examples are proposals for a design brainstorm. The team still needs to test them with readers before choosing a final design.
+> **Concept draft.** The skill map, interactions and examples are proposals for a design brainstorm. The team still needs to test them with readers. This page describes the journey of a book reader. The [system design](SYSTEM-DESIGN.md) decides what the first version contains and which rules it follows. It also covers courses, videos and retelling from memory.
 
 ## The reader's problem
 
@@ -18,7 +18,7 @@ An engineer is partway through [*The Pragmatic Programmer*](https://pragprog.com
 | --- | --- |
 | Sign up | Create a private account. Enter the title, choose **Still reading**, pick workdays and allow five minutes per session. |
 | Write a note | “I tend to assume the usual input. I want to predict one unusual case before running a check.” Choose **Before my first check on a change** as the cue. |
-| Approve the plan | Edit the proposed task, schedule a short practice event and choose whether to receive a reminder. The calendar shows the next two weeks. |
+| Approve the plan | Edit the proposed task and schedule short practice events. The calendar shows the next two weeks. Optional reminders come with the pilot. |
 | Recall | With the note hidden, answer “What would you decide before checking a boundary case?” Reveal the reader's answer key and mark **Remembered**, **Partial** or **Missed**. |
 | Act | On the next real change, name one boundary input, predict what will happen and compare that prediction with the observed result. |
 | Reflect | “I expected an empty list. The check returned an error. I clarified the expected behavior.” Record the date, context, action and observation in private. |
