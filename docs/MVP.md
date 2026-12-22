@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Reader journey](CONCEPT.md) · [Market research](MARKET-RESEARCH.md)
 
-> **Draft for design brainstorming.** Both walkthroughs, the screens and the success thresholds are provisional. This page covers the engineering routine from a book, for invited readers and the pilot. The owner's own first run uses a course and is described in the [system design](SYSTEM-DESIGN.md), which also settles the implementation, the date rules and what counts as practice. See also the [open design questions](CONCEPT.md#design-questions-for-the-next-session).
+> **On hold since 22 December 2026.** This page plans a pilot about applying a book. The first version has notes and retelling only and is described in the [system design](SYSTEM-DESIGN.md). The rules this page refers to are kept in [Later](LATER.md). Both walkthroughs, the screens and the success thresholds are provisional. See also the [open design questions](CONCEPT.md#design-questions-for-the-next-session).
 
 **Decision to make** — Does guided practice lead more readers to use one idea repeatedly than their own note and the same scheduled reminders? All sample sizes, prices, intervals and thresholds below are proposals. This is a plan for a future trial.
 
@@ -16,7 +16,7 @@ Use one original exercise template for each walkthrough. A facilitator can prepa
 | --- | --- |
 | Account and goal | Sign in to an account the operator created, set a time zone and enter a book title, reading stage, original note, goal, likely cue, available days and time budget. Allow one active challenge. |
 | Plan and calendar | Preview and edit a recall question, answer key and small action. Schedule local practice events. In the MVP, move, skip or pause an event. In the pilot, offer both groups one optional reminder per chosen day with neutral text. |
-| Today's card | Request an answer before revealing the key. Start reviews on days 1, 3 and 7. A partial or missed answer adds a retry on the next available day through day 13. Merge duplicates and never stack missed cards. The [date rules](SYSTEM-DESIGN.md#date-rules) are exact. |
+| Today's card | Request an answer before revealing the key. Start reviews on days 1, 3 and 7. A partial or missed answer adds a retry on the next available day through day 13. Merge duplicates and never stack missed cards. The [date rules](LATER.md#date-rules) are exact. |
 | Practice log | Offer **Tried**, **No opportunity** and **Skipped**. An engineering entry needs a date, a real situation, a boundary case, a prediction made before checking and the observed result to count. The reader can report an unexpected outcome. |
 | Progress | Show a [one-skill view](CONCEPT.md#skill-map) with the source note, recall attempts, distinct practice days, missed opportunities and the next event. Allow corrections, export and deletion. |
 
@@ -26,7 +26,7 @@ Test the flow once across a missed day and a time-zone change. A rescheduled eve
 
 ### Build order
 
-The owner's [proof of concept](SYSTEM-DESIGN.md#what-we-build-first) comes first and does not wait for the interviews. It builds the parts below that a course and a book share. The 14 days of practice start separately for each participant.
+The first version contains none of this. If the owner takes this plan up again, it is built in three stages. The 14 days of practice start separately for each participant.
 
 | Stage | Deliverable | How to check it |
 | --- | --- | --- |

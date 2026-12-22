@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Pilot design](MVP.md) · [Market research](MARKET-RESEARCH.md)
 
-> **Concept draft.** The skill map, interactions and examples are proposals for a design brainstorm. The team still needs to test them with readers. This page describes the journey of a book reader. The [system design](SYSTEM-DESIGN.md) decides what the first version contains and which rules it follows. It also covers courses, videos and retelling from memory.
+> **Concept draft.** The skill map, interactions and examples are proposals for a design brainstorm. The team still needs to test them with readers. This page is about applying a book, which is on hold since 22 December 2026. The first version has notes and retelling only and is described in the [system design](SYSTEM-DESIGN.md).
 
 ## The reader's problem
 
