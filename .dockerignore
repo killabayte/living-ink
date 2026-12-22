@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!manage.py
+!start.sh
+!config
+!accounts
+!templates
+**/__pycache__

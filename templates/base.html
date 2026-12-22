@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Living Ink{% endblock %}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    label { display: block; margin-top: 1rem; }
+    input { font: inherit; width: 100%; box-sizing: border-box; padding: .5rem; }
+    button { font: inherit; padding: .5rem 1rem; margin-top: 1rem; }
+    header button { margin: 0; }
+    .errorlist { padding: .5rem 1rem; border-left: 4px solid #c0392b; list-style: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Living Ink</strong>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+    {% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
