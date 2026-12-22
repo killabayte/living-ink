@@ -1,7 +1,6 @@
 import re
 
 import pytest
-from django.contrib.auth import get_user_model
 from django.urls import reverse
 
 from lessons.models import Lesson
@@ -13,21 +12,6 @@ POINTS = [
     "A Service finds Pods by label",
     "Pods are replaced",
 ]
-
-
-@pytest.fixture
-def reader(client):
-    user = get_user_model().objects.create_user("reader")
-    client.force_login(user)
-    return user
-
-
-@pytest.fixture
-def foreign(reader):
-    other = get_user_model().objects.create_user("other")
-    return Lesson.objects.create(
-        owner=other, kind="book", source="Private source", title="Private title"
-    )
 
 
 def values(**changes):
@@ -145,9 +129,7 @@ def test_a_foreign_lesson_looks_like_a_missing_one(client, foreign):
         missing = reverse(page, args=[foreign.pk + 1])
         for send in (client.get, client.post):
             answers = [send(url, values()) for url in (own, missing)]
-            # The detail page answers no POST at all, whichever lesson is asked for.
-            expected = 405 if page == "lesson" and send == client.post else 404
-            assert [a.status_code for a in answers] == [expected, expected]
+            assert [a.status_code for a in answers] == [404, 404]
             assert answers[0].content == answers[1].content
     foreign.refresh_from_db()
     assert foreign.title == "Private title"

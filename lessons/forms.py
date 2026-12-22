@@ -2,8 +2,10 @@ import uuid
 
 from django import forms
 from django.core.exceptions import ValidationError
+from django.db import transaction
 
-from lessons.models import MAX_POINTS, MIN_POINTS, Lesson
+from lessons import photos
+from lessons.models import MAX_PAGES, MAX_POINTS, MIN_POINTS, Lesson
 
 
 class LessonForm(forms.ModelForm):
@@ -34,3 +36,20 @@ class LessonForm(forms.ModelForm):
 
 class NewLessonForm(LessonForm):
     token = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4)
+
+
+class PageForm(forms.Form):
+    photo = forms.FileField()
+
+    def clean_photo(self) -> bytes:
+        if len(self.files) != 1 or len(self.files.getlist("photo")) != 1:
+            raise ValidationError("Choose only one photo at a time.")
+        return photos.fresh_jpeg(self.cleaned_data["photo"])
+
+    def add_to(self, lesson: Lesson) -> bool:
+        """Save the page. False: the lesson is full."""
+        with transaction.atomic():
+            if lesson.pages.count() < MAX_PAGES:
+                lesson.pages.create(image=self.cleaned_data["photo"])
+                return True
+        return False
