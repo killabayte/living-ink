@@ -1,6 +1,6 @@
 # Живые чернила (Living Ink)
 
-> **Planning stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The product idea, the skill map and the practice plans still need testing with readers. This repository contains planning documents only.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The product idea, the skill map and the practice plans still need testing with readers. The application so far only signs a reader in.
 
 **Tell Living Ink what you remember, discover what you missed, and practise the parts worth keeping.**
 
@@ -29,3 +29,35 @@ First build a small private application that the project owner uses with one les
 | [Market research](docs/MARKET-RESEARCH.md) | Nine alternatives, possible differentiation, pricing hypotheses and reasons to stop or continue |
 
 The exercises are original examples. The project is independent of the named authors and publishers.
+
+## Run it locally
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetches Python 3.13 if you do not have it.
+
+```bash
+export LIVING_INK_DEBUG=1
+uv run python manage.py migrate
+uv run python manage.py create_reader yourname
+uv run python manage.py runserver
+```
+
+Open http://127.0.0.1:8000 and sign in. There is no public registration: the operator creates every account with `create_reader`. After five failed attempts for the same username within 15 minutes, sign-in is blocked until the oldest of those attempts expires. A successful sign-in clears the count.
+
+Run the checks:
+
+```bash
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+docker build --tag living-ink . && scripts/smoke.sh living-ink
+```
+
+Without `LIVING_INK_DEBUG=1` the application runs in production mode and does not start until these are set:
+
+| Variable | Meaning |
+| --- | --- |
+| `LIVING_INK_SECRET_KEY` | A long random value, kept secret |
+| `LIVING_INK_HOSTS` | Host names the application answers to, separated by commas |
+| `LIVING_INK_DATABASE` | Path of the SQLite file, on storage that survives a restart |
+
+In production mode the application expects a proxy that ends HTTPS and sets `X-Forwarded-Proto`. It must not be reachable in any other way.

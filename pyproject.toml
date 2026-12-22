@@ -1,0 +1,29 @@
+[project]
+name = "living-ink"
+version = "0.1.0"
+description = "Retell what you learned, see what is missing, practise the parts worth keeping."
+readme = "README.md"
+requires-python = "==3.13.*"
+dependencies = [
+    "django>=6.1,<6.2",
+    "gunicorn>=27.0.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "DJ"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]
