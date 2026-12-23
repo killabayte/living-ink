@@ -1,5 +1,6 @@
 from itertools import pairwise
 
+from django.conf import settings
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
@@ -11,9 +12,11 @@ from django.views.generic import (
     UpdateView,
 )
 
+from lessons import astra
 from lessons.forms import (
+    Changed,
+    EditLessonForm,
     LabelForm,
-    LessonForm,
     NewLessonForm,
     PageForm,
     RetellingForm,
@@ -47,16 +50,40 @@ class LessonDetail(OwnLessons, DetailView):
             "full": len(pages) >= MAX_PAGES,
             "form": PageForm(),
             "retellings": retellings,
+            "can_ask": settings.CODEX and pages,
         }
         return super().get_context_data(**context | kwargs)
 
     def post(self, request, *args, **kwargs):
-        """Add a photographed page."""
+        """Add a photographed page, or let Astra read all of them."""
         self.object = self.get_object()
+        if "astra" in request.POST:
+            return self.read_notes()
         form = PageForm(request.POST, request.FILES)
         if form.is_valid() and form.add_to(self.object):
             return HttpResponseRedirect(self.object.get_absolute_url())
         return self.render_to_response(self.get_context_data(form=form))
+
+    def read_notes(self):
+        """Show the edit page with Astra's key points in it. Nothing is saved."""
+        lesson = self.object
+        photos = [bytes(page.image) for page in lesson.pages.all()]
+        if not settings.CODEX or not photos:
+            return redirect(lesson)
+        try:
+            additions, doubts = astra.read_notes(lesson.points, photos)
+        except astra.AstraError as error:
+            context = self.get_context_data(astra_error=error)
+            return self.render_to_response(context)
+        draft = {"key_points": "\n".join(lesson.points + additions)}
+        context = {
+            "lesson": lesson,
+            "form": EditLessonForm(instance=lesson, initial=draft),
+            "from_astra": True,
+            "additions": additions,
+            "doubts": doubts,
+        }
+        return render(self.request, "lessons/lesson_form.html", context)
 
 
 class LessonCreate(CreateView):
@@ -81,7 +108,19 @@ class LessonCreate(CreateView):
 
 
 class LessonUpdate(OwnLessons, UpdateView):
-    form_class = LessonForm
+    form_class = EditLessonForm
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except Changed:
+            form.add_error(
+                None,
+                "This lesson was changed after you opened this page. Nothing was "
+                "saved. Your text is still here. Copy what you need, open the lesson "
+                "in another tab and edit it there.",
+            )
+            return self.form_invalid(form)
 
 
 class LessonDelete(OwnLessons, DeleteView):
@@ -133,10 +172,19 @@ def retelling(request, pk):
         Retelling.objects.select_related("lesson"), pk=pk, lesson__owner=request.user
     )
     form = LabelForm(retelling, request.POST if request.method == "POST" else None)
+    astra_error = None
     if form.is_valid():
         form.save()
-        return redirect(retelling)
+        try:
+            if settings.CODEX and "astra" in request.POST:
+                astra.label_open_points(retelling)
+            return redirect(retelling)
+        except astra.AstraError as error:
+            astra_error = error
+            form = LabelForm(retelling)  # with the labels that were just saved
     context = {
+        "can_ask": settings.CODEX and not retelling.score,
+        "astra_error": astra_error,
         "retelling": retelling,
         "lesson": retelling.lesson,
         "pages": retelling.lesson.pages.defer("image"),

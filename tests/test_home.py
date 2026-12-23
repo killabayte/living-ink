@@ -13,7 +13,7 @@ from tests.test_production import ROOT, manage
 
 HOME = {"LIVING_INK_HOME": "1"}
 SHOW = (
-    "from django.conf import settings as s; print(s.DEBUG, "
+    "from django.conf import settings as s; print(s.DEBUG, bool(s.CODEX), "
     "*[getattr(s, name) for name in ('SECURE_SSL_REDIRECT', 'SECURE_HSTS_SECONDS', "
     "'SESSION_COOKIE_SECURE', 'CSRF_COOKIE_SECURE', 'SECURE_PROXY_SSL_HEADER')])"
 )
@@ -22,14 +22,19 @@ SHOW = (
 @pytest.mark.parametrize(
     ("mode", "expected"),
     [
-        ({"LIVING_INK_DEBUG": "1"}, "True False 0 False False None"),
-        (HOME, "False False 0 False False None"),
-        ({}, "False True 31536000 True True ('HTTP_X_FORWARDED_PROTO', 'https')"),
+        ({"LIVING_INK_DEBUG": "1"}, "True True False 0 False False None"),
+        (HOME, "False True False 0 False False None"),
+        (
+            {},
+            "False False True 31536000 True True ('HTTP_X_FORWARDED_PROTO', 'https')",
+        ),
     ],
     ids=["development", "home", "production"],
 )
-def test_only_production_expects_https(tmp_path, mode, expected):
-    result = manage(tmp_path, "shell", "-v0", "-c", SHOW, **mode)
+def test_only_production_expects_https_and_has_no_astra(tmp_path, mode, expected):
+    (tmp_path / "codex").touch(mode=0o755)
+    path = f"{tmp_path}:{os.environ['PATH']}"
+    result = manage(tmp_path, "shell", "-v0", "-c", SHOW, PATH=path, **mode)
     assert result.stdout.strip() == expected, result.stderr
 
 

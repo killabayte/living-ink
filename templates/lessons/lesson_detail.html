@@ -3,6 +3,7 @@
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p>{{ lesson.get_kind_display }} · {{ lesson.source }}</p>
+{% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
 {% if lesson.can_be_retold %}
 <p><a href="{% url 'retell' lesson.pk %}">Retell from memory</a></p>
 {% endif %}
@@ -17,6 +18,12 @@
 <p>This lesson already has 10 pages. Remove a page before adding another.</p>
 {% else %}
 {% include "lessons/add_page.html" %}
+{% endif %}
+{% if can_ask %}
+<form method="post">
+  {% csrf_token %}
+  {% include "lessons/ask_astra.html" with action="Read my notes with Astra" waiting="Astra is reading…" sends="your photos and saved key points" %}
+</form>
 {% endif %}
 <h2>Key points</h2>
 {% if lesson.points %}

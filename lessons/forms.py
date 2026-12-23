@@ -1,11 +1,23 @@
+import hashlib
+import json
 import uuid
 
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils.html import escape, format_html
 
 from lessons import photos
 from lessons.models import MAX_PAGES, MAX_POINTS, MIN_POINTS, Lesson, Retelling
+
+
+class Changed(Exception):
+    """The lesson was changed after the reader opened the page."""
+
+
+def fingerprint(values) -> str:
+    """Tells an old page from a current one without repeating the values in it."""
+    return hashlib.sha256(json.dumps(values).encode()).hexdigest()
 
 
 class LessonForm(forms.ModelForm):
@@ -36,6 +48,24 @@ class LessonForm(forms.ModelForm):
 
 class NewLessonForm(LessonForm):
     token = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4)
+
+
+class EditLessonForm(LessonForm):
+    seen = forms.CharField(widget=forms.HiddenInput)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.old = {name: getattr(self.instance, name) for name in self.Meta.fields}
+        self.initial["seen"] = fingerprint(self.old)
+
+    def save(self) -> Lesson:
+        new = {name: self.cleaned_data[name] for name in self.Meta.fields}
+        if new == self.old:
+            return self.instance  # nothing new, or the same form sent twice
+        same = Lesson.objects.filter(pk=self.instance.pk, **self.old)
+        if self.cleaned_data["seen"] != fingerprint(self.old) or not same.update(**new):
+            raise Changed
+        return self.instance
 
 
 class PageForm(forms.Form):
@@ -100,6 +130,10 @@ class LabelForm(forms.Form):
     def __init__(self, retelling: Retelling, data=None):
         super().__init__(data, label_suffix="")
         self.retelling = retelling
+        # The saved labels on this page, to tell which ones the reader changes. The
+        # page puts a "?" for every label the reader touches, see retelling.html.
+        seen = ",".join(point["label"] for point in retelling.points)
+        self.fields["seen"] = forms.CharField(widget=forms.HiddenInput, initial=seen)
         for number, point in enumerate(retelling.points):
             self.fields[f"label-{number}"] = forms.ChoiceField(
                 label=point["text"],
@@ -107,9 +141,28 @@ class LabelForm(forms.Form):
                 initial=point["label"],
                 required=False,
                 widget=forms.RadioSelect,
+                help_text=self.evidence(point),
             )
 
+    @staticmethod
+    def evidence(point: dict) -> str:
+        """What Astra said about the point, as HTML."""
+        if not point.get("reason"):
+            return ""
+        if not point["label"]:
+            return escape(point["reason"])
+        quote = format_html("“{}”<br>", point["quote"]) if point["quote"] else ""
+        return format_html("{}<strong>Astra:</strong> {}", quote, point["reason"])
+
     def save(self) -> None:
-        for number, point in enumerate(self.retelling.points):
-            point["label"] = self.cleaned_data[f"label-{number}"]
-        self.retelling.save(update_fields=["points"])
+        """Save only the labels that the reader changed on this page."""
+        with transaction.atomic():
+            self.retelling.refresh_from_db(fields=["points"])
+            points = self.retelling.points
+            page = zip(points, self.cleaned_data["seen"].split(","), strict=False)
+            for number, (point, seen) in enumerate(page):
+                label = self.cleaned_data[f"label-{number}"]
+                if label and label not in (seen, point["label"]):
+                    # Astra's words were about another label, so they go.
+                    points[number] = {"text": point["text"], "label": label}
+            self.retelling.save(update_fields=["points"])

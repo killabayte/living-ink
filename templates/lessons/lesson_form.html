@@ -2,7 +2,16 @@
 {% block title %}{% if lesson %}Edit the lesson{% else %}New lesson{% endif %} · Living Ink{% endblock %}
 {% block content %}
 <h1>{% if lesson %}Edit the lesson{% else %}New lesson{% endif %}</h1>
-<form method="post">
+{% if from_astra %}
+<p>{% if additions %}Review the suggested key points. Nothing has been saved yet.{% else %}No new key points were added.{% endif %}</p>
+{% if doubts %}
+<h2>Check against the source</h2>
+{% for doubt in doubts %}
+<p><strong>Page {{ doubt.page }}</strong><br>“{{ doubt.statement }}”<br>{{ doubt.reason }}</p>
+{% endfor %}
+{% endif %}
+{% endif %}
+<form method="post"{% if lesson %} action="{% url 'lesson-edit' lesson.pk %}"{% endif %}>
   {% csrf_token %}
   {{ form.as_div }}
   <button>Save</button>

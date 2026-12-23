@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from lessons.models import Lesson, NotePage, Retelling
 from lessons.score import LABELS, score
+from tests.conftest import seen
 
 pytestmark = pytest.mark.django_db
 POINTS = ["Pods share an address", "Labels select Pods", "Pods are replaced"]
@@ -33,7 +34,8 @@ def submit(client, lesson, text=TEXT, token=None, **options):
 
 def label(client, retelling, labels):
     data = {f"label-{number}": name for number, name in enumerate(labels)}
-    return client.post(retelling.get_absolute_url(), data, follow=True)
+    url = retelling.get_absolute_url()
+    return client.post(url, data | {"seen": seen(client, url)}, follow=True)
 
 
 def text_of(page):
@@ -161,6 +163,19 @@ def test_labels_can_be_finished_and_corrected_later(client, lesson):
     retelling.refresh_from_db()
     assert [p["label"] for p in retelling.points] == ["recalled", "recalled", "partial"]
     assert retelling.text == TEXT
+
+
+def test_an_old_page_changes_only_what_was_chosen_on_it(client, lesson):
+    submit(client, lesson)
+    retelling = Retelling.objects.get()
+    url = retelling.get_absolute_url()
+    old = {"label-0": "recalled", "seen": seen(client, url)}
+    label(client, retelling, ["partial", "partial", "missing"])
+    for _ in range(2):
+        client.post(url, old)
+        retelling.refresh_from_db()
+        labels = [point["label"] for point in retelling.points]
+        assert labels == ["recalled", "partial", "missing"]
 
 
 def test_history_is_newest_first_and_marks_changed_points(client, lesson):

@@ -1,6 +1,6 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons with photographed notes and key points, and compares a retelling with them.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons with photographed notes and key points, and compares a retelling with them. On the owner's Mac, Astra can read the notes and check the retelling.
 
 **Write it down, retell it, see what you missed.**
 
@@ -24,7 +24,7 @@ The first version has notes and retelling only, and the project owner is its onl
 | Document | What to review |
 | --- | --- |
 | [System design](docs/SYSTEM-DESIGN.md) | What the first version does, on which components, where it runs, and the rules for the score and privacy |
-| [Later](docs/LATER.md) | Rules worked out for the quiz, practice and automatic assessment, on hold |
+| [Later](docs/LATER.md) | Rules worked out for hosting, the quiz and practice, on hold |
 | [Concept and skill map](docs/CONCEPT.md) | How several books can support one skill, how readers choose the next exercise and [what to brainstorm](docs/CONCEPT.md#design-questions-for-the-next-session) |
 | [MVP and pilot](docs/MVP.md) | Two worked schedules, sample cards, evidence of practice, the comparison group and decision thresholds |
 | [Market research](docs/MARKET-RESEARCH.md) | Nine alternatives, possible differentiation, pricing hypotheses and reasons to stop or continue |
@@ -42,6 +42,8 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetche
 The first start asks for a name and a password and prints the address. `Ctrl+C` stops the application. To update, run `git pull` and start again.
 
 **On your phone.** `./start phone` also opens the application to the Wi-Fi the Mac is in, prints the address for the phone, and keeps the Mac awake while it runs. Closing the lid can still put it to sleep. The connection is not encrypted, so use this only in your trusted home Wi-Fi and stop it before you change networks. Use a password that you use nowhere else and a private browser tab, and sign out when you are done.
+
+**Astra.** If the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) is installed, two buttons are available on the owner's Mac. Sign in with `codex login` before using them. "Read my notes with Astra" suggests key points from the photos and points out statements that look wrong. "Check with Astra" labels a retelling. Astra gives a short reason for each label and quotes the retelling unless the point is missing. You can change everything. Asking Astra to read notes sends the photos and saved key points to OpenAI. Asking it to check a retelling sends the retelling and the points still without a label. Both use your Codex allowance.
 
 **Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
 

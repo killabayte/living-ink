@@ -4,6 +4,7 @@ import pytest
 from django.urls import reverse
 
 from lessons.models import Lesson
+from tests.conftest import seen
 
 pytestmark = pytest.mark.django_db
 PAGES = ["lesson", "lesson-edit", "lesson-delete"]
@@ -44,6 +45,7 @@ def test_reader_creates_opens_edits_and_deletes_a_lesson(client, reader):
     edit = reverse("lesson-edit", args=[lesson.pk])
     assert "A course about clusters" in client.get(edit).text
     changed = values(title="Services", key_points="\n".join(POINTS))
+    changed["seen"] = seen(client, edit)
     page = client.post(edit, changed, follow=True)
     assert "Services" in page.text and all(point in page.text for point in POINTS)
 
@@ -88,12 +90,27 @@ def test_unusable_key_points_are_refused_and_kept(client, reader, typed, message
 def test_refused_edit_leaves_the_lesson_alone(client, reader):
     create(client, key_points="\n".join(POINTS))
     lesson = Lesson.objects.get()
-    page = client.post(
-        reverse("lesson-edit", args=[lesson.pk]), values(key_points="only one")
-    )
+    edit = reverse("lesson-edit", args=[lesson.pk])
+    data = values(key_points="only one", seen=seen(client, edit))
+    page = client.post(edit, data)
     assert "You have 1." in page.text and "only one" in page.text
     lesson.refresh_from_db()
     assert lesson.points == POINTS
+
+
+def test_an_old_page_cannot_erase_a_newer_edit(client, reader):
+    create(client, key_points="\n".join(POINTS))
+    lesson = Lesson.objects.get()
+    edit = reverse("lesson-edit", args=[lesson.pk])
+    old = values(title="Old", seen=seen(client, edit))
+    new = values(title="New", seen=seen(client, edit))
+    for _ in range(2):  # the same form twice is no conflict
+        assert client.post(edit, new).status_code == 302
+    page = client.post(edit, old)
+    assert "Your text is still here." in page.text and 'value="Old"' in page.text
+    assert f'value="{old["seen"]}"' in page.text  # sending it again is refused too
+    lesson.refresh_from_db()
+    assert lesson.title == "New"
 
 
 def test_sending_a_form_twice_saves_one_lesson(client, reader):
@@ -110,10 +127,8 @@ def test_repeated_creation_form_cannot_erase_a_later_edit(client, reader):
     data = values(token=open_new_form(client))
     client.post(reverse("lesson-new"), data)
     lesson = Lesson.objects.get()
-    client.post(
-        reverse("lesson-edit", args=[lesson.pk]),
-        values(key_points="\n".join(POINTS)),
-    )
+    edit = reverse("lesson-edit", args=[lesson.pk])
+    client.post(edit, values(key_points="\n".join(POINTS), seen=seen(client, edit)))
     replay = client.post(reverse("lesson-new"), data | {"title": "Corrected"})
     assert "Nothing was changed." in replay.text
     assert replay.context["form"]["title"].value() == "Corrected"

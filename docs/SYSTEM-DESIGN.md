@@ -36,8 +36,8 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | Deployment | Run `./start` from a checkout that passed the checks. The launcher uses the locked dependencies, backs up existing data when due, applies migrations and starts Gunicorn. `./start phone` also enables Wi-Fi access and prevents idle system sleep while running. | Starting or updating the application by hand becomes a burden |
 | Checks | One GitHub Actions workflow runs Ruff and pytest, builds the production image and smoke-tests the container. Dependencies are locked with uv. The owner checks photo capture and keyboard dictation on a real phone before first use. | |
 | Voice | The dictation built into the reader's phone or computer, in an ordinary text field. The application receives text and never audio. | At least two of three real retellings are abandoned or need heavy correction |
-| Notes | Handwritten on paper and photographed. The application shows the photos and does not read them. | Automatic assessment is built |
-| Assessment | The reader takes the key points from their own notes and labels each one after retelling. Code computes the score. | The owner asks for [automatic assessment](LATER.md#automatic-assessment) |
+| Notes | The reader writes notes on paper and photographs them. They can ask Astra to suggest key points and flag possible mistakes. The reader reviews and saves the key points. | Astra often misreads the owner's handwriting, or another reader needs this |
+| Assessment | The reader can label each key point by hand or ask Astra to assess the remaining points against the retelling. The reader can change any label. Code computes the score. | The reader often has to correct Astra's labels, or another reader needs this |
 | Reminders | None | |
 
 **Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A rented server is not needed while the owner is the only reader and uses the application at home.
@@ -61,7 +61,7 @@ We do not promise that writing by hand works better than typing. Repeated studie
 
 ## Key points
 
-After writing the notes, the reader names three to twelve key points of the lesson in their own words, one per line. They are what a retelling is compared with. The reader can change them later. Each retelling keeps the points it was compared with.
+After writing the notes, the reader names three to twelve key points of the lesson in their own words, one per line. Astra can read the photos and suggest them. The suggestions open in the ordinary edit form, together with up to three statements in the notes that look wrong, and nothing is saved until the reader saves. They are what a retelling is compared with. The reader can change them later. Each retelling keeps the points it was compared with.
 
 The result page says “This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right.”
 
@@ -71,7 +71,7 @@ The application does not accept the text of a commercial chapter, a transcript o
 
 1. The reader starts a retelling. The page shows the title of the lesson and an empty text field. The page and its HTML source contain no notes, key points or earlier retellings.
 2. The reader dictates with the device's own dictation or types up to 20,000 characters, corrects misheard words and submits. Living Ink receives no audio and stores no drafts. With JavaScript enabled, the writing page keeps the text until the server confirms the save. The submitted text and the key points saved with it are then frozen.
-3. The page shows the text beside the key points and the photographed notes. The reader gives each point one label.
+3. The page shows the text beside the key points and the photographed notes. The reader gives each point one label, or asks Astra to fill in the labels that are still open. Astra gives a short reason for each label and quotes the retelling unless the point is missing.
 4. The page shows the score, the gaps and the advice.
 
 Until every point has a label there is no score. An unfinished labelling can be continued later. The reader can correct a label afterwards. A new retelling is always a new record, and the lesson page lists all of them with date and score.
@@ -95,13 +95,19 @@ At every score, show the partial and missing points under “Study again” and 
 
 Two scores of one lesson can be compared only when the key points were the same. The list marks where they changed.
 
+## Astra
+
+Astra helps only when the reader presses a button, and everything can be done by hand. The application runs `codex exec` on the owner's Mac with the model `gpt-6.3-astra`, high effort and fast mode off, using the owner's own Codex login. The buttons exist in home mode and development when the `codex` command is found. The production container has none.
+
+Living Ink allows one Codex call at a time per application process and gives it a two-minute timeout. One press starts at most one Codex call. A successful call returns one answer. Codex's tools and its own long instructions are left out, and Living Ink never repeats a call by itself. Measured on 23 December 2026: about 6,000 input tokens to check a retelling, about 12,000 to read two photographed pages. When the connection breaks, Codex itself can reconnect up to five times within the two minutes. The photos are read only when the reader asks for key points. Checking a retelling sends text only. Code requires each requested point exactly once. For a missing point the quote must be empty. For every other label the quote must occur in the retelling, ignoring case and differences in whitespace. If the quote fails this check, Astra leaves the label unchanged. Code computes the score. When a call fails, Astra changes nothing. A call uses the owner's Codex allowance. The label form preserves labels the reader left alone. If the reader changes the same label on two pages, the last manual save wins. The reader's labels are saved as soon as the button is pressed, and Astra only fills in the ones still missing. The lesson form is refused when the lesson has changed since, and keeps the typed text.
+
 ## Data
 
 | Record | Holds |
 | --- | --- |
 | `Lesson` | Owner, source kind (book, course or video), source title, title of the chapter or lesson, current key points |
 | `NotePage` | Lesson, processed image |
-| `Retelling` | Lesson, submission token, text, time submitted, a frozen copy of the key points, one editable label per point |
+| `Retelling` | Lesson, submission token, text, time submitted, a frozen copy of the key points, one editable label per point, with Astra's quote and reason where Astra gave the label |
 
 There are no tables for books, courses, audio, schedules or scores. The score is computed from the labels.
 
@@ -109,6 +115,7 @@ There are no tables for books, courses, audio, schedules or scores. The score is
 
 - Every reader page requires a login, and a reader can reach only their own records. Repeated failed logins are slowed down.
 - Notes, photos, key points and retellings never appear in application logs or error output. Debug mode is off during ordinary use. There is no Django admin, analytics or third-party script. The public repository holds fictional examples only.
+- Only when the reader asks, Living Ink sends lesson photos and saved key points, or a retelling and its unlabelled points, to OpenAI through the reader's Codex account. Temporary photo copies are removed after the call. Living Ink does not log the submitted content or Astra's answers.
 - The application receives no audio. Whether speech is processed on the device or by its maker depends on the device, and the page says so.
 - Credentials, kubeconfig files, private cluster details and raw terminal output do not belong in the application, in a prompt or in the repository. Neither do real exam questions.
 - The owner is the only reader and operates the application. The database, secret key and local backups are kept outside the repository in a directory accessible only to the owner's macOS account. FileVault protects the Mac's storage at rest.
