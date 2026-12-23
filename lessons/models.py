@@ -28,6 +28,8 @@ class Lesson(models.Model):
     kind = models.CharField(max_length=10, choices=Kind)
     source = models.CharField("title of the book, course or video", max_length=200)
     title = models.CharField("chapter or lesson", max_length=200)
+    # The plain address of a YouTube video, see lessons.youtube.
+    link = models.CharField(max_length=60, blank=True)
     # One point per line: none, or MIN_POINTS to MAX_POINTS different ones.
     key_points = models.TextField(blank=True)
 
@@ -51,7 +53,8 @@ class Lesson(models.Model):
 
     @property
     def can_be_retold(self) -> bool:
-        return MIN_POINTS <= len(self.points) <= MAX_POINTS
+        """Without saved points only the AI can say what a retelling lacks."""
+        return bool(settings.AI) or MIN_POINTS <= len(self.points) <= MAX_POINTS
 
 
 class NotePage(models.Model):
@@ -88,8 +91,9 @@ class Retelling(models.Model):
     text = models.TextField()
     submitted = models.DateTimeField(auto_now_add=True)
     # The key points at that moment: [{"text": "...", "label": ""}, ...]
+    # Empty until the AI wrote them for the first retelling, see lessons.ai.
     points = models.JSONField()
-    # What Astra said about the author's meaning, see lessons.astra. It never counts
+    # What the AI said about the author's meaning, see lessons.ai. It never counts
     # for the score.
     understanding = models.JSONField(null=True)
 
@@ -113,17 +117,14 @@ class Retelling(models.Model):
 
     @property
     def current_understanding(self) -> dict | None:
-        """Show a judgement only for the source and part Astra was asked about."""
-        view = self.understanding
-        if view and (view.get("source"), view.get("part")) == (
-            self.lesson.source,
-            self.lesson.title,
-        ):
-            return view
-        return None
+        """Show a judgement only for the source, part and video the AI was asked about."""
+        view, lesson = self.understanding or {}, self.lesson
+        about = view.get("source"), view.get("part"), view.get("link", "")
+        same = about == (lesson.source, lesson.title, lesson.link)
+        return view if same and view.get("kind", lesson.kind) == lesson.kind else None
 
     @property
     def is_checked(self) -> bool:
-        """Every point has a label and Astra has judged the current source and part."""
+        """Every point has a label and the AI has judged the current source and part."""
         knowledge = (self.current_understanding or {}).get("knowledge", "not")
         return bool(self.score) and knowledge != "not"

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}{% if from_astra %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %} · Living Ink{% endblock %}
+{% block title %}{% if from_ai %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %} · Living Ink{% endblock %}
 {% block content %}
 {% if lesson %}<a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>{% endif %}
-<h1>{% if from_astra %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %}</h1>
-{% if from_astra %}
+<h1>{% if from_ai %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %}</h1>
+{% if from_ai %}
 <p>{% if additions %}{% translate "Review the suggested key points. Nothing has been saved yet." %}{% else %}{% translate "No new key points were added." %}{% endif %}</p>
 {% if doubts %}
 <section class="warning">
@@ -14,23 +14,37 @@
   {% endfor %}
 </section>
 {% else %}
-<p>{% translate "Astra found nothing in the notes that looks clearly wrong." %}</p>
+<p>{% translate "The AI found nothing in the notes that looks clearly wrong." %}</p>
 {% endif %}
 {% endif %}
 <form method="post"{% if lesson %} action="{% url 'lesson-edit' lesson.pk %}"{% endif %}>
   {% csrf_token %}
-  {% if from_astra %}
   {{ form.non_field_errors }}
   {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+  {% if from_ai %}
   {{ form.key_points.as_field_group }}
-  <details{% if form.kind.errors or form.source.errors or form.title.errors %} open{% endif %}>
+  <details{% if form.link.errors or form.kind.errors or form.source.errors or form.title.errors %} open{% endif %}>
     <summary>{% translate "Lesson details" %}</summary>
-    {{ form.kind.as_field_group }}
-    {{ form.source.as_field_group }}
-    {{ form.title.as_field_group }}
+  {% endif %}
+  {{ form.link.as_field_group }}
+  {% if not lesson %}
+  <details class="fold"{% if form.is_bound %} open{% endif %}>
+    <summary>{% translate "Book, course or video details" %}</summary>
+  {% endif %}
+  {{ form.kind.as_field_group }}
+  {% if form.link.value and not form.link.errors %}
+  {% if form.source.errors or form.title.errors %}
+  <p class="hint">{% translate "Enter the channel in the author field and the video title in the lesson field." %}</p>
+  {% endif %}
+  {% endif %}
+  {{ form.source.as_field_group }}
+  {{ form.title.as_field_group }}
+  {% if not lesson %}</details>{% endif %}
+  {% if from_ai %}
   </details>
-  {% else %}
-  {{ form.as_div }}
+  {% elif not ai or "key_points" in form.data %}
+  {# With AI nobody has to write them. #}
+  {{ form.key_points.as_field_group }}
   {% endif %}
   <div class="actions">
     <button class="primary">{% translate "Save" %}</button>

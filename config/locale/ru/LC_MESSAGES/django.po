@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 17:23+0000\n"
+"POT-Creation-Date: 2026-12-23 18:01+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,29 +22,43 @@ msgstr "Выбери вариант"
 msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
 msgstr "Проверь %(username)s и пароль. Большие и маленькие буквы различаются."
 
-#: lessons/astra.py
-msgid "Astra is already working. Wait for it to finish and try again."
-msgstr "Astra уже занята. Дождись, пока она закончит, и попробуй ещё раз."
+#: lessons/ai.py
+msgid "The lesson was changed while the AI was working. Your own labels are saved. Try again."
+msgstr "Пока ИИ работал, урок изменился. Твои оценки сохранены. Попробуй ещё раз."
 
-#: lessons/astra.py
-msgid "You’ve reached your Codex usage limit. Astra changed nothing. Try again later."
-msgstr "Лимит Codex исчерпан. Astra ничего не изменила. Попробуй позже."
+#: lessons/ai.py
+msgid "The AI is already working. Wait and try again."
+msgstr "ИИ уже отвечает. Подожди и попробуй ещё раз."
 
-#: lessons/astra.py
-msgid "Sign in to Codex and try again. Astra changed nothing."
-msgstr "Войди в Codex и попробуй ещё раз. Astra ничего не изменила."
+#: lessons/ai.py
+#, python-format
+msgid "You’ve reached your %(account)s usage limit. Try again later."
+msgstr "Лимит %(account)s исчерпан. Попробуй позже."
 
-#: lessons/astra.py
-msgid "Astra could not read your notes. Nothing was changed. Try again or enter the key points by hand."
-msgstr "Astra не смогла прочитать конспект. Ничего не изменилось. Попробуй ещё раз или впиши ключевые мысли вручную."
+#: lessons/ai.py
+#, python-format
+msgid "Sign in to %(account)s and try again."
+msgstr "Войди в %(account)s и попробуй ещё раз."
 
-#: lessons/astra.py
-msgid "Astra could not check your retelling. Your own labels are saved. Try again or label by hand."
-msgstr "Astra не смогла проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или оцени вручную."
+#: lessons/ai.py
+msgid "The AI could not check your retelling. The retelling is saved. Try again."
+msgstr "ИИ не смог проверить пересказ. Пересказ сохранён. Попробуй ещё раз."
 
-#: lessons/astra.py
-msgid "The lesson was changed while Astra was working. Your own labels are saved. Try again."
-msgstr "Пока Astra работала, урок изменился. Твои оценки сохранены. Попробуй ещё раз."
+#: lessons/ai.py
+msgid "The AI could not read your notes. Try again with clearer photos."
+msgstr "ИИ не смог прочитать конспект. Попробуй ещё раз с более чёткими фотографиями."
+
+#: lessons/ai.py
+msgid "The AI could not check your retelling. Your own labels are saved. Try again or label by hand."
+msgstr "ИИ не смог проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или оцени вручную."
+
+#: lessons/forms.py
+msgid "YouTube link (optional)"
+msgstr "Ссылка на YouTube (необязательно)"
+
+#: lessons/forms.py
+msgid "Paste the link and save. Living Ink can fill in the channel and video title from YouTube."
+msgstr "Вставь ссылку и нажми «Сохранить». Living Ink подставит названия канала и видео с YouTube."
 
 #: lessons/forms.py
 msgid "Kind"
@@ -64,8 +78,12 @@ msgstr "Ключевые мысли"
 
 #: lessons/forms.py
 #, python-brace-format
-msgid "What matters most in your notes, in your own words. One point per line, {least} to {most} points. You can leave this empty and come back later."
-msgstr "Запиши самое важное из конспекта своими словами. От {least} до {most} мыслей, каждую с новой строки. Можно оставить поле пустым и вернуться позже."
+msgid "One point per line, {least} to {most} points. You can leave this empty."
+msgstr "От {least} до {most} мыслей, каждая с новой строки. Поле можно оставить пустым."
+
+#: lessons/forms.py
+msgid "This is not a link to a YouTube video."
+msgstr "Нужна ссылка на видео с YouTube."
 
 #: lessons/forms.py
 #, python-brace-format
@@ -210,9 +228,18 @@ msgstr "Готовлю фото…"
 msgid "Could not prepare this photo. Try a smaller photo or export it as a JPEG."
 msgstr "Не удалось подготовить фото. Возьми фото поменьше или сохрани его как JPEG."
 
-#: templates/lessons/ask_astra.html
+#: templates/lessons/ask_ai.html
 msgid "Stop waiting"
 msgstr "Не ждать"
+
+#: templates/lessons/ask_ai.html
+msgid "Living Ink requests subtitles from YouTube and sends them too if available."
+msgstr "Если Living Ink получит субтитры с YouTube, они тоже уйдут."
+
+#: templates/lessons/ask_ai.html
+#, python-format
+msgid "%(company)s gets it through your %(account)s account, and %(model)s answers."
+msgstr "Данные получит %(company)s через твой аккаунт %(account)s. Отвечает %(model)s."
 
 #: templates/lessons/drops.html
 msgid "Total drops:"
@@ -246,36 +273,28 @@ msgid "Delete"
 msgstr "Удалить"
 
 #: templates/lessons/lesson_detail.html
+msgid "Watch on YouTube"
+msgstr "Смотреть на YouTube"
+
+#: templates/lessons/lesson_detail.html
 msgid "Retell from memory"
 msgstr "Пересказать по памяти"
-
-#: templates/lessons/lesson_detail.html
-msgid "Add your notes"
-msgstr "Добавь конспект"
-
-#: templates/lessons/lesson_detail.html
-msgid "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here."
-msgstr "Пиши конспект от руки, на бумаге, пока читаешь или смотришь. Потом сфотографируй каждую страницу и добавь сюда."
 
 #: templates/lessons/lesson_detail.html
 msgid "Add 3 to 12 key points to start a retelling."
 msgstr "Для пересказа нужно от 3 до 12 ключевых мыслей."
 
 #: templates/lessons/lesson_detail.html
-msgid "No key points yet. You can enter them yourself when your notes are ready."
-msgstr "Ключевых мыслей пока нет. Их можно вписать, когда конспект готов."
-
-#: templates/lessons/lesson_detail.html
-msgid "Enter key points"
-msgstr "Вписать ключевые мысли"
+msgid "Enter key points by hand"
+msgstr "Вписать ключевые мысли вручную"
 
 #: templates/lessons/lesson_detail.html
 msgid "Retellings"
 msgstr "Пересказы"
 
 #: templates/lessons/lesson_detail.html
-msgid "No retellings yet. Explain the lesson from memory, then compare it with your key points."
-msgstr "Пересказов пока нет. Объясни урок по памяти, потом сравни с ключевыми мыслями."
+msgid "No retellings yet. Explain the lesson from memory, then see what you missed."
+msgstr "Пересказов пока нет. Расскажи урок по памяти и узнай, что упущено."
 
 #: templates/lessons/lesson_detail.html
 msgid "View result"
@@ -286,12 +305,24 @@ msgid "Not finished · Continue labelling"
 msgstr "Не закончено · Продолжить оценку"
 
 #: templates/lessons/lesson_detail.html
+msgid "Not checked yet"
+msgstr "Ещё не проверено"
+
+#: templates/lessons/lesson_detail.html
 msgid "Key points changed since the previous retelling"
 msgstr "После прошлого пересказа ключевые мысли изменились"
 
 #: templates/lessons/lesson_detail.html templates/lessons/retelling.html
 msgid "Notes"
 msgstr "Конспект"
+
+#: templates/lessons/lesson_detail.html
+msgid "Add your notes"
+msgstr "Добавь конспект"
+
+#: templates/lessons/lesson_detail.html
+msgid "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here."
+msgstr "Пиши конспект от руки, на бумаге, пока читаешь или смотришь. Потом сфотографируй каждую страницу и добавь сюда."
 
 #: templates/lessons/lesson_detail.html
 msgid "This lesson already has 10 pages. Remove a page before adding another."
@@ -337,12 +368,20 @@ msgid "“%(quote)s”"
 msgstr "«%(quote)s»"
 
 #: templates/lessons/lesson_form.html
-msgid "Astra found nothing in the notes that looks clearly wrong."
-msgstr "Явных ошибок в конспекте Astra не нашла."
+msgid "The AI found nothing in the notes that looks clearly wrong."
+msgstr "Явных ошибок в конспекте ИИ не нашёл."
 
 #: templates/lessons/lesson_form.html
 msgid "Lesson details"
 msgstr "Об уроке"
+
+#: templates/lessons/lesson_form.html
+msgid "Book, course or video details"
+msgstr "Сведения о книге, курсе или видео"
+
+#: templates/lessons/lesson_form.html
+msgid "Enter the channel in the author field and the video title in the lesson field."
+msgstr "В поле для автора впиши название канала, а в поле для урока — название видео."
 
 #: templates/lessons/lesson_form.html
 msgid "Save"
@@ -385,8 +424,8 @@ msgid "Remove page %(number)s"
 msgstr "Убрать страницу %(number)s"
 
 #: templates/lessons/point.html
-msgid "Astra’s evidence could not be verified. Choose a label."
-msgstr "Не удалось проверить, на чём основана оценка Astra. Выбери оценку самостоятельно."
+msgid "The AI’s evidence could not be verified. Choose a label."
+msgstr "Не удалось проверить, на чём основана оценка ИИ. Выбери оценку самостоятельно."
 
 #: templates/lessons/point.html
 msgid "See quote or change label"
@@ -397,16 +436,16 @@ msgid "Change label"
 msgstr "Изменить оценку"
 
 #: templates/lessons/read_notes.html
-msgid "Read my notes with Astra"
-msgstr "Прочитать конспект с Astra"
+msgid "Read my notes with AI"
+msgstr "Прочитать конспект с ИИ"
 
 #: templates/lessons/read_notes.html
-msgid "Astra is reading…"
-msgstr "Astra читает…"
+msgid "The AI is reading…"
+msgstr "ИИ читает…"
 
 #: templates/lessons/read_notes.html
-msgid "Sends your photos and saved key points to OpenAI through your Codex account."
-msgstr "Фото и сохранённые ключевые мысли уйдут в OpenAI через твой аккаунт Codex."
+msgid "Sends your photos and saved key points."
+msgstr "Living Ink отправит фото и сохранённые ключевые мысли."
 
 #: templates/lessons/retell.html
 msgid "Retell"
@@ -539,12 +578,12 @@ msgid "Your drop total stays the same."
 msgstr "Количество капель не изменилось."
 
 #: templates/lessons/retelling.html
-msgid "With a contradiction or a correction from Astra, the limit for this retelling is seven drops."
-msgstr "Если есть противоречие или поправка Astra, за пересказ можно получить до семи капель."
+msgid "With a contradiction or a correction from the AI, the limit for this retelling is seven drops."
+msgstr "Если есть противоречие или поправка ИИ, за пересказ можно получить до семи капель."
 
 #: templates/lessons/retelling.html
-msgid "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right."
-msgstr "Процент рассчитан только по твоим сохранённым ключевым мыслям. По нему нельзя судить, насколько хорошо ты помнишь всю главу и верен ли конспект."
+msgid "The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct."
+msgstr "Процент учитывает только ключевые мысли, сохранённые вместе с этим пересказом. По нему нельзя судить, насколько хорошо ты помнишь всю главу и верны ли сами мысли."
 
 #: templates/lessons/retelling.html
 msgid "You recalled all your key points."
@@ -559,8 +598,8 @@ msgid "Go through the whole lesson again, then retell it."
 msgstr "Повтори весь урок и снова перескажи его."
 
 #: templates/lessons/retelling.html
-msgid "Check the source where your notes and retelling disagree."
-msgstr "Сверь с источником места, где конспект и пересказ расходятся."
+msgid "Check the source where the key points and your retelling disagree."
+msgstr "Сверь с источником те места, где пересказ расходится с ключевыми мыслями."
 
 #: templates/lessons/retelling.html
 msgid "Review the points you missed or only partly recalled, then try again."
@@ -576,48 +615,76 @@ msgid "Save labels"
 msgstr "Сохранить оценки"
 
 #: templates/lessons/retelling.html
-msgid "Ask Astra again"
-msgstr "Спросить Astra ещё раз"
+msgid "Your retelling is saved. Reopen it when AI is available to check it."
+msgstr "Пересказ сохранён. Когда ИИ снова будет доступен, открой этот пересказ для проверки."
 
 #: templates/lessons/retelling.html
-msgid "Help Astra identify the source"
-msgstr "Помоги Astra определить источник"
+msgid "Ask the AI again"
+msgstr "Спросить ИИ ещё раз"
 
 #: templates/lessons/retelling.html
-msgid "Astra doesn’t know this part well enough to judge your understanding."
-msgstr "Astra недостаточно хорошо знает эту часть, чтобы оценить, насколько верно ты понимаешь автора."
+msgid "Help the AI identify the source"
+msgstr "Помоги ИИ определить источник"
 
 #: templates/lessons/retelling.html
-msgid "Include the author’s name and the exact title in the lesson. Specify the chapters or section you studied, then try again."
-msgstr "Укажи в уроке автора и точное название, а также главы или раздел. Потом попробуй ещё раз."
+msgid "The AI doesn’t know this part well enough to judge your understanding."
+msgstr "ИИ недостаточно хорошо знает эту часть, чтобы оценить, насколько верно ты понимаешь автора."
+
+#: templates/lessons/retelling.html
+msgid "If it’s on YouTube, add the video link. Otherwise, check the author, exact title and chapter or lesson. Save your changes, then reopen this retelling and try again."
+msgstr "Если видео есть на YouTube, добавь ссылку. Иначе уточни автора, название и главу или урок. Сохрани изменения, снова открой этот пересказ и повтори проверку."
+
+#: templates/lessons/retelling.html
+msgid "Living Ink couldn’t get subtitles from YouTube."
+msgstr "Не удалось получить субтитры с YouTube."
+
+#: templates/lessons/retelling.html
+msgid "Check the link, channel name and video title, or try again later."
+msgstr "Проверь ссылку, канал и название видео или попробуй ещё раз позже."
+
+#: templates/lessons/retelling.html
+msgid "The subtitles don’t give the AI enough information to judge your understanding. Check that the link opens the right video."
+msgstr "По этим субтитрам ИИ не может оценить, насколько верно ты понимаешь автора. Проверь, то ли видео открывается по ссылке."
+
+#: templates/lessons/retelling.html
+msgid "You can also add photos of your notes to the lesson and let the AI read them."
+msgstr "Ещё можно добавить к уроку фото конспекта, чтобы ИИ его прочитал."
 
 #: templates/lessons/retelling.html
 msgid "How well did you understand the author?"
 msgstr "Насколько хорошо ты понимаешь автора?"
 
 #: templates/lessons/retelling.html
-msgid "Let Astra check your retelling"
-msgstr "Пусть Astra проверит пересказ"
+msgid "Let the AI check your retelling"
+msgstr "Пусть ИИ проверит пересказ"
 
 #: templates/lessons/retelling.html
-msgid "Astra checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen."
-msgstr "Astra проверит, как ты понимаешь автора, и сравнит пересказ с ключевыми мыслями. Она поставит только недостающие оценки."
+msgid "The AI first writes and saves key points without seeing your retelling. Then it checks your retelling against them and assesses your understanding of the author. It can make mistakes."
+msgstr "Сначала ИИ составит и сохранит ключевые мысли, не видя твой пересказ. Затем сравнит с ними пересказ и проверит, как ты понимаешь автора. Возможны ошибки."
 
 #: templates/lessons/retelling.html
-msgid "Check with Astra"
-msgstr "Проверить с Astra"
+msgid "Check with AI"
+msgstr "Проверить с ИИ"
 
 #: templates/lessons/retelling.html
-msgid "Astra is checking…"
-msgstr "Astra проверяет…"
+msgid "The AI is checking…"
+msgstr "ИИ проверяет…"
 
 #: templates/lessons/retelling.html
-msgid "Sends the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points to OpenAI through your Codex account."
-msgstr "Living Ink отправит в OpenAI через твой аккаунт Codex имя автора, название источника, название главы или урока, весь пересказ и все сохранённые ключевые мысли."
+msgid "Sends the source type, the author’s name, the source title, the chapter or lesson title and your full retelling."
+msgstr "Living Ink отправит тип источника, имя автора, название источника, название главы или урока и весь пересказ."
 
 #: templates/lessons/retelling.html
-msgid "Astra receives each point’s number and a list of the numbers that still need a label."
-msgstr "Astra также получит номера всех мыслей и отдельный список номеров тех, что ещё не оценены."
+msgid "The AI checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen."
+msgstr "ИИ проверит, как ты понимаешь автора, и сравнит пересказ с ключевыми мыслями. Он поставит только недостающие оценки."
+
+#: templates/lessons/retelling.html
+msgid "Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points."
+msgstr "Living Ink отправит тип источника, имя автора, название источника, название главы или урока, весь пересказ и все сохранённые ключевые мысли."
+
+#: templates/lessons/retelling.html
+msgid "The AI receives each point’s number and a list of the numbers that still need a label."
+msgstr "ИИ также получит номера всех мыслей и отдельный список номеров тех, что ещё не оценены."
 
 #: templates/lessons/retelling.html
 msgid "Or compare by hand"
@@ -723,8 +790,8 @@ msgid "How you understood the author"
 msgstr "Как ты понимаешь автора"
 
 #: templates/lessons/understanding.html
-msgid "Astra knows the source but is unsure exactly what this part covers."
-msgstr "Astra знает источник, но не уверена, что именно входит в эту часть."
+msgid "The AI knows the source but is unsure exactly what this part covers."
+msgstr "ИИ знает источник, но не уверен, что именно входит в эту часть."
 
 #: templates/lessons/understanding.html
 msgid "What to reconsider"
@@ -739,12 +806,21 @@ msgid "The author’s main idea"
 msgstr "Главная мысль автора"
 
 #: templates/lessons/understanding.html
-msgid "Astra knows this part of the source well."
-msgstr "Эту часть источника Astra знает хорошо."
+msgid "The AI knows this part of the source well."
+msgstr "Эту часть источника ИИ знает хорошо."
 
 #: templates/lessons/understanding.html
-msgid "Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score."
-msgstr "Astra отвечает по памяти и может ошибаться, особенно в том, в какой главе встречается та или иная мысль. Этот разбор не влияет на процент."
+msgid "The AI based this judgement on the video’s subtitles, which can contain errors. This judgement doesn’t affect your recall score."
+msgstr "ИИ опирается на субтитры к видео. В них могут быть ошибки. Этот разбор не влияет на процент."
+
+#: templates/lessons/understanding.html
+msgid "The AI answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score."
+msgstr "ИИ отвечает по памяти и может ошибаться, особенно в том, в какой главе встречается та или иная мысль. Этот разбор не влияет на процент."
+
+#: templates/lessons/understanding.html
+#, python-format
+msgid "Answered by %(model)s"
+msgstr "Ответила модель %(model)s"
 
 #: templates/registration/login.html
 msgid "Sign in"

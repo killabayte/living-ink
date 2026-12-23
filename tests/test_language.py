@@ -3,6 +3,7 @@
 import ast
 import html
 import re
+from dataclasses import replace
 from gettext import GNUTranslations
 
 import pytest
@@ -11,6 +12,7 @@ from django.urls import reverse
 from django.utils.translation import gettext, override
 
 from config import settings as real
+from config.ai import MODELS
 from lessons import views
 from lessons.forms import RetellingForm
 from lessons.models import Lesson, NotePage
@@ -28,7 +30,7 @@ VIEW = {
     "corrections": [{"said": "сказано", "meant": "имелось в виду"}],
     "question": "Почему?",
 }
-NAMES = "Living Ink Astra Codex OpenAI JavaScript JPEG Mac Windows H English anna"
+NAMES = "Living Ink Claude Anthropic Opus YouTube JavaScript JPEG Mac Windows H English anna"
 
 
 @pytest.fixture
@@ -92,8 +94,8 @@ def test_every_page_is_russian(client, lesson, russian, settings):
     urls += [reverse("lesson-delete", args=[lesson.pk])]
     urls += [reverse("retelling-delete", args=[open_.pk])]
     urls += [reverse("page-delete", args=[page.pk])]
-    for codex in (None, "codex"):
-        settings.CODEX = codex
+    for model in (None, MODELS["opus"]):
+        settings.AI = model
         for url in urls:
             answer = client.get(url)
             assert answer.status_code == 200 and '<html lang="ru">' in answer.text
@@ -135,18 +137,18 @@ def test_every_message_is_russian(client, lesson, russian, monkeypatch, settings
         assert not latin(answer), number
 
     lesson.pages.create(image=b"x")
-    settings.CODEX = "/no/such/program"
+    settings.AI = replace(MODELS["opus"], program="/no/such/program")
     for thing in (lesson, retold(lesson, [""] * 4)):
         url = thing.get_absolute_url()
-        answer = client.post(url, {"astra": "1", "seen": ",,,"})
-        assert "Astra не смогла" in answer.text and not latin(answer)
+        answer = client.post(url, {"ai": "1", "seen": ",,,"})
+        assert "ИИ не смог" in answer.text and not latin(answer)
     draft = [{"page": 1, "statement": "Сказано", "reason": "Причина"}]
     for additions, doubts in ((["Ещё мысль"], draft), ([], [])):
         monkeypatch.setattr(
-            views.astra, "read_notes", lambda *_, a=additions, d=doubts: (a, d)
+            views.ai, "read_notes", lambda *_, a=additions, d=doubts: (a, d)
         )
-        answer = client.post(lesson.get_absolute_url(), {"astra": "1"})
-        assert "Сверь" in answer.text or "не нашла" in answer.text
+        answer = client.post(lesson.get_absolute_url(), {"ai": "1"})
+        assert "Сверь" in answer.text or "не нашёл" in answer.text
         assert not latin(answer)
 
 

@@ -9,14 +9,13 @@
 | Step | What the reader does | First version |
 | --- | --- | --- |
 | **1. Write** | Makes detailed notes by hand while reading or watching | Yes: photograph the pages and see them in the application |
-| **2. Repeat** | Goes through the material again and retells it again | Yes: add pages and key points, and retell as often as needed |
+| **2. Repeat** | Goes through the material again and retells it again | Yes: add pages, and retell as often as needed |
 | **3. Retell** | Explains the lesson from memory, without the notes | Yes: by voice or typing, with a score |
 | **4. Apply** | Does exercises and uses the knowledge | No. How this should work is open. See [Later](LATER.md) |
 
 ```mermaid
 flowchart LR
-    Write["Write notes by hand<br>and photograph them"] --> Points["Name the<br>key points"]
-    Points --> Retell["Retell without<br>the notes"]
+    Write["Name the video or book,<br>photograph notes if you like"] --> Retell["Retell without<br>the notes"]
     Retell --> Gaps["See the score,<br>the gaps and the notes"]
     Gaps -->|"study again, add to the notes"| Retell
 ```
@@ -32,14 +31,16 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos, displays them when opened, and keeps a retelling on the page until it is saved. No JavaScript build. | A screen that readers need cannot work as a form |
 | Accounts | Django's standard user model. The operator creates accounts by hand. No public sign-up. | Creating accounts by hand becomes a burden |
 | Database | SQLite in WAL mode in `~/Library/Application Support/Living Ink/`, with short write transactions. The data survives a change of checkout. | Measured write contention or a second application host |
-| Language | Russian, whatever the language of the browser. A reader can choose English at the foot of a page, and a cookie remembers it on that device. Django's translation with one compiled catalogue in the repository. Astra answers in the language of the notes or the retelling. | A reader needs Ukrainian or another language |
+| Language | Russian, whatever the language of the browser. A reader can choose English at the foot of a page, and a cookie remembers it on that device. Django's translation with one compiled catalogue in the repository. The AI writes key points in the language of the page and answers in the language of the notes or the retelling. | A reader needs Ukrainian or another language |
 | Hosting | The owner's Mac. One Gunicorn worker with two threads. Only the Mac can connect by default. The owner can enable access from a phone on trusted home Wi-Fi while the Mac is awake. | The owner needs access away from home, greater availability or another reader |
 | Deployment | Run `./start` from a checkout that passed the checks. The launcher uses the locked dependencies, backs up existing data when due, applies migrations and starts Gunicorn. `./start phone` also enables Wi-Fi access and prevents idle system sleep while running. | Starting or updating the application by hand becomes a burden |
 | Checks | One GitHub Actions workflow runs Ruff and pytest, builds the production image and smoke-tests the container. Dependencies are locked with uv. The owner checks photo capture and keyboard dictation on a real phone before first use. | |
 | Voice | The dictation built into the reader's phone or computer, in an ordinary text field. The application receives text and never audio. | At least two of three real retellings are abandoned or need heavy correction |
-| Notes | The reader writes notes on paper and photographs them. They can ask Astra to suggest key points and flag possible mistakes. The reader reviews and saves the key points. | Astra often misreads the owner's handwriting, or another reader needs this |
-| Assessment | The reader can label each key point by hand or ask Astra to assess the remaining points against the retelling. The reader can change any label. Code computes the score. In the same call Astra judges how well the reader understood the author. That never counts for the score. | The reader often has to correct Astra, or another reader needs this |
-| Reward | Drops of ink for a finished retelling, six levels and a personal record on the result page. Computed from the saved retellings on each request. Nothing is stored and Astra is not asked. | The history of one reader makes the page slow |
+| Notes | The reader writes notes on paper and photographs them. They can ask the AI to suggest key points and flag possible mistakes. The reader reviews and saves the key points. | The AI often misreads the owner's handwriting, or another reader needs this |
+| Assessment | The AI writes the key points for the first retelling and labels them, and the reader can change any label. Code computes the score. The AI also judges how well the reader understood the author. That never counts for the score. | The reader often has to correct the AI, or another reader needs this |
+| Videos | An optional YouTube link. Its public subtitles go to the AI and are not stored. `youtube-transcript-api` reads them, because YouTube offers no official way without an account. | YouTube refuses often, or a needed video is elsewhere |
+| Model | Opus 5.6 through the `claude` command. `LIVING_INK_MODEL` chooses another one from the table in `config/ai.py`. | A cheaper model gives the same labels on real retellings |
+| Reward | Drops of ink for a finished retelling, six levels and a personal record on the result page. Computed from the saved retellings on each request. Nothing is stored and the AI is not asked. | The history of one reader makes the page slow |
 | Reminders | None | |
 
 **Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A rented server is not needed while the owner is the only reader and uses the application at home.
@@ -63,17 +64,29 @@ We do not promise that writing by hand works better than typing. Repeated studie
 
 ## Key points
 
-After writing the notes, the reader names three to twelve key points of the lesson in their own words, one per line. Astra can read the photos and suggest them. The suggestions open in the ordinary edit form, together with up to three statements in the notes that look wrong, or with a line saying that Astra found none, and nothing is saved until the reader saves. They are what a retelling is compared with. The reader can change them later. Each retelling keeps the points it was compared with.
+A retelling is compared with three to twelve key points. Nobody has to write them. The owner tried typing them on a phone on 23 December 2026 and rejected it.
 
-The result page says “This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right.”
+- **The AI writes them** when the first retelling of a lesson is checked: from the subtitles of the video, or from memory when it knows this exact part well. That call does not contain the retelling, or the points would follow what the reader said. The points are saved with the lesson, so later retellings are compared with the same ones.
+- **The AI reads them from the photographed notes** when the reader asks for it. The suggestions open in the edit form, together with up to three statements in the notes that look wrong, or with a line saying that the AI found none. Nothing is saved until the reader saves.
+- **The reader types them** only without the AI. With the AI the edit form does not show them. For another set, delete the lesson and add it again.
 
-The application does not accept the text of a commercial chapter, a transcript or slides. A reader's own notes in their own words are enough for a book, a course and a video alike.
+When the AI does not know the part and there are no subtitles, it writes nothing. The page then asks for a link, a more exact name or photos of the notes. The retelling stays saved and can be checked later. Each retelling keeps the points it was compared with.
+
+The result page says “The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct.”
+
+The application does not accept the text of a commercial chapter or slides.
+
+## Videos
+
+A link to a YouTube video is enough for a new lesson. The code takes only the video's id out of it and stores the plain address, so the server never opens an address that a reader typed. The channel and the title come from YouTube's oEmbed address and fill only the fields the reader left empty.
+
+The subtitles are fetched when the reader asks for a check. Those written by people come before recognised speech, then English, Russian and Ukrainian before other languages. More than 150,000 characters, about three hours, are not used. The text goes to the AI and is never stored, shown or logged. Without subtitles the lesson works like one without a link, and the page says so.
 
 ## Retelling
 
 1. The reader starts a retelling. The page shows the title of the lesson and an empty text field. The page and its HTML source contain no notes, key points or earlier retellings.
 2. The reader dictates with the device's own dictation or types up to 20,000 characters, corrects misheard words and submits. Living Ink receives no audio and stores no drafts. With JavaScript enabled, the writing page keeps the text until the server confirms the save. The submitted text and the key points saved with it are then frozen.
-3. The page offers the check by Astra first and labelling by hand second. The text and the photographed notes are at hand. The reader gives each point one label, or asks Astra to fill in the labels that are still open. Afterwards the score and the next step come first, then Astra's judgement, then the points that need attention. A saved label can be changed behind a fold. Astra gives a short reason for each label and quotes the retelling unless the point is missing. The same press also asks how well the reader understood the author, see [Astra](#astra).
+3. The page offers the check by the AI. If the retelling already has key points, the reader can also label them by hand, and the AI fills in only the labels that are still open. Afterwards the score and the next step come first, then the AI's judgement, then the points that need attention. A saved label can be changed behind a fold. The AI gives a short reason for each label and quotes the retelling unless the point is missing. The same press also asks how well the reader understood the author, see [AI](#ai).
 4. The page shows the score, the gaps and the advice.
 
 Until every point has a label there is no score. An unfinished labelling can be continued later. The reader can correct a label afterwards. A new retelling is always a new record, and the lesson page lists all of them with date and score.
@@ -101,33 +114,37 @@ Two scores of one lesson can be compared only when the key points were the same.
 
 A finished retelling earns drops of ink. The rules reward what makes a chapter stay in memory, and repeating by itself gains nothing.
 
-- One drop for each full 10%, at most 10. At most 7 if a point is contradicted or Astra corrected the reader.
+- One drop for each full 10%, at most 10. At most 7 if a point is contradicted or the AI corrected the reader.
 - A pause between two neighbouring retellings of a chapter adds 3 drops after 7 days or 5 after 30, if the first earned at least 5 and the second at least 8.
 - For each chapter only the best retelling and the best pause count, together at most 15. Lessons of the same kind with the same source and title are one chapter.
 - Levels start at 0, 10, 35, 80, 150 and 300 drops: Reader, Learner, Seeker, Scholar, Master of the Pen, Keeper.
 
 A result page shows what that retelling added in order of submission. Changing a label or deleting a retelling changes the drops. The reader competes only with their own record. Percentages are compared only between retellings with the same key points.
 
-## Astra
+## AI
 
-Astra helps only when the reader presses a button, and everything can be done by hand. The application runs `codex exec` on the owner's Mac with the model `gpt-6.3-astra`, high effort and fast mode off, using the owner's own Codex login. The buttons exist in home mode and development when the `codex` command is found. The production container has none.
+The AI works only when the reader presses a button. The application runs a command on the owner's Mac with the owner's own login: `claude` for Opus 5.6 (the default) and Sonnet 5.6, `codex` for Astra 6.3, Terra 6.1 and Luna 6, all with high effort. The page names the model and the company that gets the data. The buttons exist in home mode and development when the command is found. The production container has none.
 
-Living Ink allows one Codex call at a time per application process and gives it a two-minute timeout. One press starts at most one Codex call. A successful call returns one answer. Codex's tools and its own long instructions are left out, and Living Ink never repeats a call by itself. Measured on 23 December 2026: about 6,500 input tokens to check a retelling, about 12,000 to read two photographed pages. When the connection breaks, Codex itself can reconnect up to five times within the two minutes. The photos are read only when the reader asks for key points. Checking a retelling sends text only. Code requires each requested point exactly once. For a missing point the quote must be empty. For every other label the quote must occur in the retelling, ignoring case and differences in whitespace. If the quote fails this check, Astra leaves the label unchanged. Code computes the score. When a call fails, Astra changes nothing. A call uses the owner's Codex allowance. The label form preserves labels the reader left alone. If the reader changes the same label on two pages, the last manual save wins. The reader's labels are saved as soon as the button is pressed, and Astra only fills in the ones still missing. The lesson form is refused when the lesson has changed since, and keeps the typed text.
+On 23 December 2026 all five models checked one invented retelling of a public video against the same eleven points. They gave the same labels and found both planted mistakes. That is one example and no proof of equal quality. With Opus 5.6 the first check of a retelling, two calls, took 20 seconds, and reading one photographed page took 3.
+
+Living Ink allows one call at a time per application process and gives it a two-minute timeout. One press starts one call, or two for the first retelling of a lesson. Living Ink never repeats a call by itself. The commands' tools and their own long instructions are left out. The command does not get the application's secret key or an API key, so a call uses the owner's subscription. Neither command keeps a record of the conversation.
+
+Code requires each requested point exactly once. For a missing point the quote must be empty. For every other label the quote must occur in the retelling, ignoring case and differences in whitespace. If the quote fails this check, the label stays open. Code computes the score. When a call fails, nothing it was asked for is changed. The label form preserves labels the reader left alone. If the reader changes the same label on two pages, the last manual save wins. The reader's labels are saved as soon as the button is pressed, and the AI only fills in the ones still missing. The lesson form is refused when the lesson has changed since, and keeps the typed text.
 
 A check of a retelling has two levels, answered in one call.
 
-1. **What the reader remembered.** Astra compares the retelling with the reader's own key points and labels them. It does not ask whether a point is true. The score comes from these labels alone.
-2. **How well the reader understood the author.** Astra uses what it knows about the source, compares it with the key points and the retelling, and gives the author's main idea, a verdict, up to three corrections and a question. The application shows this below the score and warns that it comes from memory and can be wrong.
+1. **What the reader remembered.** The AI compares the retelling with the saved key points and labels them. It does not ask whether a point is true. The score comes from these labels alone.
+2. **How well the reader understood the author.** The AI compares the retelling with the subtitles, or with what it knows about the source, and gives the author's main idea, a verdict, up to three corrections and a question. The application shows this below the score and says whether it rests on subtitles or on memory.
 
-Astra says how well it knows the part studied: well, roughly or not. For a source it does not know there is no judgement, only the advice to name the source exactly and ask again. Every correction must quote the retelling or a key point, otherwise the code drops it. A new judgement replaces the previous one. When the title of the source or the chapter was changed during the call, the answer is discarded. When one of them is changed later, the page hides the judgement and the reader can ask again. Astra does not search the web: in a trial on 23 December 2026 with one well-known book it found the same three planted mistakes with and without a search, and the search used five times as many input tokens.
+Without subtitles the AI says how well it knows the part studied: well, roughly or not. For a source it does not know there is no judgement, only advice. Every correction must quote the retelling or a key point, otherwise the code drops it. A new judgement replaces the previous one. When the source, the chapter or the link was changed during the call, the answer is discarded. When one of them is changed later, the page hides the judgement and the reader can ask again. The AI does not search the web: in a trial on 23 December 2026 with one well-known book, Astra found the same three planted mistakes with and without a search, and the search used five times as many input tokens.
 
 ## Data
 
 | Record | Holds |
 | --- | --- |
-| `Lesson` | Owner, source kind (book, course or video), source title, title of the chapter or lesson, current key points |
+| `Lesson` | Owner, source kind (book, course or video), source title, title of the chapter or lesson, link to a video, current key points |
 | `NotePage` | Lesson, processed image |
-| `Retelling` | Lesson, submission token, text, time submitted, a frozen copy of the key points, one editable label per point, with Astra's quote and reason where Astra gave the label, and Astra's latest judgement of how well the reader understood the author |
+| `Retelling` | Lesson, submission token, text, time submitted, a frozen copy of the key points, one editable label per point, with the AI's quote and reason where it gave the label, and its latest judgement of how well the reader understood the author, with the name of the model |
 
 There are no tables for books, courses, audio, schedules or scores. The score is computed from the labels.
 
@@ -135,7 +152,8 @@ There are no tables for books, courses, audio, schedules or scores. The score is
 
 - Every reader page requires a login, and a reader can reach only their own records. Repeated failed logins are slowed down.
 - Notes, photos, key points and retellings never appear in application logs or error output. Debug mode is off during ordinary use. There is no Django admin, analytics or third-party script. The public repository holds fictional examples only.
-- Only when the reader asks, Living Ink sends lesson photos and saved key points, or a retelling with its key points and the details entered for the author, source title and chapter or lesson, to OpenAI through the reader's Codex account. Temporary photo copies are removed after the call. Living Ink does not log the submitted content or Astra's answers.
+- Only when the reader asks, Living Ink sends lesson photos and saved key points, or a retelling with its key points and the source type, author, source title and chapter or lesson, with the subtitles of a linked video, to the company of the chosen model through the reader's own account: Anthropic for Claude, OpenAI for Codex. Temporary photo copies are removed after the call. Living Ink does not log the submitted content or the answers.
+- YouTube gets the id of the video when a lesson with a link is saved without its names, and when a check needs the subtitles. It learns nothing about the reader except the network address of the Mac.
 - The application receives no audio. Whether speech is processed on the device or by its maker depends on the device, and the page says so.
 - Credentials, kubeconfig files, private cluster details and raw terminal output do not belong in the application, in a prompt or in the repository. Neither do real exam questions.
 - The owner is the only reader and operates the application. The database, secret key and local backups are kept outside the repository in a directory accessible only to the owner's macOS account. FileVault protects the Mac's storage at rest.

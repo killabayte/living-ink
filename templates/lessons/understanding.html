@@ -1,8 +1,8 @@
 {% load i18n %}
 <section class="card understanding">
   <h2>{% translate "How you understood the author" %}</h2>
-  {% if view.knowledge != "well" %}
-  <p class="hint">{% translate "Astra knows the source but is unsure exactly what this part covers." %}</p>
+  {% if not view.from_video and view.knowledge != "well" %}
+  <p class="hint">{% translate "The AI knows the source but is unsure exactly what this part covers." %}</p>
   {% endif %}
   <p>{{ view.verdict }}</p>
   {% if view.corrections %}
@@ -20,8 +20,13 @@
   </details>
   <details class="fold">
     <summary>{% translate "The author’s main idea" %}</summary>
-    {% if view.knowledge == "well" %}<p class="hint">{% translate "Astra knows this part of the source well." %}</p>{% endif %}
+    {% if not view.from_video and view.knowledge == "well" %}<p class="hint">{% translate "The AI knows this part of the source well." %}</p>{% endif %}
     <p>{{ view.author }}</p>
   </details>
-  <p class="hint">{% translate "Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score." %}</p>
+  {% if view.from_video %}
+  <p class="hint">{% translate "The AI based this judgement on the video’s subtitles, which can contain errors. This judgement doesn’t affect your recall score." %}</p>
+  {% else %}
+  <p class="hint">{% translate "The AI answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score." %}</p>
+  {% endif %}
+  {% if view.model %}<p class="hint">{% blocktranslate with model=view.model %}Answered by {{ model }}{% endblocktranslate %}</p>{% endif %}
 </section>

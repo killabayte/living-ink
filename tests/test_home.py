@@ -13,7 +13,7 @@ from tests.test_production import ROOT, manage
 
 HOME = {"LIVING_INK_HOME": "1"}
 SHOW = (
-    "from django.conf import settings as s; print(s.DEBUG, bool(s.CODEX), "
+    "from django.conf import settings as s; print(s.DEBUG, bool(s.AI), "
     "*[getattr(s, name) for name in ('SECURE_SSL_REDIRECT', 'SECURE_HSTS_SECONDS', "
     "'SESSION_COOKIE_SECURE', 'CSRF_COOKIE_SECURE', 'SECURE_PROXY_SSL_HEADER')])"
 )
@@ -31,14 +31,30 @@ SHOW = (
     ],
     ids=["development", "home", "production"],
 )
-def test_only_production_expects_https_and_has_no_astra(tmp_path, mode, expected):
-    (tmp_path / "codex").touch(mode=0o755)
+def test_only_production_expects_https_and_has_no_ai(tmp_path, mode, expected):
+    (tmp_path / "claude").touch(mode=0o755)
     path = f"{tmp_path}:{os.environ['PATH']}"
     result = manage(tmp_path, "shell", "-v0", "-c", SHOW, PATH=path, **mode)
     assert result.stdout.strip() == expected, result.stderr
 
 
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [("", "Opus 5.6"), ("sonnet", "Sonnet 5.6"), ("luna", "Luna 6")],
+)
+def test_the_model_can_be_chosen(tmp_path, name, expected):
+    for program in ("claude", "codex"):
+        (tmp_path / program).touch(mode=0o755)
+    path = f"{tmp_path}:{os.environ['PATH']}"
+    show = "from django.conf import settings as s; print(s.AI.name, s.AI.program)"
+    chosen = {"PATH": path, "LIVING_INK_MODEL": name} | HOME
+    result = manage(tmp_path, "shell", "-v0", "-c", show, **chosen)
+    assert result.stdout.startswith(f"{expected} {tmp_path}/"), result.stderr
+
+
 def test_home_mode_needs_its_settings_and_excludes_debug(tmp_path):
+    result = manage(tmp_path, "check", LIVING_INK_MODEL="gemini", **HOME)
+    assert "LIVING_INK_MODEL is one of: opus, sonnet, " in result.stderr
     result = manage(tmp_path, "check", LIVING_INK_SECRET_KEY="", **HOME)
     assert "LIVING_INK_SECRET_KEY is required" in result.stderr
     result = manage(tmp_path, "check", LIVING_INK_DEBUG="1", **HOME)

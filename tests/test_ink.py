@@ -55,7 +55,7 @@ def test_drops_of_one_retelling(tell, labels, corrections, expected):
     assert found.before is None and found.days is None and found.is_record
 
 
-def test_a_retelling_without_astra_counts(tell):
+def test_a_retelling_without_ai_counts(tell):
     one = tell("rrr")
     one.understanding = None
     one.save()

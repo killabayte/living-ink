@@ -6,9 +6,12 @@ over plain HTTP. Without either of them this is production.
 
 import os
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+
+from config.ai import DEFAULT, MODELS
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get("LIVING_INK_DEBUG") == "1"
@@ -32,8 +35,12 @@ ALLOWED_HOSTS = [
     for host in setting("LIVING_INK_HOSTS", "localhost,127.0.0.1").split(",")
 ]
 
-# Astra checks notes and retellings through the owner's Codex login, only at home.
-CODEX = shutil.which("codex") if DEBUG or HOME else None
+# The model answers through the owner's own login, so only at home. None: no AI.
+AI = MODELS.get(os.environ.get("LIVING_INK_MODEL", "").strip() or DEFAULT)
+if AI is None:
+    raise ImproperlyConfigured(f"LIVING_INK_MODEL is one of: {', '.join(MODELS)}.")
+program = shutil.which(AI.program) if DEBUG or HOME else None
+AI = replace(AI, program=program) if program else None
 
 INSTALLED_APPS = [
     "django.contrib.auth",
@@ -67,6 +74,7 @@ TEMPLATES = [
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
+                "config.ai.chosen",
             ],
         },
     },
