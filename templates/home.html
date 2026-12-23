@@ -1,15 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Hello, {{ user.get_username }}</h1>
-<p><a href="{% url 'lesson-new' %}">Add a lesson</a></p>
+<div class="heading">
+  <div>
+    <p class="hint">Hello, {{ user.get_username }}</p>
+    <h1>Your lessons</h1>
+  </div>
+  <a class="button primary" href="{% url 'lesson-new' %}">Add a lesson</a>
+</div>
 {% if lesson_list %}
-<h2>Your lessons</h2>
-<ul>
+<ul class="card list library">
   {% for lesson in lesson_list %}
-  <li><a href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a><br><small>{{ lesson.get_kind_display }} · {{ lesson.source }}</small></li>
+  <li>
+    <a href="{{ lesson.get_absolute_url }}">
+      <strong>{{ lesson.title }}</strong>
+      <small>{{ lesson.get_kind_display }} · {{ lesson.source }}</small>
+    </a>
+  </li>
   {% endfor %}
 </ul>
 {% else %}
-<p>A lesson is a chapter of a book, a part of a course or a video. You have none yet.</p>
+<p>You have no lessons yet. Start with a chapter of a book, part of a course or a video.</p>
 {% endif %}
 {% endblock %}

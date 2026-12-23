@@ -1,8 +1,8 @@
 {% for page in pages %}
-<details>
+<details class="fold">
   <summary>Page {{ forloop.counter }}</summary>
   <a class="note-photo" href="{{ page.get_absolute_url }}">Open page {{ forloop.counter }} of your notes</a>
-  {% if removable %}<a href="{% url 'page-delete' page.pk %}">Remove page {{ forloop.counter }}</a>{% endif %}
+  {% if removable %}<a class="danger" href="{% url 'page-delete' page.pk %}">Remove page {{ forloop.counter }}</a>{% endif %}
 </details>
 {% endfor %}
 {% if pages %}

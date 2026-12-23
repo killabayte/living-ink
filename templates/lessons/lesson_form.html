@@ -1,21 +1,39 @@
 {% extends "base.html" %}
-{% block title %}{% if lesson %}Edit the lesson{% else %}New lesson{% endif %} · Living Ink{% endblock %}
+{% block title %}{% if from_astra %}Review key points{% elif lesson %}Edit the lesson{% else %}New lesson{% endif %} · Living Ink{% endblock %}
 {% block content %}
-<h1>{% if lesson %}Edit the lesson{% else %}New lesson{% endif %}</h1>
+{% if lesson %}<a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>{% endif %}
+<h1>{% if from_astra %}Review key points{% elif lesson %}Edit the lesson{% else %}New lesson{% endif %}</h1>
 {% if from_astra %}
 <p>{% if additions %}Review the suggested key points. Nothing has been saved yet.{% else %}No new key points were added.{% endif %}</p>
 {% if doubts %}
-<h2>Check against the source</h2>
-{% for doubt in doubts %}
-<p>{% if doubt.page %}<strong>Page {{ doubt.page }}</strong><br>{% endif %}“{{ doubt.statement }}”<br>{{ doubt.reason }}</p>
-{% endfor %}
+<section class="warning">
+  <h2>Check against the source</h2>
+  {% for doubt in doubts %}
+  <p>{% if doubt.page %}<strong>Page {{ doubt.page }}</strong><br>{% endif %}<em>“{{ doubt.statement }}”</em><br>{{ doubt.reason }}</p>
+  {% endfor %}
+</section>
 {% else %}
 <p>Astra found nothing in the notes that looks clearly wrong.</p>
 {% endif %}
 {% endif %}
 <form method="post"{% if lesson %} action="{% url 'lesson-edit' lesson.pk %}"{% endif %}>
   {% csrf_token %}
+  {% if from_astra %}
+  {{ form.non_field_errors }}
+  {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+  {{ form.key_points.as_field_group }}
+  <details{% if form.kind.errors or form.source.errors or form.title.errors %} open{% endif %}>
+    <summary>Lesson details</summary>
+    {{ form.kind.as_field_group }}
+    {{ form.source.as_field_group }}
+    {{ form.title.as_field_group }}
+  </details>
+  {% else %}
   {{ form.as_div }}
-  <button>Save</button>
+  {% endif %}
+  <div class="actions">
+    <button class="primary">Save</button>
+    <a href="{% if lesson %}{{ lesson.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}">Cancel</a>
+  </div>
 </form>
 {% endblock %}

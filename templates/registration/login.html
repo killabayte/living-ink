@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Sign in · Living Ink{% endblock %}
 {% block content %}
-<h1>Sign in</h1>
-<form method="post">
+<form class="card login" method="post">
+  <h1>Sign in</h1>
   {% csrf_token %}
   {{ form.non_field_errors }}
   {% for field in form %}
@@ -11,6 +11,6 @@
   {{ field.errors }}
   {% endfor %}
   <input type="hidden" name="next" value="{{ next }}">
-  <button>Sign in</button>
+  <div class="actions"><button class="primary">Sign in</button></div>
 </form>
 {% endblock %}

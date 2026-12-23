@@ -5,7 +5,7 @@
   {# It has no name, so the browser never sends the original file. #}
   <input type="file" id="original" accept="image/*">
   <p id="photo-status" role="status"></p>
-  <button disabled>Add the page</button>
+  <button{% if not lesson.can_be_retold and not pages %} class="primary"{% endif %} disabled>Add the page</button>
 </form>
 <script>
 {
