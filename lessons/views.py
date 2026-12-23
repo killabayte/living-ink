@@ -176,14 +176,14 @@ def retelling(request, pk):
     if form.is_valid():
         form.save()
         try:
-            if settings.CODEX and "astra" in request.POST:
-                astra.label_open_points(retelling)
+            if settings.CODEX and "astra" in request.POST and not retelling.is_checked:
+                astra.check_retelling(retelling)
             return redirect(retelling)
         except astra.AstraError as error:
             astra_error = error
             form = LabelForm(retelling)  # with the labels that were just saved
     context = {
-        "can_ask": settings.CODEX and not retelling.score,
+        "can_ask": settings.CODEX and not retelling.is_checked,
         "astra_error": astra_error,
         "retelling": retelling,
         "lesson": retelling.lesson,
