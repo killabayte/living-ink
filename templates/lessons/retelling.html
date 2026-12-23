@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Retelling · {{ lesson.title }} · Living Ink{% endblock %}
+{% block content %}
+<h1>{{ lesson.title }}</h1>
+<p>Retelling of {{ retelling.submitted|date:"j F Y" }} · <a href="{{ lesson.get_absolute_url }}">Back to lesson</a></p>
+{% with score=retelling.score %}
+{% if score %}
+<div class="score">
+  <div class="donut" style="background: conic-gradient({{ score.donut }})"><strong>{{ score.coverage }}%</strong></div>
+  <div>
+    <strong>{{ score.coverage }}% recall coverage</strong>
+    <ul>
+      <li class="recalled">{{ score.recalled|length }} recalled</li>
+      <li class="partial">{{ score.partial|length }} partial</li>
+      <li class="missing">{{ score.missing|length }} missing</li>
+      <li class="contradicted">{{ score.contradicted|length }} contradicted</li>
+    </ul>
+  </div>
+</div>
+<p><small>This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right.</small></p>
+{% if score.is_low %}<p><strong>Go through the whole lesson again, then retell it.</strong></p>{% endif %}
+{% if score.study_again %}
+<h2>Study again</h2>
+<ul>{% for point in score.study_again %}<li>{{ point }}</li>{% endfor %}</ul>
+{% endif %}
+{% if score.contradicted %}
+<h2>Check against the source</h2>
+<p>Your retelling and a saved key point disagree. Check the source to see which is right.</p>
+<ul>{% for point in score.contradicted %}<li>{{ point }}</li>{% endfor %}</ul>
+{% endif %}
+{% if score.recalled|length == retelling.points|length %}<p>You recalled all your key points.</p>{% endif %}
+{% else %}
+<p>Not finished. The score appears when every key point has a label.</p>
+{% endif %}
+{% endwith %}
+<h2>Your retelling</h2>
+<div class="text">{{ retelling.text|linebreaks }}</div>
+{% if pages %}
+<h2>Notes</h2>
+{% include "lessons/pages.html" %}
+{% endif %}
+<h2>Compare with your key points</h2>
+<dl>
+  <dt>Recalled</dt><dd>The essential meaning is there without a material error. Other words are fine.</dd>
+  <dt>Partial</dt><dd>A meaningful part is there and something essential is missing.</dd>
+  <dt>Missing</dt><dd>The retelling says nothing about it.</dd>
+  <dt>Contradicted</dt><dd>You said something that cannot be true together with the point. This wins over partial, unless you clearly corrected yourself.</dd>
+</dl>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button>Save labels</button>
+</form>
+<p><a href="{% url 'retelling-delete' retelling.pk %}">Delete retelling</a></p>
+{% endblock %}

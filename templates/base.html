@@ -16,6 +16,21 @@
     li { margin-bottom: .5rem; }
     summary { padding: .5rem 0; }
     img { display: block; width: 100%; }
+    :root { --recalled: #0aac23; --partial: #fbb315; --missing: #8a8a8a; --contradicted: #dc3c3d; }
+    fieldset { margin: 1rem 0; border: 1px solid #8a8a8a; }
+    fieldset label { margin: 0; padding: .3rem 0; }
+    fieldset div div { display: inline-block; margin-right: 1rem; }
+    input[type=radio] { width: auto; margin-right: .5rem; }
+    dt { font-weight: bold; }
+    .score { display: flex; gap: 1.5rem; align-items: center; }
+    .score ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+    .score li { margin: 0; padding-left: .6rem; border-left: .6rem solid; }
+    .score .recalled { border-color: var(--recalled); }
+    .score .partial { border-color: var(--partial); }
+    .score .missing { border-color: var(--missing); }
+    .score .contradicted { border-color: var(--contradicted); }
+    .donut { flex: none; display: grid; place-items: center; width: 8rem; height: 8rem; border-radius: 50%; }
+    .donut strong { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: Canvas; font-size: 1.5rem; }
     .actions a { margin-right: 1.5rem; }
     .errorlist { padding: .5rem 1rem; border-left: 4px solid #c0392b; list-style: none; }
   </style>

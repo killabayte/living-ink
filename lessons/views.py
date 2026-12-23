@@ -1,5 +1,7 @@
-from django.http import HttpResponse, HttpResponseRedirect
-from django.shortcuts import get_object_or_404
+from itertools import pairwise
+
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -9,8 +11,14 @@ from django.views.generic import (
     UpdateView,
 )
 
-from lessons.forms import LessonForm, NewLessonForm, PageForm
-from lessons.models import MAX_PAGES, Lesson, NotePage
+from lessons.forms import (
+    LabelForm,
+    LessonForm,
+    NewLessonForm,
+    PageForm,
+    RetellingForm,
+)
+from lessons.models import MAX_PAGES, Lesson, NotePage, Retelling
 
 
 class OwnLessons:
@@ -24,10 +32,22 @@ class LessonList(OwnLessons, ListView):
     template_name = "home.html"
 
 
+def point_texts(retelling: Retelling) -> set[str]:
+    return {point["text"] for point in retelling.points}
+
+
 class LessonDetail(OwnLessons, DetailView):
     def get_context_data(self, **kwargs):
         pages = self.object.pages.defer("image")
-        context = {"pages": pages, "full": len(pages) >= MAX_PAGES, "form": PageForm()}
+        retellings = list(self.object.retellings.defer("text"))
+        for newer, older in pairwise(retellings):
+            newer.has_other_points = point_texts(newer) != point_texts(older)
+        context = {
+            "pages": pages,
+            "full": len(pages) >= MAX_PAGES,
+            "form": PageForm(),
+            "retellings": retellings,
+        }
         return super().get_context_data(**context | kwargs)
 
     def post(self, request, *args, **kwargs):
@@ -80,6 +100,54 @@ def page_image(request, pk):
 class PageDelete(DeleteView):
     def get_queryset(self):
         return NotePage.objects.filter(lesson__owner=self.request.user).defer("image")
+
+    def get_success_url(self):
+        return self.object.lesson.get_absolute_url()
+
+
+def retell(request, pk):
+    """The writing page. It must not show notes, key points or earlier retellings."""
+    lesson = get_object_or_404(Lesson, pk=pk, owner=request.user)
+    if request.method != "POST":
+        if not lesson.can_be_retold:
+            return redirect(lesson)
+        form = RetellingForm()
+        return render(request, "lessons/retell.html", {"lesson": lesson, "form": form})
+
+    form = RetellingForm(request.POST)
+    saved = form.save_for(lesson) if form.is_valid() else None
+    # The page's script asks for JSON and keeps the text until it gets this answer.
+    if request.get_preferred_type(["text/html", "application/json"]) != "text/html":
+        if saved:
+            return JsonResponse({"saved": saved.get_absolute_url()})
+        reasons = [reason for reasons in form.errors.values() for reason in reasons]
+        return JsonResponse({"refused": " ".join(reasons)}, status=400)
+    if saved:
+        return redirect(saved)
+    return render(request, "lessons/retell.html", {"lesson": lesson, "form": form})
+
+
+def retelling(request, pk):
+    """Label the key points and read the result."""
+    retelling = get_object_or_404(
+        Retelling.objects.select_related("lesson"), pk=pk, lesson__owner=request.user
+    )
+    form = LabelForm(retelling, request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        form.save()
+        return redirect(retelling)
+    context = {
+        "retelling": retelling,
+        "lesson": retelling.lesson,
+        "pages": retelling.lesson.pages.defer("image"),
+        "form": form,
+    }
+    return render(request, "lessons/retelling.html", context)
+
+
+class RetellingDelete(DeleteView):
+    def get_queryset(self):
+        return Retelling.objects.filter(lesson__owner=self.request.user).defer("text")
 
     def get_success_url(self):
         return self.object.lesson.get_absolute_url()

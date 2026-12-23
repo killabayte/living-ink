@@ -3,31 +3,14 @@
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p>{{ lesson.get_kind_display }} · {{ lesson.source }}</p>
+{% if lesson.can_be_retold %}
+<p><a href="{% url 'retell' lesson.pk %}">Retell from memory</a></p>
+{% endif %}
 <h2>Notes</h2>
-{% for page in pages %}
-<details>
-  <summary>Page {{ forloop.counter }}</summary>
-  <a class="note-photo" href="{{ page.get_absolute_url }}">Open page {{ forloop.counter }} of your notes</a>
-  <a href="{% url 'page-delete' page.pk %}">Remove page {{ forloop.counter }}</a>
-</details>
-{% empty %}
-<p>Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here.</p>
-{% endfor %}
 {% if pages %}
-<script>
-  for (const link of document.querySelectorAll("a.note-photo")) {
-    const details = link.closest("details");
-    function showPhoto() {
-      if (!details.open || link.firstElementChild) return;
-      const image = new Image();
-      image.alt = link.textContent;
-      image.src = link.href;
-      link.replaceChildren(image);
-    }
-    details.addEventListener("toggle", showPhoto);
-    showPhoto();
-  }
-</script>
+{% include "lessons/pages.html" with removable=True %}
+{% else %}
+<p>Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here.</p>
 {% endif %}
 {{ form.errors.photo }}
 {% if full %}
@@ -45,5 +28,17 @@
 {% else %}
 <p>None yet. Name them when your notes are ready.</p>
 {% endif %}
+<h2>Retellings</h2>
+{% if not lesson.can_be_retold %}
+<p>Add 3 to 12 key points to start a retelling.</p>
+{% elif not retellings %}
+<p>No retellings yet. Explain the lesson from memory, then compare it with your key points.</p>
+{% endif %}
+<ul>
+  {% for retelling in retellings %}
+  <li>{{ retelling.submitted|date:"j F Y" }} · {% with score=retelling.score %}{% if score %}{{ score.coverage }}% · <a href="{{ retelling.get_absolute_url }}">View result</a>{% else %}Not finished · <a href="{{ retelling.get_absolute_url }}">Continue labelling</a>{% endif %}{% endwith %}
+    {% if retelling.has_other_points %}<br><small>Key points changed since the previous retelling</small>{% endif %}</li>
+  {% endfor %}
+</ul>
 <p class="actions"><a href="{% url 'lesson-edit' lesson.pk %}">Edit</a> <a href="{% url 'lesson-delete' lesson.pk %}">Delete</a></p>
 {% endblock %}

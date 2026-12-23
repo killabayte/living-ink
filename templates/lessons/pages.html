@@ -1,0 +1,23 @@
+{% for page in pages %}
+<details>
+  <summary>Page {{ forloop.counter }}</summary>
+  <a class="note-photo" href="{{ page.get_absolute_url }}">Open page {{ forloop.counter }} of your notes</a>
+  {% if removable %}<a href="{% url 'page-delete' page.pk %}">Remove page {{ forloop.counter }}</a>{% endif %}
+</details>
+{% endfor %}
+{% if pages %}
+<script>
+  for (const link of document.querySelectorAll("a.note-photo")) {
+    const details = link.closest("details");
+    function showPhoto() {
+      if (!details.open || link.firstElementChild) return;
+      const image = new Image();
+      image.alt = link.textContent;
+      image.src = link.href;
+      link.replaceChildren(image);
+    }
+    details.addEventListener("toggle", showPhoto);
+    showPhoto();
+  }
+</script>
+{% endif %}
