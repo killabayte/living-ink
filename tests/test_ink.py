@@ -1,0 +1,191 @@
+from datetime import timedelta
+from uuid import uuid4
+
+import pytest
+from django.contrib.auth import get_user_model
+from django.template.loader import render_to_string
+from django.utils import timezone
+
+from lessons import ink
+from lessons.models import Lesson, Retelling
+
+pytestmark = pytest.mark.django_db
+START = timezone.now() - timedelta(days=100)
+LABELS = {"r": "recalled", "p": "partial", "m": "missing", "c": "contradicted"}
+
+
+@pytest.fixture
+def tell(reader):
+    """Save a retelling: tell("rrpm", day=3, title="One")."""
+
+    def tell(labels, day=0.0, title="One", corrections=(), owner=reader, **lesson):
+        values = {"kind": "book", "source": "S", "title": title} | lesson
+        lesson, _ = Lesson.objects.get_or_create(owner=owner, **values)
+        view = {"knowledge": "well", "corrections": list(corrections)}
+        points = [{"text": str(n), "label": LABELS[x]} for n, x in enumerate(labels)]
+        saved = lesson.retellings.create(
+            token=uuid4(), text="T", points=points, understanding=view
+        )
+        when = START + timedelta(days=day)
+        Retelling.objects.filter(pk=saved.pk).update(submitted=when)
+        return Retelling.objects.get(pk=saved.pk)
+
+    return tell
+
+
+@pytest.mark.parametrize(
+    ("labels", "corrections", "expected"),
+    [
+        ("mmm", [], 0),
+        ("pmmmmm", [], 0),  # 8.3%
+        ("pmmmm", [], 1),
+        ("rmp", [], 5),
+        ("rrrrrp", [], 9),  # 91.7%
+        ("r" * 9 + "ppp", [], 8),  # 87.5% is shown as 88%
+        ("r" * 11 + "p", [], 9),  # 95.8% is shown as 96%
+        ("rrr", [], 10),
+        ("rrr", [{"said": "a", "meant": "b"}], 7),
+        ("r" * 9 + "c", [], 7),
+        ("rcc", [], 3),
+    ],
+)
+def test_drops_of_one_retelling(tell, labels, corrections, expected):
+    found = ink.reward(tell(labels, corrections=corrections))
+    assert (found.result, found.pause, found.total) == (expected, 0, expected)
+    assert found.before is None and found.days is None and found.is_record
+
+
+def test_a_retelling_without_astra_counts(tell):
+    one = tell("rrr")
+    one.understanding = None
+    one.save()
+    assert ink.reward(one).total == 10
+
+
+def test_only_a_better_result_adds_drops(tell):
+    first, worse = tell("rrmmm"), tell("rmmmm", day=0.1)
+    better, same = tell("rrrpm", day=0.2), tell("rrrpm", day=0.3)
+    found = [ink.reward(one) for one in (first, worse, better, same)]
+    assert [one.gained for one in found] == [4, 0, 3, 0]
+    assert [one.total for one in found] == [4, 4, 7, 7]
+    assert [one.before for one in found] == [None, 40, 40, 70]
+    assert [one.is_record for one in found] == [True, False, True, False]
+
+
+@pytest.mark.parametrize(
+    ("before", "day", "now", "pause"),
+    [
+        ("rrmmm", 7, "rrrrr", 0),  # not enough before the pause
+        ("rmp", 7, "rrrrm", 3),
+        ("rmp", 6.99, "rrrrm", 0),
+        ("rmp", 7, "rrrpm", 0),  # not enough after it
+        ("rrr", 29.99, "rrr", 3),
+        ("rrr", 30, "rrr", 5),
+        ("rrr", 30, "rrrrrrrrrc", 0),
+    ],
+)
+def test_remembering_after_a_pause(tell, before, day, now, pause):
+    tell(before)
+    found = ink.reward(tell(now, day=day))
+    assert (found.pause, found.days) == (pause, int(day))
+
+
+def test_the_best_pause_counts_once(tell):
+    told = [tell("rrr", day=day) for day in (0, 7, 14, 44, 80)]
+    assert [ink.reward(one).pause for one in told] == [0, 3, 0, 2, 0]
+    assert ink.reward(told[-1]).total == 15
+
+
+def test_every_retelling_starts_the_pause_again(tell):
+    tell("rrr")
+    tell("rrr", day=5)
+    assert ink.reward(tell("rrr", day=10)).pause == 0
+
+
+def test_one_chapter_counts_once(tell, foreign):
+    tell("rrr", title="Chapter  One")
+    assert ink.reward(tell("rrr", day=1, title="chapter one ")).total == 10
+    assert ink.reward(tell("rrr", day=2, title="Chapter Two")).total == 20
+    assert ink.reward(tell("rrr", day=3, title="One", kind="video")).total == 30
+    other = get_user_model().objects.get(username="other")
+    assert ink.reward(tell("rrr", day=4, owner=other)).total == 10
+
+
+def test_an_unfinished_retelling_changes_nothing(tell):
+    tell("rmp")
+    open_ = tell("rrr", day=7)
+    open_.points[0]["label"] = ""
+    open_.save()
+    found = ink.reward(tell("rrr", day=8))
+    assert (found.result, found.pause, found.days, found.before) == (5, 3, 8, 50)
+
+
+def test_an_old_result_keeps_what_it_gave(tell):
+    first = tell("rmp")
+    tell("rrr", day=1)
+    assert ink.reward(first).total == 5
+
+
+@pytest.mark.parametrize(
+    ("total", "gained", "key", "new", "missing", "progress"),
+    [
+        (0, 0, "reader", False, 10, 0),
+        (9, 9, "reader", False, 1, 90),
+        (10, 1, "learner", True, 25, 0),
+        (34, 10, "learner", False, 1, 96),
+        (35, 1, "seeker", True, 45, 0),
+        (82, 6, "scholar", True, 68, 2),
+        (150, 15, "master", True, 150, 0),
+        (299, 0, "master", False, 1, 99),
+        (300, 15, "keeper", True, 0, 100),
+        (900, 15, "keeper", False, 0, 100),
+    ],
+)
+def test_levels(total, gained, key, new, missing, progress):
+    found = ink.Reward(gained, 0, None, None, True, total)
+    assert (found.level.key, found.is_new_level) == (key, new)
+    assert (found.missing, found.progress) == (missing, progress)
+    assert (found.next is None) == (key == "keeper")
+
+
+@pytest.mark.parametrize("level", ink.LEVELS, ids=lambda level: level.key)
+@pytest.mark.parametrize("gained", [0, 1])
+def test_every_level_has_its_picture(level, gained):
+    found = ink.Reward(gained, 0, None, None, True, max(level.drops, gained))
+    page = render_to_string("lessons/reward.html", {"reward": found})
+    assert "<svg" in page and str(level.name) in page
+    assert ("New level" in page) == bool(gained and level.drops)
+    assert ("Highest level" in page) == (level.key == "keeper" and not gained)
+
+
+def test_the_result_page_shows_the_reward(client, tell):
+    told = [tell("rrrpm"), tell("rmmmm", day=1), tell("rrrrr", day=8)]
+    told[1].points[1]["text"] = "Fish & <chips>"
+    told[1].save()
+    first, worse, best = (client.get(one.get_absolute_url()).text for one in told)
+    assert "For your first retelling" in first and "New level" not in first
+    assert "First retelling with these key points." in worse
+    assert "Your best at the time" not in worse
+    assert "Start with “Fish &amp; &lt;chips&gt;”" in worse
+    assert "For improving from 70% to 100%" in best and "New level" in best
+    told[0].points[0]["label"] = ""
+    told[0].save()
+    assert "drops" not in client.get(told[0].get_absolute_url()).text
+
+
+def test_percentages_are_compared_for_the_same_points_only(client, tell):
+    tell("rrrpm")
+    other = tell("rrrr", day=1)
+    found = ink.reward(other)
+    assert (found.before, found.days, found.is_record) == (None, 1, False)
+    assert (found.result, found.total) == (3, 10)
+    found = ink.reward(tell("rrmmm", day=2))
+    assert (found.before, found.is_record, found.gained) == (70, False, 0)
+    page = client.get(tell("rmmmm", day=3).get_absolute_url()).text
+    assert "Your best at the time was 70%" in page
+
+
+def test_a_label_cleared_in_another_tab_does_not_break_the_page(tell):
+    shown = tell("rrr")
+    Retelling.objects.update(points=[{"text": "0", "label": ""}])
+    assert ink.reward(shown).total == 10

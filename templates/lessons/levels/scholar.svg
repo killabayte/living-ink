@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 209" aria-hidden="true">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#ffe4a0"/><stop offset=".54" stop-color="#f8c46c"/><stop offset="1" stop-color="#d69341"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#613e19"/><circle cx="3" cy="3" r=".55" fill="#613e19"/>
+    </pattern>
+    <path id="spark" fill="currentColor" d="M0-10C.8-2.6 1.6-1.1 7 0 1.6 1.1.8 2.6 0 10-.8 2.6-1.6 1.1-7 0-1.6-1.1-.8-2.6 0-10Z"/>
+    <g id="sprig" fill="currentColor">
+      <path d="M0 0Q-7-22-29-39" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M-3-7Q-18-6-25-18-9-17-3-7M-9-19Q-20-17-33-28-18-28-9-19M-18-29Q-33-31-40-45-24-41-18-29M-3-7Q3-18-4-31-9-17-3-7M-11-21Q-9-36-17-44-20-30-11-21Z"/>
+    </g>
+    <radialGradient id="shadow">
+      <stop stop-color="#07171f" stop-opacity=".56"/><stop offset="1" stop-color="#091d25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" x2=".82" y1="0" y2="1">
+      <stop stop-color="#081f31"/><stop offset=".48" stop-color="#12394f"/><stop offset="1" stop-color="#227782"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#e0b768"/><stop offset=".18" stop-color="#fff5ce"/><stop offset=".8" stop-color="#fff5d5"/><stop offset="1" stop-color="#c69a56"/>
+    </linearGradient>
+    <g id="leaves">
+      <path d="M0 0Q-25-10-88-8l9-10q38-8 79 9Z" fill="#c5974b" stroke="#593f29" stroke-width="1.2"/>
+      <path d="M0-1Q-22-19-83-13l9-16q39-8 74 13Z" fill="url(#page)" stroke="#95602a" stroke-width="1.1"/>
+      <path d="M0-3Q-27-23-80-17l10-17Q-36-41 0-17Z" fill="url(#page)" stroke="#95602a" stroke-width="1"/>
+      <path d="M0-4Q-24-26-74-22l13-17Q-22-40 0-17Z" fill="#fff3cd" stroke="#a2773c" stroke-width="1.05"/>
+      <path d="M-65-25q32-3 57 13m-53-16q22-2 47 9m-39-13q20 0 32 6M-77-15q34-4 60 4m-63 1q26-3 56 1" stroke="#c99d57" fill="none" stroke-width=".92"/>
+      <path d="M0 1q-19-9-91-6l4-5q59-2 87 8Z" fill="#287078"/>
+    </g>
+    <g id="swallow">
+      <!-- Far wing -->
+      <path d="M166 87Q178 36 221 17 241 7 267 5 242 16 226 39l7-1-12 9 4 .3-28 25-6 14Z" fill="url(#wing)" stroke="#0a2b3d" stroke-width="1.2"/>
+      <g fill="#4a9192">
+        <path d="M174 75q13-48 83-67-49 14-70 58Z"/>
+        <path d="M186 70q12-30 47-49l-22 19 14-5-26 21 9-3Z"/>
+      </g>
+      <path d="M192 56q17-28 55-43m-47 41 30-24m-26 26 15-10m-9-12 11-9" fill="none" stroke="#91bab0" stroke-linecap="round" stroke-width="1"/>
+      <!-- Forked tail and the blue mantle -->
+      <path d="M149 99Q119 114 28 103q44 17 86 17-17 19-52 40 56-17 82-45Z" fill="#0b293e"/>
+      <path d="M147 104Q115 120 48 108q49 12 76 9l-39 31q38-17 57-36Z" fill="#236877"/>
+      <path d="M71 112q34 4 54 2m-30 28q24-13 36-25" stroke="#96c7b9" stroke-width="1.4" fill="none"/>
+      <path d="M110 109q36-5 72-37 16-14 23-19 15-11 30 3l18 1-17 7q-6 17-26 28-23 15-55 18l-46 14 17-11Z" fill="#0d2b3e" stroke="#0c2537" stroke-width="1.2" stroke-linejoin="round"/>
+      <path fill="#fff2ca" d="M122 118q22-12 47-22 17-6 29-20 11 12 30-1-18 25-73 33Z"/>
+      <path fill="#b88749" d="M128 118q16-10 42-14 29-8 42-15-17 14-58 20Z"/>
+      <path d="M204 72q13-2 20-10l11-1q-2 11-15 18-12 5-16-7" fill="#d86a3b"/>
+      <path d="M209 73q13-2 17-9l7-1-6 8-11 6Z" fill="#f3a156"/>
+      <path d="M192 65q22-23 40-9-16-3-28 6l-12 10-10 2Z" fill="#2f8489"/>
+      <path d="M213 54q10-6 20 2l-7-1-4-1-10 3Z" fill="#eb9750"/>
+      <circle cx="221" cy="59.5" r="3.05" fill="#061925" stroke="#ddb076" stroke-width=".75"/>
+      <circle cx="221.8" cy="58.45" r="1.05" fill="#fff6d7"/>
+      <path d="m233 60 13-2-9 3Z" fill="#ca9658"/>
+      <path d="M183 78q10-10 20-12l-4 4 10-2q-12 14-31 16Z" fill="#16455b"/>
+      <!-- The primaries curve into the shoulder. -->
+      <path d="M193 75Q176 37 136 24 97 8 38 14q42 9 64 29L79 33q13 13 27 19l-15-4q14 12 28 15l-9-1q10 10 23 12l-7 1q10 10 19 9l-6 2 15 7-4 2q20 11 43-6Z" fill="url(#wing)" stroke="#0c2e41" stroke-linejoin="round" stroke-width="1.35"/>
+      <path d="M46 15q76-6 123 31l-6-2 12 11-16-10Q120 21 46 15Z" fill="#328588"/>
+      <g stroke="#729e9a" fill="none" stroke-linecap="round">
+        <path d="M57 17q45 8 83 28M76 25q31 10 65 28M96 40l44 19M103 54l38 12M119 67l25 6M134 77l21 6" stroke-width="1.2"/>
+        <path d="m111 29 18 7m-5-10 10 3m-9 19 12 6m-15 1 11 5m-6 5 8 2"/>
+      </g>
+      <path d="M131 35q44 14 60 43l-6 9q-20 9-36-6l15 3-24-13 15 3-20-15 17 6-21-19 21 9Z" fill="#256875"/>
+      <path d="M153 43q21 11 36 29l-13-7 6 8-16-8 5 6-20-13 12 3Z" fill="#58a3a0"/>
+      <path d="M179 86q-17 9-31 3l10 1-21-10 22 5-25-15 28 11-13-12 22 10 14-2Z" fill="#113b52"/>
+      <path d="M168 53q14 8 20 19m-24-11 11 7m-19-5 10 7m-4 1 6 4m-11 12 11 1" stroke="#a8d0bb" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <circle cx="175" cy="89" r="71" fill="url(#sun)"/>
+  <circle cx="175" cy="89" r="71" fill="url(#screen)" opacity=".32"/>
+  <circle cx="175" cy="89" r="76" stroke="var(--gold)" fill="none" stroke-width=".95" stroke-dasharray=".8 3.8" stroke-linecap="round"/>
+  <path d="M77 98q27-2 44-1l17 3-63-1Zm165-12h25l14 3h-58Zm-58 24h48l28 3h-88Zm-83 11h20l18 2H83Z" fill="#fff1bc" opacity=".8"/>
+  <path d="M108 119q24 2 35 13l17-5 18 7 40-23 10 4 14-7-9 18-27 21-40 11-27-9Z" fill="#ae9157" opacity=".62"/>
+  <path d="M142 145q58-1 88-16t49 0q-45-7-76 25l-26 13Z" fill="var(--mist)"/>
+  <path d="M176 170Q164 153 116 156t-53-8q21 6 46-5 44-15 67 27Z" fill="var(--spray)" opacity=".55"/>
+  <path d="M171 172q-12-29-44-31-27-2-19-18 6-13 37-19l-4 5q-29 7-25 16 4 5 28 9 28 6 27 38Z" fill="#145365"/>
+  <path d="M156 150q-13-9-22-11l7 1q-30-8-26-15" stroke="#68b5ad" stroke-width="1.1" fill="none"/>
+  <g fill="var(--spray)">
+    <path d="M159 157q-46-17-66-12-14 3-18 1 32-16 84 11ZM136 132q-15-6-9-12 6-4 9 12Zm-45 0q-16-3-16-9 7-3 16 9Zm111-5q24-13 25-7 1 5-25 7M59 78q-19-7-14-13 5-4 14 13Z"/>
+    <circle cx="72" cy="83" r="3"/><circle cx="78" cy="68" r="1.4"/><circle cx="63" cy="63" r="1.5"/>
+    <circle cx="87" cy="89" r="1.75"/><circle cx="52" cy="141" r="2.1"/><circle cx="42" cy="135" r="1.05"/>
+    <circle cx="95" cy="127" r="2.4"/><circle cx="94" cy="134" r=".95"/><circle cx="145" cy="122" r="2"/>
+    <circle cx="151" cy="129" r="1"/><circle cx="241" cy="117" r="2"/><circle cx="264" cy="111" r="1.4"/>
+    <circle cx="287" cy="93" r="2.7"/><circle cx="299" cy="84" r="1.1"/><circle cx="276" cy="95" r="1.5"/>
+  </g>
+  <use href="#sprig" color="#397e7c" transform="translate(255 177) rotate(12) scale(-1.35 1.35)"/>
+  <use href="#sprig" color="var(--gold)" transform="translate(239 174) rotate(-13) scale(-1.1 1.1)"/>
+  <use href="#sprig" color="#337376" transform="translate(106 180) rotate(-21) scale(1.09)"/>
+  <use href="#sprig" color="var(--gold)" transform="translate(102 178) rotate(-39) scale(.9)"/>
+  <use href="#swallow"/>
+  <g color="var(--gold)">
+    <use href="#spark" transform="translate(88 72) scale(.6)"/>
+    <use href="#spark" transform="translate(251 96) scale(.6)"/>
+    <use href="#spark" transform="translate(278 35) scale(.48)"/>
+    <use href="#spark" transform="translate(171 10) scale(.5)"/>
+    <use href="#spark" transform="translate(49 156) scale(.38)"/>
+  </g>
+  <ellipse cx="176" cy="189" rx="131" ry="11" fill="url(#shadow)" opacity=".36"/>
+  <path d="M85 174q41-3 90 8 47-10 90-8l12 12-84 5q-18 13-36 0l-84-5Z" fill="#0a3243" stroke="#0b293e" stroke-width="1.4" stroke-linejoin="round"/>
+  <use href="#leaves" transform="translate(175 187)"/>
+  <use href="#leaves" transform="translate(175 187) scale(-1 1)"/>
+  <path d="M79 184q56 0 81 5 15 10 30 0l81-5" fill="none" stroke="#ebb65e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M175 185v-15" stroke="#9e7034" stroke-width="1.1"/>
+  <path d="m195 174 11-3 13 26-9-4-4 8Z" fill="#a84935"/><path d="m202 173 10 21" stroke="#f7be69" fill="none" stroke-width="1.1"/>
+  <g transform="translate(266 62) scale(1.11)" color="var(--gold)"><use href="#spark" class="shimmer"/></g>
+  <g transform="translate(49 48) scale(.92)" color="var(--gold)"><use href="#spark" class="shimmer late"/></g>
+</svg>

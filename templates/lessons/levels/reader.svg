@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 0 262 209" aria-hidden="true">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#ffe4a0"/><stop offset=".54" stop-color="#f8c46c"/><stop offset="1" stop-color="#d69341"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#613e19"/><circle cx="3" cy="3" r=".55" fill="#613e19"/>
+    </pattern>
+    <path id="spark" fill="currentColor" d="M0-10C.8-2.6 1.6-1.1 7 0 1.6 1.1.8 2.6 0 10-.8 2.6-1.6 1.1-7 0-1.6-1.1-.8-2.6 0-10Z"/>
+    <g id="sprig" fill="currentColor">
+      <path d="M0 0Q-7-22-29-39" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M-3-7Q-18-6-25-18-9-17-3-7M-9-19Q-20-17-33-28-18-28-9-19M-18-29Q-33-31-40-45-24-41-18-29M-3-7Q3-18-4-31-9-17-3-7M-11-21Q-9-36-17-44-20-30-11-21Z"/>
+    </g>
+    <radialGradient id="shadow">
+      <stop stop-color="#07171f" stop-opacity=".56"/><stop offset="1" stop-color="#091d25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="night" x2=".44" y2="1">
+      <stop stop-color="#0b2936"/><stop offset=".44" stop-color="#134554"/><stop offset=".82" stop-color="#27696c"/><stop offset="1" stop-color="#638e81"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2=".72" y2=".85">
+      <stop stop-color="#fff9db"/><stop offset=".5" stop-color="#ffeec1"/><stop offset="1" stop-color="#cbac74"/>
+    </linearGradient>
+    <pattern id="linen" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1h3" stroke="#fff6d8" stroke-opacity=".13" stroke-width=".6"/><path d="M1 0v3" stroke="#0c2532" stroke-opacity=".2" stroke-width=".65"/>
+    </pattern>
+  </defs>
+  <circle cx="175" cy="94" r="73" fill="url(#sun)"/>
+  <circle cx="175" cy="94" r="73" fill="url(#screen)" opacity=".28"/>
+  <circle cx="175" cy="94" r="78" fill="none" stroke="var(--gold)" stroke-dasharray=".8 4" stroke-linecap="round"/>
+  <ellipse cx="175" cy="186" rx="125" ry="13" fill="url(#shadow)" opacity=".42"/>
+  <path fill="#fff1bc" d="M88 93h52l-8 4H74Zm111-39h12q7-11 13-5 10-1 14 5h19l10 4h-79ZM89 73h22l18 3H78Z"/>
+  <use href="#sprig" color="#478581" transform="translate(104 158) rotate(12) scale(1.48)"/>
+  <use href="#sprig" color="#3b7b76" transform="translate(224 144) rotate(10) scale(-1.65 1.65)"/>
+  <use href="#sprig" color="var(--gold)" transform="translate(249 146) rotate(14) scale(-1.12 1.12)"/>
+  <g fill="var(--spray)">
+    <path d="M99 181q44-9 85-3l62-2-4 4 41 5-91 4 15 3-110-1 22-4-48-2Z" opacity=".46"/>
+    <path d="M81 103q-17-10-12-14 6-4 12 14m6-2q2-12 5-9 3 2-5 9m183-22q5-16 10-12 4 5-10 12"/>
+    <circle cx="73" cy="111" r="2"/><circle cx="102" cy="59" r="2.4"/><circle cx="267" cy="88" r="2.2"/>
+    <circle cx="286" cy="55" r="1.2"/><circle cx="75" cy="81" r="1.2"/>
+  </g>
+  <!-- A clothbound book, seen from the lower edge. -->
+  <g stroke-linejoin="round">
+    <path fill="#0b2a3d" stroke="#0c2736" stroke-width="3" d="m75 137 108-56 87 36-92 72-99-27q-11-3-4-25Z"/>
+    <path fill="url(#ivory)" stroke="#916039" stroke-width="1.5" d="m83 133 94 22 89-62q-6 10-1 22l-89 67-94-26q-8-4 1-23Z"/>
+    <path fill="#dbb577" d="m177 156 89-63-4 8-82 60-1 11 84-60 2 3-89 67Z"/>
+    <path fill="none" stroke="#a9773f" stroke-linecap="round" d="m90 141 49 13m-58-10 83 21m-67-12 75 20m14-11 73-54m-70 63 48-36m-118 27 52 15"/>
+    <path fill="#0e3c4b" stroke="#09283a" stroke-width="2.5" d="M75 162c-13-3-10-26-1-32l100-64 8 10-99 61c-8 5-9 17-1 20l5 8Z"/>
+    <path fill="url(#night)" stroke="#0b2b3c" stroke-width="2.6" d="m72 132 102-67q4-3 10-1l89 24-96 71Z"/>
+    <path fill="url(#linen)" d="m72 132 102-67q4-3 10-1l89 24-96 71Z"/>
+    <path fill="none" stroke="#6fa5a1" stroke-width="2" d="m81 132 100-65M73 135q-7 9-4 18"/>
+    <path fill="none" stroke="#ffdb8d" stroke-width="1.35" d="m95 130 90-60 76 20-85 63Z"/>
+    <path fill="none" stroke="#efc071" d="m112 128 71-48q6 2 13-2l47 13q-4 4 1 6l-62 45q-9-1-14 3l-55-14Z"/>
+    <path fill="#ae4934" stroke="#802f28" d="m129 151 16 4q-5 13-3 39l-10-9-12 4q1-23 9-38Z"/>
+    <path d="M133 154q-5 8-8 30" stroke="#f4b256" stroke-width="1.6" fill="none"/>
+  </g>
+  <g transform="matrix(1 .26 -.72 .51 177 111)" color="#ffdc8d">
+    <circle r="30" fill="none" stroke="currentColor" stroke-dasharray="1 3" stroke-width="1.6"/>
+    <circle r="25" fill="none" stroke="currentColor"/>
+    <path fill="currentColor" d="m0-31 6 22 10-7-7 11 19 5L9 5l7 11L5 9 0 31-5 9l-11 7 7-11-19-5 19-5-7-11L-6-9Z"/>
+    <circle r="5" fill="#1e5463"/>
+  </g>
+  <use href="#sprig" color="#397e7c" transform="translate(232 186) rotate(28) scale(-1.25 1.25)"/>
+  <use href="#sprig" color="var(--gold)" transform="translate(211 188) rotate(14) scale(-.91 .91)"/>
+  <g color="var(--gold)">
+    <g transform="translate(83 55)"><use href="#spark" class="shimmer"/></g>
+    <g transform="translate(268 43) scale(.8)"><use href="#spark" class="shimmer late"/></g>
+    <use href="#spark" transform="translate(146 16) scale(.45)"/>
+    <use href="#spark" transform="translate(61 152) scale(.5)"/>
+  </g>
+  <g fill="#945b21">
+    <path d="M155 51h-21l18-3Zm27-7 12-10-8 12Zm-16 2-5-12 9 10Z"/>
+    <use href="#spark" color="#984f22" transform="translate(176 42) scale(.87)"/>
+  </g>
+</svg>
