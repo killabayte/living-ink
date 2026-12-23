@@ -2,19 +2,26 @@
 {% load i18n %}
 {% block title %}{% translate "Retelling" %} · {{ lesson.title }} · Living Ink{% endblock %}
 {% block content %}
+{% if reward.is_new_level %}<div class="level-heading">{% endif %}
 <a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>
-<h1 class="retelling-title">{% translate "Retelling" %} <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }}</time></h1>
+<h1 class="retelling-title"><span>{% translate "Retelling" %}</span> <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }}</time></h1>
+{% if reward.is_new_level %}</div>{% endif %}
 {% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
 
 {% with score=retelling.score view=retelling.current_understanding rows=form.rows %}
 {% if score %}
+{% if reward %}{% include "lessons/reward.html" %}{% endif %}
 <section class="card result">
   <div class="score">
     <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{% blocktranslate with percent=score.coverage %}{{ percent }}% recall coverage{% endblocktranslate %}">
       <strong>{{ score.coverage }}%</strong>
     </div>
     <div>
-      <h2>{% translate "What you remembered" %}</h2>
+      <h2>
+        {% if reward and reward.days == None and not reward.gained %}{% translate "First retelling" %}
+        {% elif reward.is_record %}{% translate "Personal best" %}
+        {% else %}{% translate "What you remembered" %}{% endif %}
+      </h2>
       <ul class="counts">
         <li class="recalled">{% blocktranslate with number=score.recalled|length %}{{ number }} recalled{% endblocktranslate %}</li>
         <li class="partial">{% blocktranslate with number=score.partial|length %}{{ number }} partial{% endblocktranslate %}</li>
@@ -23,6 +30,45 @@
       </ul>
     </div>
   </div>
+  {% if reward %}
+  <div class="breakdown">
+    {% if reward.days != None and reward.before == None %}
+    <p>{% translate "First retelling with these key points." %}</p>
+    {% elif not reward.is_record %}
+    <p>{% blocktranslate with best=reward.before %}Your best at the time was {{ best }}%{% endblocktranslate %}</p>
+    {% elif reward.before != None and not reward.result %}
+    <p>{% blocktranslate with best=reward.before %}Previous best: {{ best }}%{% endblocktranslate %}</p>
+    {% endif %}
+    {% if reward.result %}
+    <p>
+      {% if reward.days == None %}
+      {% translate "For your first retelling" %}
+      {% elif reward.is_record %}
+      {% blocktranslate with before=reward.before now=score.coverage %}For improving from {{ before }}% to {{ now }}%{% endblocktranslate %}
+      {% else %}
+      {% translate "For a better result in drops" %}
+      {% endif %}
+      {% include "lessons/drops.html" with amount=reward.result plus=True %}
+    </p>
+    {% endif %}
+    {% if reward.pause %}
+    <p>
+      {% blocktranslate with days=reward.days %}For retelling after {{ days }} days{% endblocktranslate %}
+      {% include "lessons/drops.html" with amount=reward.pause plus=True %}
+    </p>
+    {% endif %}
+    {% if reward.days == None and not reward.gained %}
+    <p>{% blocktranslate with percent=10 %}The first drop for this chapter takes {{ percent }}% before rounding.{% endblocktranslate %}</p>
+    {% elif not reward.gained and reward.is_record %}
+    <p>{% translate "Your drop total stays the same." %}</p>
+    {% endif %}
+    {% if score.tenths > 7 %}
+    {% if score.contradicted or retelling.understanding.corrections %}
+    <p class="hint">{% translate "With a contradiction or a correction from Astra, the limit for this retelling is seven drops." %}</p>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
   <p class="hint">{% translate "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right." %}</p>
   <p class="next">
     <svg width="36" height="44" viewBox="0 0 36 44" fill="currentColor" aria-hidden="true">
@@ -33,12 +79,16 @@
     <strong>
       {% if score.recalled|length == retelling.points|length %}
       {% translate "You recalled all your key points." %}
+      {% if reward and not reward.gained %}{% translate "Try explaining the main idea with your own example." %}{% endif %}
       {% elif score.is_low %}
       {% translate "Go through the whole lesson again, then retell it." %}
       {% elif score.contradicted %}
       {% translate "Check the source where your notes and retelling disagree." %}
       {% else %}
       {% translate "Review the points you missed or only partly recalled, then try again." %}
+      {% endif %}
+      {% if reward and not reward.gained %}
+      {% if score.focus %}<span class="focus-point">{% blocktranslate with point=score.focus|truncatechars:100 %}Start with “{{ point }}”{% endblocktranslate %}</span>{% endif %}
       {% endif %}
     </strong>
   </p>

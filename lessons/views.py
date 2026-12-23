@@ -22,6 +22,7 @@ from lessons.forms import (
     PageForm,
     RetellingForm,
 )
+from lessons.ink import reward
 from lessons.models import MAX_PAGES, Lesson, NotePage, Retelling
 
 
@@ -191,6 +192,7 @@ def retelling(request, pk):
         "can_ask": settings.CODEX and not retelling.is_checked,
         "astra_error": astra_error,
         "retelling": retelling,
+        "reward": reward(retelling) if retelling.score else None,
         "lesson": retelling.lesson,
         "pages": retelling.lesson.pages.defer("image"),
         "form": form,

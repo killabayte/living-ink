@@ -39,6 +39,7 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | Voice | The dictation built into the reader's phone or computer, in an ordinary text field. The application receives text and never audio. | At least two of three real retellings are abandoned or need heavy correction |
 | Notes | The reader writes notes on paper and photographs them. They can ask Astra to suggest key points and flag possible mistakes. The reader reviews and saves the key points. | Astra often misreads the owner's handwriting, or another reader needs this |
 | Assessment | The reader can label each key point by hand or ask Astra to assess the remaining points against the retelling. The reader can change any label. Code computes the score. In the same call Astra judges how well the reader understood the author. That never counts for the score. | The reader often has to correct Astra, or another reader needs this |
+| Reward | Drops of ink for a finished retelling, six levels and a personal record on the result page. Computed from the saved retellings on each request. Nothing is stored and Astra is not asked. | The history of one reader makes the page slow |
 | Reminders | None | |
 
 **Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A rented server is not needed while the owner is the only reader and uses the application at home.
@@ -95,6 +96,17 @@ Below 60% the page first says “Go through the whole lesson again, then retell 
 At every score, show the partial and missing points under “Study again” and the contradicted points under “Check against the source”. Omit empty groups. If every point was recalled, say “You recalled all your key points.”
 
 Two scores of one lesson can be compared only when the key points were the same. The list marks where they changed.
+
+## Reward
+
+A finished retelling earns drops of ink. The rules reward what makes a chapter stay in memory, and repeating by itself gains nothing.
+
+- One drop for each full 10%, at most 10. At most 7 if a point is contradicted or Astra corrected the reader.
+- A pause between two neighbouring retellings of a chapter adds 3 drops after 7 days or 5 after 30, if the first earned at least 5 and the second at least 8.
+- For each chapter only the best retelling and the best pause count, together at most 15. Lessons of the same kind with the same source and title are one chapter.
+- Levels start at 0, 10, 35, 80, 150 and 300 drops: Reader, Learner, Seeker, Scholar, Master of the Pen, Keeper.
+
+A result page shows what that retelling added in order of submission. Changing a label or deleting a retelling changes the drops. The reader competes only with their own record. Percentages are compared only between retellings with the same key points.
 
 ## Astra
 

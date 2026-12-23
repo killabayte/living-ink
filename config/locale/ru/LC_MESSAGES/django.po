@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:37+0000\n"
+"POT-Creation-Date: 2026-12-23 17:23+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -97,6 +97,30 @@ msgstr "Пересказ может быть не длиннее 20 000 знак
 msgid "Your retelling hasn’t been saved. This lesson needs 3 to 12 key points. Keep this page open while you add them in another tab."
 msgstr "Пересказ не сохранён. Для этого урока нужно от 3 до 12 ключевых мыслей. Не закрывай эту страницу и добавь их в другой вкладке."
 
+#: lessons/ink.py
+msgid "Reader"
+msgstr "Читатель"
+
+#: lessons/ink.py
+msgid "Learner"
+msgstr "Ученик"
+
+#: lessons/ink.py
+msgid "Seeker"
+msgstr "Искатель"
+
+#: lessons/ink.py
+msgid "Scholar"
+msgstr "Знаток"
+
+#: lessons/ink.py
+msgid "Master of the Pen"
+msgstr "Мастер пера"
+
+#: lessons/ink.py
+msgid "Keeper"
+msgstr "Хранитель"
+
 #: lessons/models.py
 msgid "Book"
 msgstr "Книга"
@@ -189,6 +213,14 @@ msgstr "Не удалось подготовить фото. Возьми фот
 #: templates/lessons/ask_astra.html
 msgid "Stop waiting"
 msgstr "Не ждать"
+
+#: templates/lessons/drops.html
+msgid "Total drops:"
+msgstr "Всего капель:"
+
+#: templates/lessons/drops.html
+msgid "Drops:"
+msgstr "Капли:"
 
 #: templates/lessons/lesson_confirm_delete.html
 msgid "Delete the lesson"
@@ -434,6 +466,14 @@ msgid "%(percent)s%% recall coverage"
 msgstr "Вспомнено %(percent)s%%"
 
 #: templates/lessons/retelling.html
+msgid "First retelling"
+msgstr "Первый пересказ"
+
+#: templates/lessons/retelling.html
+msgid "Personal best"
+msgstr "Личный рекорд"
+
+#: templates/lessons/retelling.html
 msgid "What you remembered"
 msgstr "Что осталось в памяти"
 
@@ -458,12 +498,61 @@ msgid "%(number)s contradicted"
 msgstr "противоречий: %(number)s"
 
 #: templates/lessons/retelling.html
+msgid "First retelling with these key points."
+msgstr "Первый пересказ с этими ключевыми мыслями."
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Your best at the time was %(best)s%%"
+msgstr "Рекорд на тот момент — %(best)s%%"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Previous best: %(best)s%%"
+msgstr "Прежний рекорд — %(best)s%%"
+
+#: templates/lessons/retelling.html
+msgid "For your first retelling"
+msgstr "За первый пересказ"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "For improving from %(before)s%% to %(now)s%%"
+msgstr "За рост с %(before)s%% до %(now)s%%"
+
+#: templates/lessons/retelling.html
+msgid "For a better result in drops"
+msgstr "За лучший результат в каплях"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "For retelling after %(days)s days"
+msgstr "За повтор через %(days)s дн."
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "The first drop for this chapter takes %(percent)s%% before rounding."
+msgstr "Первая капля за эту главу — за %(percent)s%% до округления."
+
+#: templates/lessons/retelling.html
+msgid "Your drop total stays the same."
+msgstr "Количество капель не изменилось."
+
+#: templates/lessons/retelling.html
+msgid "With a contradiction or a correction from Astra, the limit for this retelling is seven drops."
+msgstr "Если есть противоречие или поправка Astra, за пересказ можно получить до семи капель."
+
+#: templates/lessons/retelling.html
 msgid "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right."
 msgstr "Процент рассчитан только по твоим сохранённым ключевым мыслям. По нему нельзя судить, насколько хорошо ты помнишь всю главу и верен ли конспект."
 
 #: templates/lessons/retelling.html
 msgid "You recalled all your key points."
 msgstr "Все ключевые мысли на месте."
+
+#: templates/lessons/retelling.html
+msgid "Try explaining the main idea with your own example."
+msgstr "Объясни главную мысль на своём примере."
 
 #: templates/lessons/retelling.html
 msgid "Go through the whole lesson again, then retell it."
@@ -476,6 +565,11 @@ msgstr "Сверь с источником места, где конспект �
 #: templates/lessons/retelling.html
 msgid "Review the points you missed or only partly recalled, then try again."
 msgstr "Повтори то, что в пересказе пропущено или передано лишь частично, и попробуй ещё раз."
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Start with “%(point)s”"
+msgstr "Начни с мысли «%(point)s»"
 
 #: templates/lessons/retelling.html
 msgid "Save labels"
@@ -602,6 +696,27 @@ msgstr "Удалить этот пересказ?"
 #, python-format
 msgid "“%(title)s”, %(date)s. The text and its labels will be gone. This cannot be undone here."
 msgstr "«%(title)s», %(date)s. Текст и оценки исчезнут. Отменить это здесь нельзя."
+
+#: templates/lessons/reward.html
+msgid "New level"
+msgstr "Новый уровень"
+
+#: templates/lessons/reward.html
+msgid "Level"
+msgstr "Уровень"
+
+#: templates/lessons/reward.html
+msgid "Highest level"
+msgstr "Высший уровень"
+
+#: templates/lessons/reward.html
+msgid "Total"
+msgstr "Всего"
+
+#: templates/lessons/reward.html
+#, python-format
+msgid "To reach %(name)s"
+msgstr "До уровня «%(name)s»"
 
 #: templates/lessons/understanding.html
 msgid "How you understood the author"

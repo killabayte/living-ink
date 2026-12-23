@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 130" aria-hidden="true">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#ffe4a0"/><stop offset=".54" stop-color="#f8c46c"/><stop offset="1" stop-color="#d69341"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="#613e19"/><circle cx="3" cy="3" r=".55" fill="#613e19"/>
+    </pattern>
+    <path id="spark" fill="currentColor" d="M0-10C.8-2.6 1.6-1.1 7 0 1.6 1.1.8 2.6 0 10-.8 2.6-1.6 1.1-7 0-1.6-1.1-.8-2.6 0-10Z"/>
+    <g id="sprig" fill="currentColor">
+      <path d="M0 0Q-7-22-29-39" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M-3-7Q-18-6-25-18-9-17-3-7M-9-19Q-20-17-33-28-18-28-9-19M-18-29Q-33-31-40-45-24-41-18-29M-3-7Q3-18-4-31-9-17-3-7M-11-21Q-9-36-17-44-20-30-11-21Z"/>
+    </g>
+    <linearGradient id="brass" x1="0" y1="0" x2=".84" y2="1">
+      <stop stop-color="#a66726"/><stop offset=".24" stop-color="#ffdf87"/><stop offset=".43" stop-color="#f6c769"/><stop offset=".63" stop-color="#b7772c"/><stop offset=".84" stop-color="#ffdf8f"/><stop offset="1" stop-color="#be812d"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" x2=".92" y1="0" y2=".64">
+      <stop stop-color="#217b83"/><stop offset=".47" stop-color="#155467"/><stop offset="1" stop-color="#0b293e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2=".26">
+      <stop stop-color="#468687"/><stop offset=".24" stop-color="#216073"/><stop offset=".56" stop-color="#143f51"/><stop offset="1" stop-color="#091f32"/>
+    </linearGradient>
+  </defs>
+  <circle cx="61" cy="68" r="44" fill="url(#sun)" opacity=".8"/>
+  <circle cx="61" cy="68" r="44" fill="url(#screen)" opacity=".23"/>
+  <circle cx="61" cy="68" r="48" stroke="var(--gold)" stroke-dasharray=".9 3.5" fill="none"/>
+  <path d="M11 76h56l-4 4H26ZM41 64q2-6 7-5 4-7 11 0h9l5 5ZM74 86h35l-7 3H76Z" fill="#ffefc2" opacity=".8"/>
+  <use href="#sprig" color="#478581" transform="translate(46 108) rotate(7) scale(.93)"/>
+  <use href="#sprig" color="#558e85" transform="translate(76 114) scale(-.91 .91)"/>
+  <path d="M17 114q6-2 17-2t30-4q41 3 51 9-9 4-49 4l16 2-38-1 6-2q-20 1-28-3l11-1Z" fill="var(--spray)" opacity=".38"/>
+  <ellipse cx="57" cy="114" rx="33" ry="5" fill="#092f40" opacity=".65"/>
+  <g fill="var(--spray)">
+    <circle cx="20" cy="58" r="1.8"/><circle cx="40" cy="40" r="1.1"/><circle cx="108" cy="73" r="1.9"/><circle cx="103" cy="67" r=".9"/>
+    <path d="M24 50q5 4 2 6t-2-6M95 81q-4 11-7 7t7-7"/>
+  </g>
+  <path d="M43 81v7c-5 3-13 5-13 10l3 15c2 5 41 6 46 0l3-15c0-5-8-7-13-10v-7Z" fill="url(#glass)" stroke="#0a2e3a" stroke-width="1.7"/>
+  <path d="m31 97 12-6 10 2-10 5 2 16-7-2-3-14 3-2Zm34-6 12 4-9 2-1 15-3 1 1-16-5-5Z" fill="#88c4b8" opacity=".52"/>
+  <path fill="#123545" d="M42 86h28v5q-13 4-28 0Z"/>
+  <path d="M33 109q21 6 46 0l-1 5q-20 5-44 0Z" fill="#0b2939"/>
+  <path d="M35 113q10 3 31 2M42 91l-6 3M41 100l1 7" fill="none" stroke="#c7e4c9" stroke-linecap="round"/>
+  <path fill="url(#brass)" stroke="#5b4926" stroke-width=".8" d="M40 81q16-5 32 0v7q-17 4-32 0Z"/>
+  <ellipse cx="56" cy="81.5" rx="16" ry="3.3" fill="#f3cf83"/>
+  <ellipse cx="56" cy="81.5" rx="12.5" ry="2.1" fill="#09283a"/>
+  <use href="#spark" transform="translate(55 104) scale(.78)" color="#fcd581"/>
+  <path fill="url(#plume)" d="M59 72Q44 59 64 34l-2 9Q78 16 114 7q-6 10-7 22l-11 7 10-3q-2 7-8 12l-15 5 12-1q-5 8-16 12l-9 1 4 1Z"/>
+  <path fill="#2f9091" d="M55 60q2-18 9-26l-2 9Q78 16 114 7 98 18 76 41Z"/>
+  <path d="M54 82Q73 35 113 8" fill="none" stroke="#f9da8c" stroke-width="2.1"/>
+  <path d="M58 67Q75 34 106 14" stroke="#0b3245" fill="none" stroke-width="1"/>
+  <g fill="none" stroke-linecap="round" stroke-width=".85">
+    <path d="M64 54q0-5 4-14m5 1 4-12m4 4 8-11m-2 6 7-8m-3 6 8-7M59 60q-2-3 0-8" stroke="#bce0c7"/>
+    <path d="m62 66 8-3m-5-4 15-5m-11-1 21-10m-15 2 16-6m-9-2 13-7m-6 0 15-10" stroke="#6babb0"/>
+  </g>
+  <g transform="translate(30 34) scale(.76)" color="var(--gold)"><use href="#spark" class="shimmer"/></g>
+  <g transform="translate(105 49) scale(.53)" color="var(--gold)"><use href="#spark" class="shimmer late"/></g>
+</svg>
