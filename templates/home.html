@@ -1,25 +1,74 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n l10n %}
 {% block content %}
-<div class="heading">
-  <div>
-    <p class="hint">{% blocktranslate with name=user.get_username %}Hello, {{ name }}{% endblocktranslate %}</p>
-    <h1>{% translate "Your lessons" %}</h1>
-  </div>
-  <a class="button primary" href="{% url 'lesson-new' %}">{% translate "Add a lesson" %}</a>
+<div class="heading library-head">
+  <h1>{% translate "Library" %}</h1>
+  {% if library.sources %}<a class="button primary add" href="{% url 'lesson-new' %}">{% translate "Add" %}</a>{% endif %}
 </div>
-{% if lesson_list %}
-<ul class="card list library">
-  {% for lesson in lesson_list %}
-  <li>
-    <a href="{{ lesson.get_absolute_url }}">
-      <strong>{{ lesson.title }}</strong>
-      <small>{{ lesson.get_kind_display }} · {{ lesson.source }}</small>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+{% if not library.sources %}
+<section class="card reward empty">
+  {% include "lessons/levels/seeker.svg" %}
+  <p>{% translate "Your first book, course or video will stand here." %}</p>
+  <a class="button primary" href="{% url 'lesson-new' %}">{% translate "Add to the library" %}</a>
+</section>
 {% else %}
-<p>{% translate "You have no lessons yet. Start with a chapter of a book, part of a course or a video." %}</p>
+{% include "lessons/bindings.svg" %}
+{% with count=library.sources|length %}
+<div class="shelf{% if count <= 2 %} covers{% endif %}">
+  {% for source in library.sources %}
+  <a class="{% if forloop.first or count == 2 %}cover{% else %}spine{% endif %} {{ source.pattern }} {{ source.colours }}" style="--filled: {{ source.filled|unlocalize }}%" href="{% url 'source' source.lesson.pk %}">
+    {% if forloop.first or count == 2 %}{% include "lessons/landscape.html" %}{% endif %}
+    <strong{% if source.lesson.source|length > 32 %} class="long"{% elif source.lesson.source|length > 18 %} class="medium"{% endif %}>{{ source.lesson.source }}</strong>
+    <svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#ink-{{ source.pattern }}"/></svg>
+    {% if source.is_complete %}
+    <svg class="feather" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#ink-quill"/></svg>
+    <span class="sr-only">{% if source.lesson.kind == "video" %}{% translate "All added videos are mastered" %}{% elif source.lesson.kind == "course" %}{% translate "All added lessons are mastered" %}{% else %}{% translate "All added chapters are mastered" %}{% endif %}</span>
+    {% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% endwith %}
+<details class="catalogue">
+  <summary>
+    {% with counts=library.counts %}
+    <span class="hint">
+      {% if counts.book %}{% blocktranslate count number=counts.book %}{{ number }} book{% plural %}{{ number }} books{% endblocktranslate %}{% endif %}
+      {% if counts.course %}{% if counts.book %} · {% endif %}{% blocktranslate count number=counts.course %}{{ number }} course{% plural %}{{ number }} courses{% endblocktranslate %}{% endif %}
+      {% if counts.video %}{% if counts.book or counts.course %} · {% endif %}{% blocktranslate count number=counts.video %}{{ number }} video{% plural %}{{ number }} videos{% endblocktranslate %}{% endif %}
+    </span>
+    {% endwith %}
+    <span class="as-list">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      {% translate "As a list" %}
+    </span>
+  </summary>
+  <ul class="list">
+    {% for source in library.sources %}
+    <li>
+      <a href="{% url 'source' source.lesson.pk %}">
+        <strong>{{ source.lesson.source }}</strong>
+        <small>{{ source.lesson.get_kind_display }} · {% blocktranslate with mastered=source.mastered total=source.entries|length %}Mastered {{ mastered }} of {{ total }}{% endblocktranslate %}</small>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% include "lessons/reward.html" %}
+{% include "lessons/goal.html" with goal=library.goal %}
+{% if library.ink.awards %}
+<section class="honours">
+  <h2>{% translate "Awards" %}</h2>
+  {% include "lessons/medals.svg" %}
+  {% for award in library.ink.awards %}{% include "lessons/award.html" %}{% endfor %}
+</section>
+{% endif %}
+{% if hidden_awards %}
+<details class="fold unearned">
+  <summary>{% translate "Awards to earn" %}</summary>
+  <ul>
+    {% for award in hidden_awards %}<li><strong>{{ award.name }}</strong> <small>{{ award.condition }}</small></li>{% endfor %}
+  </ul>
+</details>
+{% endif %}
 {% endif %}
 {% endblock %}

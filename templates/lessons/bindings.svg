@@ -1,0 +1,79 @@
+<svg width="0" height="0" aria-hidden="true" class="engravings" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ink-sun" x2=".28" y2="1">
+      <stop stop-color="#ffe8a6"/><stop offset=".54" stop-color="#f8c46c"/><stop offset="1" stop-color="#d69341"/>
+    </linearGradient>
+    <pattern id="ink-print" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 1h.1M3 3h.1" stroke="#8c4c1b" stroke-linecap="round"/>
+    </pattern>
+    <path id="ink-light" d="M0-9Q1 0 7 0 1 0 0 9-1 0-7 0-1 0 0-9" fill="#ffe1a0"/>
+    <g id="ink-quill">
+      <path fill="#ffda80" d="M-6 7Q-9-5 9-11L7-4 3-1 7-2 3 3-6 7Z"/>
+      <path d="M-9 11Q-3 1 6-7" fill="none" stroke="#ffe597" stroke-width="1.5"/>
+      <path d="M-6 7 5-6" stroke="#62421d"/>
+    </g>
+    <g id="ink-stars" stroke="currentColor" stroke-width=".85" fill="none">
+      <circle r="8"/><circle r="5.6" stroke-dasharray="1 2"/>
+      <path d="M0-12 1.8-2 11 0 1.8 2 0 12-1.8 2-11 0-1.8-2Z"/>
+      <path d="M0-12 0 12-1.8 2-11 0 11 0 1.8-2Z" fill="currentColor"/>
+    </g>
+    <g id="ink-fern" fill="currentColor">
+      <path d="M-6 11Q-4 1 3-7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M0-3Q0-9 8-11 6-4 0-3M-3 2Q-10-1-8-8-2-4-3 2M-2 2Q3-5 11-2 6 3-2 2M-5 8Q-12 5-11 0-5 3-5 8M-5 8Q0 3 7 5 1 10-5 8"/>
+    </g>
+    <g id="ink-waves" stroke="currentColor" fill="none" stroke-width="1.25">
+      <path d="M-11 1q3-3 7 0t7 0 8 0M-11 5q3-3 7 0t7 0 8 0M-5-3a5 5 0 0 1 10 0"/>
+    </g>
+    <path id="ink-fir" fill="currentColor" d="M0 0-2 10l-3 6 3-1-5 8 4-2-6 10 5-2-7 11 6-2-8 12 12-3v8h2v-8l11 3-7-12 5 2-7-11 5 2-6-10 4 2-5-9 3 2Z"/>
+    <g id="ink-wood">
+      <use href="#ink-fir" transform="translate(0 11) scale(.8)"/>
+      <use href="#ink-fir" transform="translate(11 22) scale(.6)"/>
+      <use href="#ink-fir" x="21"/>
+      <use href="#ink-fir" transform="translate(33 15) scale(.75)"/>
+      <use href="#ink-fir" transform="translate(44 26) scale(.53)"/>
+    </g>
+    <g id="ink-valley">
+      <use href="#ink-light" transform="translate(-28 10) scale(.55)"/>
+      <use href="#ink-light" transform="translate(-99 5) scale(.32)"/>
+      <circle cx="92" cy="61" r="48" fill="url(#ink-sun)"/>
+      <circle cx="92" cy="61" r="48" fill="url(#ink-print)" opacity=".27"/>
+      <circle cx="92" cy="61" r="52" stroke="#f6d990" stroke-dasharray="1 3" fill="none"/>
+      <use href="#ink-light" transform="translate(22 29) scale(.8)"/>
+      <use href="#ink-light" transform="translate(47 11) scale(.4)"/>
+      <use href="#ink-light" transform="translate(146 14) scale(.65)"/>
+      <path d="M17 48Q26 16 75 4" stroke="#f6d990" stroke-dasharray="1 3" fill="none"/>
+      <path fill="#18383e" d="M56 40q6-2 10 1 4-6 10-5-7 1-10 9-4-5-10-5m14-12q4-1 6 1 3-4 7-3-4 1-7 6-2-3-6-4"/>
+      <path fill="#ffdf90" d="M33 24h2v2h-2zm122 9h2v2h-2zM13 46h2v2h-2zm116-36h2v2h-2z"/>
+      <path fill="#87a99a" d="M-136 74l24 7 35-12 26 10 26-9L0 60 17 71 42 46 65 67 78 63 96 75 132 40 158 61 180 45v72H-136Z"/>
+      <path fill="#f3deaa" d="m25 63 17-17 19 18-17-12 3 7-7-4Zm80 5 27-28 16 13-15-6-5 11-2-4Z"/>
+      <path fill="#367478" d="M-136 69q52-3 84 16L0 67q24-9 57 9l21-4 14 9 23-10 18 2 47-20v68H-136Z"/>
+      <path fill="#8fb5a4" d="M-136 85H180v45H-136Z"/>
+      <path fill="#e1c785" d="M-96 88h81l-45 3 19 3-47 8 24-9Z"/>
+      <path fill="#ffda89" d="M51 85h73l-32 4 22 2-36 3 16 2-36 8 43-2-21-3 29-3-7-2 40-3-23-1 20-5Z"/>
+      <use href="#ink-wood" x="-131" y="46" color="#194953"/>
+      <use href="#ink-wood" color="#194953" transform="translate(-5 46) scale(.82)"/>
+      <use href="#ink-wood" color="#194953" transform="translate(145 33) scale(1.05)"/>
+      <path fill="#174654" d="M-136 83q51 0 70 11l-25 2 32 8L0 84q31 0 60 8l-33 2 32 12 84 1-27-8 64-15v66H-136Z"/>
+      <path fill="#0c303e" d="M-136 99q64 23 98 11L0 94q39 5 57 22 54 3 123-24v58H-136Z"/>
+      <use href="#ink-wood" x="-144" y="62" color="#0c303e"/>
+      <use href="#ink-wood" color="#0c303e" transform="translate(2 54) scale(1.08)"/>
+      <use href="#ink-wood" color="#0c303e" transform="translate(133 58) scale(1.15)"/>
+    </g>
+    <g id="ink-sail" fill="#122f40" stroke="#122f40" stroke-linejoin="round">
+      <path d="M67 89q24 5 51-1l-9 9H78Z"/>
+      <path d="M94 88V39L69 85Z" fill="#fff3cd" stroke-width="2"/>
+      <path d="M98 49q18 17 17 35l-17 3Z" fill="#bc5035" stroke-width="2"/>
+      <path d="M94 40 79 42l15 5Z"/>
+      <path d="M71 99h44m-35 4h19" fill="none" stroke="#ffda89" stroke-width="2"/>
+    </g>
+    <g id="ink-shore">
+      <use href="#ink-fern" transform="translate(-109 122) rotate(-66) scale(1.7)" color="#579887"/>
+      <use href="#ink-fern" transform="translate(-87 132) rotate(-86) scale(1.2)" color="#edc877"/>
+      <use href="#ink-fern" transform="translate(36 113) rotate(-72) scale(2.2)" color="#50958c"/>
+      <use href="#ink-fern" transform="translate(60 125) rotate(-84) scale(1.55)" color="#e2b569"/>
+      <use href="#ink-fern" transform="translate(147 113) rotate(34) scale(2.1)" color="#498982"/>
+      <use href="#ink-fern" transform="translate(123 125) rotate(36) scale(1.6)" color="#edc877"/>
+      <use href="#ink-light" transform="translate(91 130) scale(.69)"/>
+    </g>
+  </defs>
+</svg>

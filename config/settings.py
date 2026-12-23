@@ -113,7 +113,7 @@ LANGUAGE_CODE = "ru"
 LANGUAGES = [("ru", "Русский"), ("en", "English")]
 LANGUAGE_COOKIE_AGE = 365 * 24 * 60 * 60
 LOCALE_PATHS = [BASE_DIR / "config" / "locale"]
-TIME_ZONE = "UTC"
+TIME_ZONE = os.environ.get("LIVING_INK_TIME_ZONE") or "UTC"
 USE_TZ = True
 
 # Errors go to the container's output. Django's default would try to send email.

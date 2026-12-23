@@ -41,7 +41,7 @@ def test_anonymous_visitor_is_sent_to_the_login_page(client):
 
 
 def test_reader_signs_in_and_out(client, reader):
-    assert "Hello, reader" in sign_in(client).text
+    assert "Sign out" in sign_in(client).text
     response = client.post(reverse("logout"), follow=True)
     assert "<h1>Sign in</h1>" in response.text
     assert not signed_in(client)

@@ -32,6 +32,7 @@
   </div>
   {% if reward %}
   <div class="breakdown">
+    {% if not reward.gained %}<p class="practice-done"><strong>{% translate "Retelling complete!" %}</strong></p>{% endif %}
     {% if reward.days != None and reward.before == None %}
     <p>{% translate "First retelling with these key points." %}</p>
     {% elif not reward.is_record %}
@@ -93,6 +94,13 @@
     </strong>
   </p>
 </section>
+{% if reward.awards %}
+<section class="honours earned">
+  <h2>{% translate "Awards for this retelling" %}</h2>
+  {% include "lessons/medals.svg" %}
+  {% for award in reward.awards %}{% include "lessons/award.html" %}{% endfor %}
+</section>
+{% endif %}
 {% if view and view.knowledge != "not" %}{% include "lessons/understanding.html" %}{% endif %}
 {% endif %}
 
@@ -244,6 +252,9 @@
   <summary>{% translate "Notes" %}</summary>
   {% include "lessons/pages.html" %}
 </details>
+{% endif %}
+{% if reward %}
+<a class="button primary to-source" href="{% url 'source' lesson.pk %}">{% if lesson.kind == "video" %}{% translate "Back to videos" %}{% elif lesson.kind == "course" %}{% translate "Back to course" %}{% else %}{% translate "Back to book" %}{% endif %}</a>
 {% endif %}
 <div class="end"><a class="danger" href="{% url 'retelling-delete' retelling.pk %}">{% translate "Delete retelling" %}</a></div>
 {% endblock %}

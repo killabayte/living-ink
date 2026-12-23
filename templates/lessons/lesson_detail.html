@@ -2,8 +2,8 @@
 {% load i18n %}
 {% block title %}{{ lesson.title }} · Living Ink{% endblock %}
 {% block content %}
+<a class="back" href="{% url 'source' lesson.pk %}"><span aria-hidden="true">←&nbsp;</span><strong>{{ lesson.source }}</strong></a>
 <h1>{{ lesson.title }}</h1>
-<p class="hint">{{ lesson.get_kind_display }} · {{ lesson.source }}</p>
 {% if lesson.link %}
 <a href="{{ lesson.link }}" target="_blank" rel="noreferrer">{% translate "Watch on YouTube" %}</a>
 {% endif %}

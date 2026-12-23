@@ -67,7 +67,9 @@ def start(tmp_path):
     commands = tmp_path / "bin"
     commands.mkdir()
     fakes = {
-        "uv": 'echo "$LIVING_INK_HOSTS|$LIVING_INK_HOME$LIVING_INK_DEBUG|$*" >>"$NOTES"',
+        "uv": 'echo "$LIVING_INK_HOSTS|$LIVING_INK_HOME$LIVING_INK_DEBUG|$*" >>"$NOTES"; '
+        'echo "$LIVING_INK_TIME_ZONE" >"$HOME/zone"',
+        "readlink": "echo /var/db/timezone/zoneinfo/Europe/Berlin",
         "caffeinate": 'echo "caffeinate $1" >>"$NOTES"',
         "networksetup": 'printf "Hardware Port: Wi-Fi\\nDevice: en7\\n"',
         "ipconfig": '[ "$2" = en7 ] && [ -n "$ADDRESS" ] && echo "$ADDRESS"',
@@ -104,6 +106,7 @@ def test_start_listens_on_the_mac_only_and_keeps_its_key(start, tmp_path):
     assert "|1|run --locked python manage.py prepare" in notes
     assert notes.count("--bind") == 1 and "--bind 127.0.0.1:8000" in notes
     assert "localhost,127.0.0.1|" in notes and "caffeinate" not in notes
+    assert (tmp_path / "zone").read_text() == "Europe/Berlin\n"
     key = (folder / "secret-key").read_text()
     assert len(key.strip()) == 64
     assert folder.stat().st_mode & 0o777 == 0o700

@@ -39,7 +39,7 @@ def test_reader_creates_opens_edits_and_deletes_a_lesson(client, reader):
     lesson = Lesson.objects.get()
     assert lesson.owner == reader and lesson.points == []
     assert page.redirect_chain == [(lesson.get_absolute_url(), 302)]
-    assert "Networking" in page.text and "Course · A course about clusters" in page.text
+    assert "Networking" in page.text and "A course about clusters" in page.text
     assert lesson.get_absolute_url() in client.get(reverse("home")).text
 
     edit = reverse("lesson-edit", args=[lesson.pk])

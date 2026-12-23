@@ -1,36 +1,11 @@
-from datetime import timedelta
-from uuid import uuid4
-
 import pytest
 from django.contrib.auth import get_user_model
 from django.template.loader import render_to_string
-from django.utils import timezone
 
 from lessons import ink
-from lessons.models import Lesson, Retelling
+from lessons.models import Retelling
 
 pytestmark = pytest.mark.django_db
-START = timezone.now() - timedelta(days=100)
-LABELS = {"r": "recalled", "p": "partial", "m": "missing", "c": "contradicted"}
-
-
-@pytest.fixture
-def tell(reader):
-    """Save a retelling: tell("rrpm", day=3, title="One")."""
-
-    def tell(labels, day=0.0, title="One", corrections=(), owner=reader, **lesson):
-        values = {"kind": "book", "source": "S", "title": title} | lesson
-        lesson, _ = Lesson.objects.get_or_create(owner=owner, **values)
-        view = {"knowledge": "well", "corrections": list(corrections)}
-        points = [{"text": str(n), "label": LABELS[x]} for n, x in enumerate(labels)]
-        saved = lesson.retellings.create(
-            token=uuid4(), text="T", points=points, understanding=view
-        )
-        when = START + timedelta(days=day)
-        Retelling.objects.filter(pk=saved.pk).update(submitted=when)
-        return Retelling.objects.get(pk=saved.pk)
-
-    return tell
 
 
 @pytest.mark.parametrize(
@@ -189,3 +164,43 @@ def test_a_label_cleared_in_another_tab_does_not_break_the_page(tell):
     shown = tell("rrr")
     Retelling.objects.update(points=[{"text": "0", "label": ""}])
     assert ink.reward(shown).total == 10
+
+
+def keys(retelling):
+    return [award.key for award in ink.reward(retelling).awards]
+
+
+def test_awards_come_once_with_the_retelling_that_earned_them(tell):
+    told = [tell("mmm"), tell("rmm", day=1), tell("rrp", day=8), tell("rrr", day=9)]
+    assert [keys(one) for one in told] == [[], ["drop"], ["leap"], ["whole"]]
+    late = [tell("rrr", day=39), tell("rrr", day=70)]
+    assert [keys(one) for one in late] == [["week", "month"], []]
+
+
+def test_a_leap_needs_an_earlier_result_with_the_same_points(tell):
+    tell("rmm")
+    assert keys(tell("rrrr", day=1)) == ["whole"]
+    tell("rrmmm", title="Two")
+    assert keys(tell("rrrmm", title="Two", day=1)) == []  # 2 drops
+
+
+def test_a_leap_can_be_the_same_percentage_without_a_mistake(tell):
+    tell("rrr", corrections=[{"said": "a", "meant": "b"}])
+    assert keys(tell("rrr", day=1)) == ["whole", "leap"]
+
+
+def test_mastered_chapters_of_one_source_and_of_every_kind(tell):
+    good = "rrrrm"
+    assert keys(tell(good)) == ["drop"]
+    assert keys(tell(good, title="Two", day=1)) == []
+    assert keys(tell(good, title="Three", source="Other", day=2)) == []
+    assert keys(tell("rrrpm", title="Three", day=3)) == []  # not mastered
+    assert keys(tell(good, title="Three", day=4)) == ["triptych"]
+    assert keys(tell(good, kind="course", day=5)) == []
+    assert keys(tell(good, kind="video", day=6)) == ["horizon"]
+
+
+@pytest.mark.parametrize("award", ink.AWARDS, ids=lambda award: award.key)
+def test_every_award_has_its_picture(award):
+    page = render_to_string("lessons/award.html", {"award": award})
+    assert "<svg" in page and str(award.name) in page
