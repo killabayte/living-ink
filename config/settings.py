@@ -1,4 +1,8 @@
-"""Settings come from the environment. Without LIVING_INK_DEBUG=1 this is production."""
+"""Settings come from the environment.
+
+LIVING_INK_DEBUG=1 is for development, LIVING_INK_HOME=1 for one reader at home
+over plain HTTP. Without either of them this is production.
+"""
 
 import os
 from pathlib import Path
@@ -7,6 +11,9 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get("LIVING_INK_DEBUG") == "1"
+HOME = os.environ.get("LIVING_INK_HOME") == "1"
+if DEBUG and HOME:
+    raise ImproperlyConfigured("Use LIVING_INK_DEBUG or LIVING_INK_HOME, not both.")
 
 
 def setting(name: str, debug_default: str) -> str:
@@ -102,7 +109,7 @@ LOGGING = {
     },
 }
 
-if not DEBUG:
+if not DEBUG and not HOME:
     # The hosting proxy ends HTTPS and tells us so in this header. The container
     # must not be reachable except through that proxy.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

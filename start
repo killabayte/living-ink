@@ -1,0 +1,50 @@
+#!/bin/sh
+# Run Living Ink on this Mac:  ./start
+# Open it to a phone at home:  ./start phone
+# Run a Django command on it:  ./start manage changepassword NAME
+set -eu
+umask 077
+cd "$(dirname "$0")"
+
+folder="$HOME/Library/Application Support/Living Ink"
+mkdir -p "$folder/backups"
+chmod 700 "$folder"
+[ -s "$folder/secret-key" ] || openssl rand -hex 32 >"$folder/secret-key"
+
+address=
+case "${1:-}" in
+"" | manage) ;;
+phone)
+    wifi=$(networksetup -listallhardwareports | sed -n '/Wi-Fi/{n;s/^Device: //p;}')
+    address=$(ipconfig getifaddr "$wifi") || {
+        echo "This Mac has no Wi-Fi address. Connect it to your home Wi-Fi first." >&2
+        exit 1
+    }
+    ;;
+*)
+    echo "Use ./start or ./start phone." >&2
+    exit 1
+    ;;
+esac
+
+unset LIVING_INK_DEBUG
+LIVING_INK_SECRET_KEY=$(cat "$folder/secret-key")
+export LIVING_INK_SECRET_KEY LIVING_INK_HOME=1
+export LIVING_INK_DATABASE="$folder/living-ink.sqlite3"
+export LIVING_INK_HOSTS="localhost,127.0.0.1${address:+,$address}"
+
+if [ "${1:-}" = manage ]; then
+    shift
+    exec uv run --locked python manage.py "$@"
+fi
+uv run --locked python manage.py prepare
+
+echo "On this Mac:  http://localhost:8000"
+if [ -n "$address" ]; then
+    echo "On the phone: http://$address:8000"
+    echo "The connection is not encrypted. Use it only in your home Wi-Fi."
+    caffeinate -i -w $$ & # the Mac stays awake until the server ends
+fi
+echo "Press Ctrl+C to stop."
+exec uv run --locked gunicorn config.wsgi --workers 1 --threads 2 \
+    --log-level warning --bind 127.0.0.1:8000 ${address:+--bind "$address:8000"}

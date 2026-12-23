@@ -1,8 +1,14 @@
-# Later · quiz, practice and automatic assessment
+# Later · hosting, quiz, practice and automatic assessment
 
 [Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Concept](CONCEPT.md) · [Pilot design](MVP.md)
 
 > **On hold since 22 December 2026.** The first version has notes and retelling only. These rules were worked out before that decision and are kept so that nobody has to work them out again. Nothing here is scheduled, and each part is reviewed before it is built. How a reader should apply what they learned is an open question; it may become a paid feature.
+
+## Hosting
+
+If the owner needs access away from home or greater availability, evaluate a DigitalOcean Droplet with persistent local storage for SQLite. The 512 MiB Droplet was listed at US$4 per month on 23 December 2026. Confirm the price, memory requirements, backup arrangements and budget before purchasing. DigitalOcean App Platform does not provide the persistent local filesystem this design requires.
+
+Keep the production container and its smoke test in CI. On 22 December 2026 the container, limited to 256 MB, took 100 uploads near both limits, two at a time. The peak memory of all processes together was 170 MiB in one run and 183 MiB in another. Repeat the measurement before choosing a server size.
 
 ## Learning items and the quiz
 
