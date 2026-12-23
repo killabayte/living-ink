@@ -31,24 +31,25 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | --- | --- | --- |
 | Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos, displays them when opened, and keeps a retelling on the page until it is saved. No JavaScript build. | A screen that readers need cannot work as a form |
 | Accounts | Django's standard user model. The operator creates accounts by hand. No public sign-up. | Creating accounts by hand becomes a burden |
-| Database | SQLite in WAL mode on the server's volume, with short write transactions. | Measured lock contention, or a second Machine |
-| Hosting | Fly.io in Frankfurt with one always-on shared-cpu-1x Machine, 256 MB of memory, one Gunicorn worker with two threads, a 1 GB volume and a neutral `*.fly.dev` address. About US$2.70 per 30 days for the Machine and volume at the prices of 22 December 2026. | Measured memory use exceeds the budget below or readers need more uptime than one Machine gives |
-| Deployment | One Docker image, deployed by hand from a commit that passed the checks. Migrations run when the container starts, because Fly's release command cannot see the volume. | Deploying by hand slows the work down |
-| Checks | One GitHub Actions workflow: Ruff, pytest, image build and a smoke test of the container. Dependencies are locked with uv. | |
+| Database | SQLite in WAL mode in `~/Library/Application Support/Living Ink/`, with short write transactions. The data survives a change of checkout. | Measured write contention or a second application host |
+| Hosting | The owner's Mac. One Gunicorn worker with two threads. Only the Mac can connect by default. The owner can enable access from a phone on trusted home Wi-Fi while the Mac is awake. | The owner needs access away from home, greater availability or another reader |
+| Deployment | Run `./start` from a checkout that passed the checks. The launcher uses the locked dependencies, backs up existing data when due, applies migrations and starts Gunicorn. `./start phone` also enables Wi-Fi access and prevents idle system sleep while running. | Starting or updating the application by hand becomes a burden |
+| Checks | One GitHub Actions workflow runs Ruff and pytest, builds the production image and smoke-tests the container. Dependencies are locked with uv. The owner checks photo capture and keyboard dictation on a real phone before first use. | |
 | Voice | The dictation built into the reader's phone or computer, in an ordinary text field. The application receives text and never audio. | At least two of three real retellings are abandoned or need heavy correction |
 | Notes | Handwritten on paper and photographed. The application shows the photos and does not read them. | Automatic assessment is built |
 | Assessment | The reader takes the key points from their own notes and labels each one after retelling. Code computes the score. | The owner asks for [automatic assessment](LATER.md#automatic-assessment) |
 | Reminders | None | |
 
-**Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A self-managed server costs about the same as Fly.io and adds the operating system to look after.
+**Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A rented server is not needed while the owner is the only reader and uses the application at home.
 
 ## Light by design
 
-- Memory. One 256 MB Machine. Keep peak memory for the whole application, including the Gunicorn master, below 192 MiB during 20 consecutive full-size uploads with two requests in flight.
+- Memory. Run one Gunicorn worker with two threads. Keep measured memory use and the upload test in `docs/LATER.md` for future hosting decisions. Add workers only if measurements show a need.
 - Notes. Aim for 300 KB or less per photographed handwritten page. Enforce 2 MB per stored page and ten pages per lesson. Load photos only when opened.
 - Pages. Keep a cold page load within 50 KB transferred for HTML, CSS and JavaScript combined, excluding reader content. Use system fonts.
 - Dependencies. Use no client libraries, JavaScript build or additional services. Pillow is the only new runtime dependency for photos. Justify any further dependency by a measured need.
-- Cost. Keep hosting within US$3 per 30 days at ordinary single-reader use, including storage and traffic, before credits and taxes. Revisit this rule before exceeding any budget.
+- Operation. One foreground command starts the application. No container, background service or separate database server is required on the Mac.
+- Cost. Pay nothing for hosting in the personal version. Agree a new budget before moving to paid hosting.
 
 ## Notes
 
@@ -107,9 +108,13 @@ There are no tables for books, courses, audio, schedules or scores. The score is
 ## Privacy, recovery and deletion
 
 - Every reader page requires a login, and a reader can reach only their own records. Repeated failed logins are slowed down.
-- Notes, photos, key points and retellings never appear in application logs or error output. There is no Django admin. There is no analytics and no third-party script. The public repository holds fictional examples only.
+- Notes, photos, key points and retellings never appear in application logs or error output. Debug mode is off during ordinary use. There is no Django admin, analytics or third-party script. The public repository holds fictional examples only.
 - The application receives no audio. Whether speech is processed on the device or by its maker depends on the device, and the page says so.
 - Credentials, kubeconfig files, private cluster details and raw terminal output do not belong in the application, in a prompt or in the repository. Neither do real exam questions.
-- The operator can technically read the database. The privacy notice for invited readers says so.
-- Fly.io takes one snapshot of the volume a day and keeps it for five days. The operator also uses SQLite's online backup facility to make a consistent, encrypted copy outside the Machine's volume before each deployment and before the last independent copy expires while any real reader data is stored. Each copy is deleted after five days. A disk failure can lose everything written since the latest usable snapshot or copy. The owner accepts this risk for the proof of concept and reviews it before inviting readers.
-- Deleted records disappear from the live database immediately. Older snapshots and copies expire after five days. From the first real lesson on, the operator keeps a private deletion list outside the volume, containing only the record type, stable identifier and deletion date for each deleted lesson, page, retelling or account. Before returning a restored database to service, repeat all applicable deletions. Remove list items when every backup that could contain the deleted records has expired.
+- The owner is the only reader and operates the application. The database, secret key and local backups are kept outside the repository in a directory accessible only to the owner's macOS account. FileVault protects the Mac's storage at rest.
+- By default the application accepts connections only from the Mac itself. The owner can enable HTTP access on the current Wi-Fi address for use on trusted home Wi-Fi. Passwords, session cookies and reader content travel unencrypted. Use a unique password, sign out on the phone after use and stop phone access before changing networks.
+- On the first start of each day and before pending migrations, the launcher uses SQLite's online backup facility to make a consistent copy of the existing database. It checks the copy before retaining it. One copy covers both conditions when they coincide. Keep the five most recent successful copies. There is no fixed expiry period and no scheduled backup while the application is running.
+- Local backups protect against some mistakes and failed updates. Loss or failure of the Mac can destroy the database and all local backups. The owner can keep an independent copy by transferring a completed backup to an encrypted external disk. Recovery can lose everything written since the latest usable copy.
+- Stop the application before restoring. Set aside the current database and its WAL and shared-memory files together. Restore a completed backup, check the recovered records, invalidate restored sessions and repeat any applicable deletions before enabling phone access.
+- Deleted records disappear from the live application immediately. Older backups can still contain them. The owner is responsible for repeating deletions after a restore and managing independent copies. Deleting a photograph from Living Ink does not delete the original on the phone.
+- Before inviting another reader, provide encrypted access, explain the operator's access to the database, agree backup retention and recovery rules, and introduce a private deletion register outside the restored data. Record only the record type, stable identifier and deletion date. Repeat applicable deletions before returning a restored database to service. Remove register entries when every relevant backup has expired.

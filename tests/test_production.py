@@ -12,7 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def manage(tmp_path, *command, **changes):
+def manage(tmp_path, *command, answers="", **changes):
     ours = ("LIVING_INK_", "DJANGO_")
     env = {k: v for k, v in os.environ.items() if not k.startswith(ours)}
     env |= {
@@ -24,6 +24,7 @@ def manage(tmp_path, *command, **changes):
         [sys.executable, "manage.py", *command],
         cwd=ROOT,
         env=env,
+        input=answers,
         capture_output=True,
         text=True,
         timeout=30,
@@ -41,7 +42,7 @@ def test_production_does_not_start_without_a_required_setting(tmp_path, name, va
 
 
 def test_production_passes_the_deployment_check(tmp_path):
-    # W005 and W021 are about other subdomains, which are not ours on fly.dev.
+    # W005 and W021 are about other subdomains, which may belong to somebody else.
     result = manage(tmp_path, "check", "--deploy")
     assert result.returncode == 0, result.stderr
     codes = {

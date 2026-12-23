@@ -31,9 +31,47 @@ The first version has notes and retelling only, and the project owner is its onl
 
 The exercises are original examples. The project is independent of the named authors and publishers.
 
-## Run it locally
+## Run it on your Mac
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetches Python 3.13 if you do not have it.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetches Python 3.13 if you do not have it. Then, in this folder:
+
+```bash
+./start
+```
+
+The first start asks for a name and a password and prints the address. `Ctrl+C` stops the application. To update, run `git pull` and start again.
+
+**On your phone.** `./start phone` also opens the application to the Wi-Fi the Mac is in, prints the address for the phone, and keeps the Mac awake while it runs. Closing the lid can still put it to sleep. The connection is not encrypted, so use this only in your trusted home Wi-Fi and stop it before you change networks. Use a password that you use nowhere else and a private browser tab, and sign out when you are done.
+
+**Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
+
+**Backups.** Initial setup makes no backup. After that, the first start of each day makes a checked copy. A start with pending migrations always makes a checked copy before applying them. One copy covers both cases. The last five copies are kept. Nothing is copied while the application keeps running, so the newest copy can be days old. The copies are on the same disk: if the Mac is lost or breaks, they are gone too. Now and then copy the newest file from `backups/` to an encrypted external disk. Do not copy the database itself while the application runs.
+
+**Restore a backup.** Stop the application, then put the present database and the key aside and copy the backup into its place:
+
+```bash
+(
+    set -e
+    cd "$HOME/Library/Application Support/Living Ink"
+    mkdir before-restore
+    cp backups/CHOSEN-FILE.sqlite3 before-restore/replacement
+    for file in living-ink.sqlite3 living-ink.sqlite3-wal \
+                living-ink.sqlite3-shm living-ink.sqlite3-journal secret-key
+    do
+        if [ -e "$file" ]; then
+            mv "$file" before-restore/
+        fi
+    done
+    mv before-restore/replacement living-ink.sqlite3
+    echo "Restore complete."
+)
+```
+
+Run `./start` only after you see `Restore complete.` Check your lessons, photos and retellings. The new key signs out every browser. Everything written after the backup is missing, records you deleted since then are back and have to be deleted again, and an older password may apply. When all is well, delete the folder `before-restore`.
+
+**Forgotten password.** `./start manage changepassword NAME`
+
+## Develop
 
 ```bash
 export LIVING_INK_DEBUG=1
@@ -42,7 +80,7 @@ uv run python manage.py create_reader yourname
 uv run python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000 and sign in. There is no public registration: the operator creates every account with `create_reader`. After five failed attempts for the same username within 15 minutes, sign-in is blocked until the oldest of those attempts expires. A successful sign-in clears the count.
+Open http://127.0.0.1:8000 and sign in. There is no public registration. After five failed attempts for the same username within 15 minutes, sign-in is blocked until the oldest of those attempts expires. A successful sign-in clears the count.
 
 Run the checks:
 
@@ -53,7 +91,7 @@ uv run ruff format --check .
 docker build --tag living-ink . && scripts/smoke.sh living-ink
 ```
 
-Without `LIVING_INK_DEBUG=1` the application runs in production mode and does not start until these are set:
+Without `LIVING_INK_DEBUG=1` the application does not start until these are set. `./start` sets them for you.
 
 | Variable | Meaning |
 | --- | --- |
@@ -61,4 +99,4 @@ Without `LIVING_INK_DEBUG=1` the application runs in production mode and does no
 | `LIVING_INK_HOSTS` | Host names the application answers to, separated by commas |
 | `LIVING_INK_DATABASE` | Path of the SQLite file, on storage that survives a restart |
 
-In production mode the application expects a proxy that ends HTTPS and sets `X-Forwarded-Proto`. It must not be reachable in any other way.
+`LIVING_INK_HOME=1` is the mode of `./start`. Debug is off and plain HTTP is allowed. With neither home mode nor debug enabled, the application expects a proxy that ends HTTPS and sets `X-Forwarded-Proto`, and must not be reachable in any other way.
