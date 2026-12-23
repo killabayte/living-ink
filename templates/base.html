@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="en">
+{% load i18n %}{% get_current_language as language %}{% get_available_languages as languages %}<!doctype html>
+<html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,6 +54,10 @@
     .card > :last-child { margin-bottom: 0; }
     .login { max-width: 26rem; margin: 2rem auto; }
     .actions { margin-top: 1rem; }
+    /* Changing the language would lose a label or a photo that is not saved yet. */
+    main:has(#labels input:checked:not([checked]), #original:disabled, #add-page button:enabled) + footer { display: none; }
+    footer button { background: none; border: 0; padding-inline: 0; color: var(--soft); font-size: .9375rem; font-weight: 400; }
+    footer button:hover, footer button:focus-visible { color: var(--accent); text-decoration: underline; }
     .end { margin-top: 1.5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
 
     /* Links and controls */
@@ -126,6 +130,7 @@
     .counts li, .mark { display: flex; align-items: center; gap: .4rem; margin: 0; }
     @media (min-width: 23.5rem) and (max-width: 39.99rem) {
       .counts { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; }
+      :lang(ru) .counts li:last-child { grid-column: 1 / -1; }
     }
     .next {
       display: flex; align-items: center; gap: .75rem; line-height: 1.4;
@@ -194,9 +199,20 @@
       Living Ink
     </a>
     {% if user.is_authenticated %}
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% translate "Sign out" %}</button></form>
     {% endif %}
   </header>
   <main>{% block content %}{% endblock %}</main>
+  {% block language_switch %}
+  <footer class="end">
+    <form method="post" action="{% url 'set_language' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for code, name in languages %}{% if code != language %}
+      <button name="language" value="{{ code }}" lang="{{ code }}">{{ code|language_name_local }}</button>
+      {% endif %}{% endfor %}
+    </form>
+  </footer>
+  {% endblock %}
 </body>
 </html>

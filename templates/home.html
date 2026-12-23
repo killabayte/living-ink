@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block content %}
 <div class="heading">
   <div>
-    <p class="hint">Hello, {{ user.get_username }}</p>
-    <h1>Your lessons</h1>
+    <p class="hint">{% blocktranslate with name=user.get_username %}Hello, {{ name }}{% endblocktranslate %}</p>
+    <h1>{% translate "Your lessons" %}</h1>
   </div>
-  <a class="button primary" href="{% url 'lesson-new' %}">Add a lesson</a>
+  <a class="button primary" href="{% url 'lesson-new' %}">{% translate "Add a lesson" %}</a>
 </div>
 {% if lesson_list %}
 <ul class="card list library">
@@ -19,6 +20,6 @@
   {% endfor %}
 </ul>
 {% else %}
-<p>You have no lessons yet. Start with a chapter of a book, part of a course or a video.</p>
+<p>{% translate "You have no lessons yet. Start with a chapter of a book, part of a course or a video." %}</p>
 {% endif %}
 {% endblock %}

@@ -1,11 +1,12 @@
-<p id="no-photos">Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson.</p>
+{% load i18n %}
+<p id="no-photos">{% translate "Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson." %}</p>
 <form id="add-page" method="post" enctype="multipart/form-data" hidden>
   {% csrf_token %}
-  <label for="original">Photo of a page</label>
+  <label for="original">{% translate "Photo of a page" %}</label>
   {# It has no name, so the browser never sends the original file. #}
   <input type="file" id="original" accept="image/*">
   <p id="photo-status" role="status"></p>
-  <button{% if not lesson.can_be_retold and not pages %} class="primary"{% endif %} disabled>Add the page</button>
+  <button{% if not lesson.can_be_retold and not pages %} class="primary"{% endif %} disabled>{% translate "Add the page" %}</button>
 </form>
 <script>
 {
@@ -23,7 +24,7 @@
     try {
       await new Promise((done, fail) => { photo.onload = done; photo.onerror = fail; });
     } catch {
-      throw new Refused("This browser cannot open the photo. Save it as a JPEG and try again.");
+      throw new Refused("{% filter escapejs %}{% translate "This browser cannot open the photo. Save it as a JPEG and try again." %}{% endfilter %}");
     } finally {
       URL.revokeObjectURL(photo.src);
     }
@@ -32,7 +33,7 @@
 
   // Turn the photo upright and make it small here, so that little is sent and stored.
   async function prepare(file) {
-    const tooLarge = new Refused("Choose a photo up to 10 MB and 30 megapixels.");
+    const tooLarge = new Refused("{% filter escapejs %}{% translate "Choose a photo up to 10 MB and 30 megapixels." %}{% endfilter %}");
     if (file.size > 10e6) throw tooLarge;
     const photo = await open(file);
     const [width, height] = [photo.naturalWidth, photo.naturalHeight];
@@ -55,7 +56,7 @@
     page = null;
     button.disabled = true;
     if (!original.files.length) return;
-    status.textContent = "Preparing photo…";
+    status.textContent = "{% filter escapejs %}{% translate "Preparing photo…" %}{% endfilter %}";
     original.disabled = true;
     try {
       page = await prepare(original.files[0]);
@@ -64,7 +65,7 @@
     } catch (error) {
       original.value = "";
       status.textContent = error instanceof Refused ? error.message
-        : "Could not prepare this photo. Try a smaller photo or export it as a JPEG.";
+        : "{% filter escapejs %}{% translate "Could not prepare this photo. Try a smaller photo or export it as a JPEG." %}{% endfilter %}";
     }
     original.disabled = false;
   });

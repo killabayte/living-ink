@@ -1,4 +1,5 @@
+{% load i18n %}
 <form method="post">
   {% csrf_token %}
-  {% include "lessons/ask_astra.html" with action="Read my notes with Astra" waiting="Astra is reading…" disclosure="Sends your photos and saved key points to OpenAI through your Codex account." %}
+  {% include "lessons/ask_astra.html" with action=_("Read my notes with Astra") waiting=_("Astra is reading…") disclosure=_("Sends your photos and saved key points to OpenAI through your Codex account.") %}
 </form>

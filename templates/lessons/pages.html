@@ -1,8 +1,9 @@
+{% load i18n %}
 {% for page in pages %}
 <details class="fold">
-  <summary>Page {{ forloop.counter }}</summary>
-  <a class="note-photo" href="{{ page.get_absolute_url }}">Open page {{ forloop.counter }} of your notes</a>
-  {% if removable %}<a class="danger" href="{% url 'page-delete' page.pk %}">Remove page {{ forloop.counter }}</a>{% endif %}
+  <summary>{% blocktranslate with number=forloop.counter %}Page {{ number }}{% endblocktranslate %}</summary>
+  <a class="note-photo" href="{{ page.get_absolute_url }}">{% blocktranslate with number=forloop.counter %}Open page {{ number }} of your notes{% endblocktranslate %}</a>
+  {% if removable %}<a class="danger" href="{% url 'page-delete' page.pk %}">{% blocktranslate with number=forloop.counter %}Remove page {{ number }}{% endblocktranslate %}</a>{% endif %}
 </details>
 {% endfor %}
 {% if pages %}

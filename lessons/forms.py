@@ -5,6 +5,9 @@ import uuid
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils.text import format_lazy
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from lessons import photos
 from lessons.models import MAX_PAGES, MAX_POINTS, MIN_POINTS, Lesson, Retelling
@@ -23,10 +26,22 @@ class LessonForm(forms.ModelForm):
     class Meta:
         model = Lesson
         fields = ["kind", "source", "title", "key_points"]
+        labels = {
+            "kind": gettext_lazy("Kind"),
+            "source": gettext_lazy("Author and title of the book, course or video"),
+            "title": gettext_lazy("Chapter or lesson"),
+            "key_points": gettext_lazy("Key points"),
+        }
         help_texts = {
-            "key_points": f"What matters most in your notes, in your own words. "
-            f"One point per line, {MIN_POINTS} to {MAX_POINTS} points. "
-            f"You can leave this empty and come back later."
+            "key_points": format_lazy(
+                gettext_lazy(
+                    "What matters most in your notes, in your own words. One point "
+                    "per line, {least} to {most} points. You can leave this empty "
+                    "and come back later."
+                ),
+                least=MIN_POINTS,
+                most=MAX_POINTS,
+            )
         }
 
     def clean_key_points(self) -> str:
@@ -34,13 +49,17 @@ class LessonForm(forms.ModelForm):
         points = [line for line in lines if line]
         if points and not MIN_POINTS <= len(points) <= MAX_POINTS:
             raise ValidationError(
-                f"Write {MIN_POINTS} to {MAX_POINTS} key points, one per line, "
-                f"or none for now. You have {len(points)}."
+                _(
+                    "Write {least} to {most} key points, one per line, or none for "
+                    "now. You have {count}."
+                ).format(least=MIN_POINTS, most=MAX_POINTS, count=len(points))
             )
         seen = set()
         for point in points:
             if point.casefold() in seen:
-                raise ValidationError(f"This key point is there twice: {point}")
+                raise ValidationError(
+                    _("This key point is there twice: {point}").format(point=point)
+                )
             seen.add(point.casefold())
         return "\n".join(points)
 
@@ -72,7 +91,7 @@ class PageForm(forms.Form):
 
     def clean_photo(self) -> bytes:
         if len(self.files) != 1 or len(self.files.getlist("photo")) != 1:
-            raise ValidationError("Choose only one photo at a time.")
+            raise ValidationError(_("Choose only one photo at a time."))
         return photos.fresh_jpeg(self.cleaned_data["photo"])
 
     def add_to(self, lesson: Lesson) -> bool:
@@ -89,9 +108,11 @@ class RetellingForm(forms.Form):
 
     token = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4)
     text = forms.CharField(
-        label="Your retelling",
+        label=gettext_lazy("Your retelling"),
         widget=forms.Textarea(attrs={"rows": 14}),
-        error_messages={"required": "Write or dictate your retelling first."},
+        error_messages={
+            "required": gettext_lazy("Write or dictate your retelling first.")
+        },
     )
 
     def clean_text(self) -> str:
@@ -99,8 +120,10 @@ class RetellingForm(forms.Form):
         # A maxlength in the page would cut a long dictation without a word.
         if len(text) > self.MAX_LENGTH:
             raise ValidationError(
-                "Write up to 20,000 characters. Your text is still here. "
-                "Shorten it before submitting."
+                _(
+                    "Write up to 20,000 characters. Your text is still here. "
+                    "Shorten it before submitting."
+                )
             )
         return text
 
@@ -117,8 +140,10 @@ class RetellingForm(forms.Form):
         if saved is None:
             self.add_error(
                 None,
-                "Your retelling hasn’t been saved. This lesson needs 3 to 12 key "
-                "points. Keep this page open while you add them in another tab.",
+                _(
+                    "Your retelling hasn’t been saved. This lesson needs 3 to 12 key "
+                    "points. Keep this page open while you add them in another tab."
+                ),
             )
         return saved
 

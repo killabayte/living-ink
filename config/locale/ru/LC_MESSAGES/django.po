@@ -1,0 +1,636 @@
+# Russian texts of Living Ink. How to change them: README.md, Develop.
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 16:37+0000\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: accounts/forms.py
+msgid "Too many failed attempts. Try again in 15 minutes."
+msgstr "Слишком много неудачных попыток. Попробуй ещё раз через 15 минут."
+
+#: config/language.py
+msgid "- Select an option -"
+msgstr "Выбери вариант"
+
+#: config/language.py
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "Проверь %(username)s и пароль. Большие и маленькие буквы различаются."
+
+#: lessons/astra.py
+msgid "Astra is already working. Wait for it to finish and try again."
+msgstr "Astra уже занята. Дождись, пока она закончит, и попробуй ещё раз."
+
+#: lessons/astra.py
+msgid "You’ve reached your Codex usage limit. Astra changed nothing. Try again later."
+msgstr "Лимит Codex исчерпан. Astra ничего не изменила. Попробуй позже."
+
+#: lessons/astra.py
+msgid "Sign in to Codex and try again. Astra changed nothing."
+msgstr "Войди в Codex и попробуй ещё раз. Astra ничего не изменила."
+
+#: lessons/astra.py
+msgid "Astra could not read your notes. Nothing was changed. Try again or enter the key points by hand."
+msgstr "Astra не смогла прочитать конспект. Ничего не изменилось. Попробуй ещё раз или впиши ключевые мысли вручную."
+
+#: lessons/astra.py
+msgid "Astra could not check your retelling. Your own labels are saved. Try again or label by hand."
+msgstr "Astra не смогла проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или оцени вручную."
+
+#: lessons/astra.py
+msgid "The lesson was changed while Astra was working. Your own labels are saved. Try again."
+msgstr "Пока Astra работала, урок изменился. Твои оценки сохранены. Попробуй ещё раз."
+
+#: lessons/forms.py
+msgid "Kind"
+msgstr "Тип источника"
+
+#: lessons/forms.py
+msgid "Author and title of the book, course or video"
+msgstr "Автор и название книги, курса или видео"
+
+#: lessons/forms.py
+msgid "Chapter or lesson"
+msgstr "Глава или урок"
+
+#: lessons/forms.py templates/lessons/lesson_detail.html
+msgid "Key points"
+msgstr "Ключевые мысли"
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "What matters most in your notes, in your own words. One point per line, {least} to {most} points. You can leave this empty and come back later."
+msgstr "Запиши самое важное из конспекта своими словами. От {least} до {most} мыслей, каждую с новой строки. Можно оставить поле пустым и вернуться позже."
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "Write {least} to {most} key points, one per line, or none for now. You have {count}."
+msgstr "Запиши от {least} до {most} ключевых мыслей, каждую с новой строки, или пока оставь поле пустым. Сейчас их {count}."
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "This key point is there twice: {point}"
+msgstr "Эта мысль записана дважды: {point}"
+
+#: lessons/forms.py
+msgid "Choose only one photo at a time."
+msgstr "Выбирай по одному фото."
+
+#: lessons/forms.py templates/lessons/retelling.html
+msgid "Your retelling"
+msgstr "Твой пересказ"
+
+#: lessons/forms.py
+msgid "Write or dictate your retelling first."
+msgstr "Сначала напиши или надиктуй пересказ."
+
+#: lessons/forms.py
+msgid "Write up to 20,000 characters. Your text is still here. Shorten it before submitting."
+msgstr "Пересказ может быть не длиннее 20 000 знаков. Текст на месте. Сократи его и отправь ещё раз."
+
+#: lessons/forms.py
+msgid "Your retelling hasn’t been saved. This lesson needs 3 to 12 key points. Keep this page open while you add them in another tab."
+msgstr "Пересказ не сохранён. Для этого урока нужно от 3 до 12 ключевых мыслей. Не закрывай эту страницу и добавь их в другой вкладке."
+
+#: lessons/models.py
+msgid "Book"
+msgstr "Книга"
+
+#: lessons/models.py
+msgid "Course"
+msgstr "Курс"
+
+#: lessons/models.py
+msgid "Video"
+msgstr "Видео"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Recalled"
+msgstr "Вспомнено"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Partial"
+msgstr "Частично"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Missing"
+msgstr "Пропущено"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Contradicted"
+msgstr "Противоречие"
+
+#: lessons/photos.py
+msgid "Could not save this photo. Choose another JPEG and try again."
+msgstr "Не удалось сохранить фото. Выбери другой JPEG и попробуй ещё раз."
+
+#: lessons/views.py
+msgid "This form has already saved a lesson. Nothing was changed. Open the saved lesson from the home page and choose Edit."
+msgstr "Урок уже сохранён с помощью этой формы. Ничего не изменилось. Открой сохранённый урок с главной страницы и нажми «Изменить»."
+
+#: lessons/views.py
+msgid "This lesson was changed after you opened this page. Nothing was saved. Your text is still here. Copy what you need, open the lesson in another tab and edit it there."
+msgstr "Урок изменился, пока эта страница была открыта. Ничего не сохранено. Текст на месте. Скопируй нужное, открой урок в другой вкладке и измени его там."
+
+#: templates/base.html
+msgid "Sign out"
+msgstr "Выйти"
+
+#: templates/home.html
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Привет, %(name)s"
+
+#: templates/home.html
+msgid "Your lessons"
+msgstr "Твои уроки"
+
+#: templates/home.html
+msgid "Add a lesson"
+msgstr "Добавить урок"
+
+#: templates/home.html
+msgid "You have no lessons yet. Start with a chapter of a book, part of a course or a video."
+msgstr "Уроков пока нет. Начни с главы книги, части курса или видео."
+
+#: templates/lessons/add_page.html
+msgid "Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson."
+msgstr "Чтобы добавлять фото, нужны JavaScript и современный браузер. Конспект и урок доступны и без них."
+
+#: templates/lessons/add_page.html
+msgid "Photo of a page"
+msgstr "Фото страницы"
+
+#: templates/lessons/add_page.html
+msgid "Add the page"
+msgstr "Добавить страницу"
+
+#: templates/lessons/add_page.html
+msgid "This browser cannot open the photo. Save it as a JPEG and try again."
+msgstr "Браузер не может открыть это фото. Сохрани его как JPEG и попробуй ещё раз."
+
+#: templates/lessons/add_page.html
+msgid "Choose a photo up to 10 MB and 30 megapixels."
+msgstr "Выбери фото до 10 МБ и 30 мегапикселей."
+
+#: templates/lessons/add_page.html
+msgid "Preparing photo…"
+msgstr "Готовлю фото…"
+
+#: templates/lessons/add_page.html
+msgid "Could not prepare this photo. Try a smaller photo or export it as a JPEG."
+msgstr "Не удалось подготовить фото. Возьми фото поменьше или сохрани его как JPEG."
+
+#: templates/lessons/ask_astra.html
+msgid "Stop waiting"
+msgstr "Не ждать"
+
+#: templates/lessons/lesson_confirm_delete.html
+msgid "Delete the lesson"
+msgstr "Удалить урок"
+
+#: templates/lessons/lesson_confirm_delete.html
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "Удалить «%(title)s»?"
+
+#: templates/lessons/lesson_confirm_delete.html
+msgid "The lesson, its pages, key points and retellings will be gone. This cannot be undone here."
+msgstr "Урок, его страницы, ключевые мысли и пересказы исчезнут. Отменить это здесь нельзя."
+
+#: templates/lessons/lesson_confirm_delete.html
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Keep it"
+msgstr "Оставить"
+
+#: templates/lessons/lesson_confirm_delete.html
+#: templates/lessons/lesson_detail.html
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates/lessons/lesson_detail.html
+msgid "Retell from memory"
+msgstr "Пересказать по памяти"
+
+#: templates/lessons/lesson_detail.html
+msgid "Add your notes"
+msgstr "Добавь конспект"
+
+#: templates/lessons/lesson_detail.html
+msgid "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here."
+msgstr "Пиши конспект от руки, на бумаге, пока читаешь или смотришь. Потом сфотографируй каждую страницу и добавь сюда."
+
+#: templates/lessons/lesson_detail.html
+msgid "Add 3 to 12 key points to start a retelling."
+msgstr "Для пересказа нужно от 3 до 12 ключевых мыслей."
+
+#: templates/lessons/lesson_detail.html
+msgid "No key points yet. You can enter them yourself when your notes are ready."
+msgstr "Ключевых мыслей пока нет. Их можно вписать, когда конспект готов."
+
+#: templates/lessons/lesson_detail.html
+msgid "Enter key points"
+msgstr "Вписать ключевые мысли"
+
+#: templates/lessons/lesson_detail.html
+msgid "Retellings"
+msgstr "Пересказы"
+
+#: templates/lessons/lesson_detail.html
+msgid "No retellings yet. Explain the lesson from memory, then compare it with your key points."
+msgstr "Пересказов пока нет. Объясни урок по памяти, потом сравни с ключевыми мыслями."
+
+#: templates/lessons/lesson_detail.html
+msgid "View result"
+msgstr "Результат"
+
+#: templates/lessons/lesson_detail.html
+msgid "Not finished · Continue labelling"
+msgstr "Не закончено · Продолжить оценку"
+
+#: templates/lessons/lesson_detail.html
+msgid "Key points changed since the previous retelling"
+msgstr "После прошлого пересказа ключевые мысли изменились"
+
+#: templates/lessons/lesson_detail.html templates/lessons/retelling.html
+msgid "Notes"
+msgstr "Конспект"
+
+#: templates/lessons/lesson_detail.html
+msgid "This lesson already has 10 pages. Remove a page before adding another."
+msgstr "В уроке уже 10 страниц. Чтобы добавить новую, убери одну из них."
+
+#: templates/lessons/lesson_detail.html
+msgid "Edit"
+msgstr "Изменить"
+
+#: templates/lessons/lesson_form.html
+msgid "Review key points"
+msgstr "Проверь ключевые мысли"
+
+#: templates/lessons/lesson_form.html templates/lessons/retelling.html
+msgid "Edit the lesson"
+msgstr "Изменить урок"
+
+#: templates/lessons/lesson_form.html
+msgid "New lesson"
+msgstr "Новый урок"
+
+#: templates/lessons/lesson_form.html
+msgid "Review the suggested key points. Nothing has been saved yet."
+msgstr "Проверь предложенные мысли. Пока ничего не сохранено."
+
+#: templates/lessons/lesson_form.html
+msgid "No new key points were added."
+msgstr "Новые ключевые мысли не добавлены."
+
+#: templates/lessons/lesson_form.html templates/lessons/retelling.html
+msgid "Check against the source"
+msgstr "Сверь с источником"
+
+#: templates/lessons/lesson_form.html templates/lessons/pages.html
+#, python-format
+msgid "Page %(number)s"
+msgstr "Страница %(number)s"
+
+#: templates/lessons/lesson_form.html templates/lessons/point.html
+#: templates/lessons/understanding.html
+#, python-format
+msgid "“%(quote)s”"
+msgstr "«%(quote)s»"
+
+#: templates/lessons/lesson_form.html
+msgid "Astra found nothing in the notes that looks clearly wrong."
+msgstr "Явных ошибок в конспекте Astra не нашла."
+
+#: templates/lessons/lesson_form.html
+msgid "Lesson details"
+msgstr "Об уроке"
+
+#: templates/lessons/lesson_form.html
+msgid "Save"
+msgstr "Сохранить"
+
+#: templates/lessons/lesson_form.html
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Remove the page"
+msgstr "Убрать страницу"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Remove this page?"
+msgstr "Убрать эту страницу?"
+
+#: templates/lessons/notepage_confirm_delete.html
+#, python-format
+msgid "From “%(title)s”. This cannot be undone here."
+msgstr "Из урока «%(title)s». Отменить это здесь нельзя."
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "The page to remove"
+msgstr "Страница, которую ты убираешь"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Remove"
+msgstr "Убрать"
+
+#: templates/lessons/pages.html
+#, python-format
+msgid "Open page %(number)s of your notes"
+msgstr "Открыть страницу %(number)s конспекта"
+
+#: templates/lessons/pages.html
+#, python-format
+msgid "Remove page %(number)s"
+msgstr "Убрать страницу %(number)s"
+
+#: templates/lessons/point.html
+msgid "Astra’s evidence could not be verified. Choose a label."
+msgstr "Не удалось проверить, на чём основана оценка Astra. Выбери оценку самостоятельно."
+
+#: templates/lessons/point.html
+msgid "See quote or change label"
+msgstr "Посмотреть цитату или изменить оценку"
+
+#: templates/lessons/point.html
+msgid "Change label"
+msgstr "Изменить оценку"
+
+#: templates/lessons/read_notes.html
+msgid "Read my notes with Astra"
+msgstr "Прочитать конспект с Astra"
+
+#: templates/lessons/read_notes.html
+msgid "Astra is reading…"
+msgstr "Astra читает…"
+
+#: templates/lessons/read_notes.html
+msgid "Sends your photos and saved key points to OpenAI through your Codex account."
+msgstr "Фото и сохранённые ключевые мысли уйдут в OpenAI через твой аккаунт Codex."
+
+#: templates/lessons/retell.html
+msgid "Retell"
+msgstr "Пересказ"
+
+#: templates/lessons/retell.html
+msgid "Explain the lesson from memory. You can type or dictate."
+msgstr "Объясни урок по памяти. Можно печатать или диктовать."
+
+#: templates/lessons/retell.html
+msgid "How to dictate"
+msgstr "Как диктовать"
+
+#: templates/lessons/retell.html
+msgid "On a phone, tap the text box, then the microphone on your keyboard."
+msgstr "На телефоне нажми на поле для текста, потом на микрофон на клавиатуре."
+
+#: templates/lessons/retell.html
+msgid "On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac."
+msgstr "На компьютере щёлкни по полю для текста. В Windows нажми Windows + H, на Mac выбери «Правка» → «Начать диктовку»."
+
+#: templates/lessons/retell.html
+msgid "Your device or its dictation provider processes your speech. Living Ink receives only the text you submit."
+msgstr "Речь обрабатывает твоё устройство или его служба диктовки. Living Ink получает только отправленный текст."
+
+#: templates/lessons/retell.html
+msgid "Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved."
+msgstr "Перед отправкой проверь, все ли слова распознаны верно. После отправки текст нельзя будет изменить. Черновики не сохраняются."
+
+#: templates/lessons/retell.html
+msgid "Submit retelling"
+msgstr "Отправить пересказ"
+
+#: templates/lessons/retell.html
+msgid "Saving…"
+msgstr "Сохраняю…"
+
+#: templates/lessons/retell.html
+msgid "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again."
+msgstr "Не удалось убедиться, что пересказ сохранён. Не закрывай эту страницу. В другой вкладке войди и проверь урок, а потом пробуй ещё раз."
+
+#: templates/lessons/retell.html
+msgid "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling."
+msgstr "Отправленный текст сохранён. Последние правки остались здесь. Отправь ещё раз, чтобы сохранить их как новый пересказ."
+
+#: templates/lessons/retell.html
+msgid "Saved. Opening your retelling…"
+msgstr "Сохранено. Открываю пересказ…"
+
+#: templates/lessons/retelling.html
+msgid "Retelling"
+msgstr "Пересказ"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(percent)s%% recall coverage"
+msgstr "Вспомнено %(percent)s%%"
+
+#: templates/lessons/retelling.html
+msgid "What you remembered"
+msgstr "Что осталось в памяти"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s recalled"
+msgstr "вспомнено: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s partial"
+msgstr "частично: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s missing"
+msgstr "пропущено: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s contradicted"
+msgstr "противоречий: %(number)s"
+
+#: templates/lessons/retelling.html
+msgid "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right."
+msgstr "Процент рассчитан только по твоим сохранённым ключевым мыслям. По нему нельзя судить, насколько хорошо ты помнишь всю главу и верен ли конспект."
+
+#: templates/lessons/retelling.html
+msgid "You recalled all your key points."
+msgstr "Все ключевые мысли на месте."
+
+#: templates/lessons/retelling.html
+msgid "Go through the whole lesson again, then retell it."
+msgstr "Повтори весь урок и снова перескажи его."
+
+#: templates/lessons/retelling.html
+msgid "Check the source where your notes and retelling disagree."
+msgstr "Сверь с источником места, где конспект и пересказ расходятся."
+
+#: templates/lessons/retelling.html
+msgid "Review the points you missed or only partly recalled, then try again."
+msgstr "Повтори то, что в пересказе пропущено или передано лишь частично, и попробуй ещё раз."
+
+#: templates/lessons/retelling.html
+msgid "Save labels"
+msgstr "Сохранить оценки"
+
+#: templates/lessons/retelling.html
+msgid "Ask Astra again"
+msgstr "Спросить Astra ещё раз"
+
+#: templates/lessons/retelling.html
+msgid "Help Astra identify the source"
+msgstr "Помоги Astra определить источник"
+
+#: templates/lessons/retelling.html
+msgid "Astra doesn’t know this part well enough to judge your understanding."
+msgstr "Astra недостаточно хорошо знает эту часть, чтобы оценить, насколько верно ты понимаешь автора."
+
+#: templates/lessons/retelling.html
+msgid "Include the author’s name and the exact title in the lesson. Specify the chapters or section you studied, then try again."
+msgstr "Укажи в уроке автора и точное название, а также главы или раздел. Потом попробуй ещё раз."
+
+#: templates/lessons/retelling.html
+msgid "How well did you understand the author?"
+msgstr "Насколько хорошо ты понимаешь автора?"
+
+#: templates/lessons/retelling.html
+msgid "Let Astra check your retelling"
+msgstr "Пусть Astra проверит пересказ"
+
+#: templates/lessons/retelling.html
+msgid "Astra checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen."
+msgstr "Astra проверит, как ты понимаешь автора, и сравнит пересказ с ключевыми мыслями. Она поставит только недостающие оценки."
+
+#: templates/lessons/retelling.html
+msgid "Check with Astra"
+msgstr "Проверить с Astra"
+
+#: templates/lessons/retelling.html
+msgid "Astra is checking…"
+msgstr "Astra проверяет…"
+
+#: templates/lessons/retelling.html
+msgid "Sends the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points to OpenAI through your Codex account."
+msgstr "Living Ink отправит в OpenAI через твой аккаунт Codex имя автора, название источника, название главы или урока, весь пересказ и все сохранённые ключевые мысли."
+
+#: templates/lessons/retelling.html
+msgid "Astra receives each point’s number and a list of the numbers that still need a label."
+msgstr "Astra также получит номера всех мыслей и отдельный список номеров тех, что ещё не оценены."
+
+#: templates/lessons/retelling.html
+msgid "Or compare by hand"
+msgstr "Или сравнить самостоятельно"
+
+#: templates/lessons/retelling.html
+msgid "Your key points"
+msgstr "Твои ключевые мысли"
+
+#: templates/lessons/retelling.html
+msgid "Finish labelling your key points"
+msgstr "Оцени оставшиеся ключевые мысли"
+
+#: templates/lessons/retelling.html
+msgid "Compare with your key points"
+msgstr "Сравни с ключевыми мыслями"
+
+#: templates/lessons/retelling.html
+msgid "Points that still need a label come first. Compare each one with your retelling and choose a label."
+msgstr "Сначала идут мысли без оценки. Сравни каждую с пересказом и выбери оценку."
+
+#: templates/lessons/retelling.html
+msgid "Choose one label for each point based on what you said in your retelling."
+msgstr "Выбери для каждой мысли одну оценку по тому, что прозвучало в пересказе."
+
+#: templates/lessons/retelling.html
+msgid "Not finished. The score appears when every key point has a label."
+msgstr "Не закончено. Процент появится, когда у каждой мысли будет оценка."
+
+#: templates/lessons/retelling.html
+msgid "What the labels mean"
+msgstr "Что значат оценки"
+
+#: templates/lessons/retelling.html
+msgid "Each label tells you how much of a saved point you recalled. A partial point counts half."
+msgstr "Оценка показывает, насколько полно в пересказе передана ключевая мысль. За «Частично» засчитывается полбалла."
+
+#: templates/lessons/retelling.html
+msgid "You got the main idea right, even if you used different words."
+msgstr "Суть передана верно, пусть и другими словами."
+
+#: templates/lessons/retelling.html
+msgid "You got part of it right but left out something important."
+msgstr "Часть передана верно, но важное упущено."
+
+#: templates/lessons/retelling.html
+msgid "You didn’t mention the point."
+msgstr "Этой мысли в пересказе нет."
+
+#: templates/lessons/retelling.html
+msgid "You said something that conflicts with the point. Choose this even if part was right, unless you clearly corrected yourself."
+msgstr "Сказанное противоречит мысли. Выбирай это, даже если часть верна. Исключение: ошибка явно исправлена в самом пересказе."
+
+#: templates/lessons/retelling.html
+msgid "Your retelling and a saved key point disagree. Check the source to see which is right."
+msgstr "Пересказ и ключевая мысль расходятся. Посмотри в источнике, что верно."
+
+#: templates/lessons/retelling.html
+msgid "Study again"
+msgstr "Повторить"
+
+#: templates/lessons/retelling.html
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete retelling"
+msgstr "Удалить пересказ"
+
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete the retelling"
+msgstr "Удалить пересказ"
+
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete this retelling?"
+msgstr "Удалить этот пересказ?"
+
+#: templates/lessons/retelling_confirm_delete.html
+#, python-format
+msgid "“%(title)s”, %(date)s. The text and its labels will be gone. This cannot be undone here."
+msgstr "«%(title)s», %(date)s. Текст и оценки исчезнут. Отменить это здесь нельзя."
+
+#: templates/lessons/understanding.html
+msgid "How you understood the author"
+msgstr "Как ты понимаешь автора"
+
+#: templates/lessons/understanding.html
+msgid "Astra knows the source but is unsure exactly what this part covers."
+msgstr "Astra знает источник, но не уверена, что именно входит в эту часть."
+
+#: templates/lessons/understanding.html
+msgid "What to reconsider"
+msgstr "Что стоит пересмотреть"
+
+#: templates/lessons/understanding.html
+msgid "A question to think about"
+msgstr "Вопрос для размышления"
+
+#: templates/lessons/understanding.html
+msgid "The author’s main idea"
+msgstr "Главная мысль автора"
+
+#: templates/lessons/understanding.html
+msgid "Astra knows this part of the source well."
+msgstr "Эту часть источника Astra знает хорошо."
+
+#: templates/lessons/understanding.html
+msgid "Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score."
+msgstr "Astra отвечает по памяти и может ошибаться, особенно в том, в какой главе встречается та или иная мысль. Этот разбор не влияет на процент."
+
+#: templates/registration/login.html
+msgid "Sign in"
+msgstr "Войти"

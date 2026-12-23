@@ -97,7 +97,7 @@ def test_photo_exactly_at_the_limits_is_accepted(client, lesson):
 )
 def test_unusable_file_is_refused(client, lesson, data):
     page = add(client, lesson, data)
-    assert REFUSED in page.text or "The submitted file is empty." in page.text
+    assert str(REFUSED) in page.text or "The submitted file is empty." in page.text
     assert not NotePage.objects.exists()
 
 

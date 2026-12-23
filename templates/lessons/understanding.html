@@ -1,26 +1,27 @@
+{% load i18n %}
 <section class="card understanding">
-  <h2>How you understood the author</h2>
+  <h2>{% translate "How you understood the author" %}</h2>
   {% if view.knowledge != "well" %}
-  <p class="hint">Astra knows the source but is unsure exactly what this part covers.</p>
+  <p class="hint">{% translate "Astra knows the source but is unsure exactly what this part covers." %}</p>
   {% endif %}
   <p>{{ view.verdict }}</p>
   {% if view.corrections %}
-  <h3>What to reconsider</h3>
+  <h3>{% translate "What to reconsider" %}</h3>
   {% for correction in view.corrections %}
   <div class="correction">
-    <p><em>“{{ correction.said }}”</em></p>
+    <p><em>{% blocktranslate with quote=correction.said %}“{{ quote }}”{% endblocktranslate %}</em></p>
     <p>{{ correction.meant }}</p>
   </div>
   {% endfor %}
   {% endif %}
   <details class="fold">
-    <summary>A question to think about</summary>
+    <summary>{% translate "A question to think about" %}</summary>
     <p>{{ view.question }}</p>
   </details>
   <details class="fold">
-    <summary>The author’s main idea</summary>
-    {% if view.knowledge == "well" %}<p class="hint">Astra knows this part of the source well.</p>{% endif %}
+    <summary>{% translate "The author’s main idea" %}</summary>
+    {% if view.knowledge == "well" %}<p class="hint">{% translate "Astra knows this part of the source well." %}</p>{% endif %}
     <p>{{ view.author }}</p>
   </details>
-  <p class="hint">Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score.</p>
+  <p class="hint">{% translate "Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score." %}</p>
 </section>

@@ -1,6 +1,7 @@
+{% load i18n %}
 <button id="astra" name="astra" value="1"{% if not secondary %} class="primary"{% endif %}>{{ action }}</button>
 <p id="astra-status" role="status"></p>
-<button id="astra-stop" type="button" hidden>Stop waiting</button>
+<button id="astra-stop" type="button" hidden>{% translate "Stop waiting" %}</button>
 <p class="hint">{{ disclosure }}{% if also %} {{ also }}{% endif %}</p>
 <script>
 {
@@ -8,7 +9,7 @@
   const status = document.getElementById("astra-status");
   const stop = document.getElementById("astra-stop");
   function wait(waiting) {
-    status.textContent = waiting ? "{{ waiting }}" : "";
+    status.textContent = waiting ? "{{ waiting|escapejs }}" : "";
     stop.hidden = !waiting;
     for (const element of button.form.elements) {
       element.disabled = waiting && element !== stop;

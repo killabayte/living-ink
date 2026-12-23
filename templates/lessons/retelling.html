@@ -1,28 +1,29 @@
 {% extends "base.html" %}
-{% block title %}Retelling · {{ lesson.title }} · Living Ink{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Retelling" %} · {{ lesson.title }} · Living Ink{% endblock %}
 {% block content %}
 <a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>
-<h1 class="retelling-title">Retelling <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j F Y" }}</time></h1>
+<h1 class="retelling-title">{% translate "Retelling" %} <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }}</time></h1>
 {% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
 
 {% with score=retelling.score view=retelling.current_understanding rows=form.rows %}
 {% if score %}
 <section class="card result">
   <div class="score">
-    <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{{ score.coverage }}% recall coverage">
+    <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{% blocktranslate with percent=score.coverage %}{{ percent }}% recall coverage{% endblocktranslate %}">
       <strong>{{ score.coverage }}%</strong>
     </div>
     <div>
-      <h2>What you remembered</h2>
+      <h2>{% translate "What you remembered" %}</h2>
       <ul class="counts">
-        <li class="recalled">{{ score.recalled|length }} recalled</li>
-        <li class="partial">{{ score.partial|length }} partial</li>
-        <li class="missing">{{ score.missing|length }} missing</li>
-        <li class="contradicted">{{ score.contradicted|length }} contradicted</li>
+        <li class="recalled">{% blocktranslate with number=score.recalled|length %}{{ number }} recalled{% endblocktranslate %}</li>
+        <li class="partial">{% blocktranslate with number=score.partial|length %}{{ number }} partial{% endblocktranslate %}</li>
+        <li class="missing">{% blocktranslate with number=score.missing|length %}{{ number }} missing{% endblocktranslate %}</li>
+        <li class="contradicted">{% blocktranslate with number=score.contradicted|length %}{{ number }} contradicted{% endblocktranslate %}</li>
       </ul>
     </div>
   </div>
-  <p class="hint">This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right.</p>
+  <p class="hint">{% translate "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right." %}</p>
   <p class="next">
     <svg width="36" height="44" viewBox="0 0 36 44" fill="currentColor" aria-hidden="true">
       <path d="M5 41Q9 23 25 10M13 25 8 16M10 31 25 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -31,13 +32,13 @@
     </svg>
     <strong>
       {% if score.recalled|length == retelling.points|length %}
-      You recalled all your key points.
+      {% translate "You recalled all your key points." %}
       {% elif score.is_low %}
-      Go through the whole lesson again, then retell it.
+      {% translate "Go through the whole lesson again, then retell it." %}
       {% elif score.contradicted %}
-      Check the source where your notes and retelling disagree.
+      {% translate "Check the source where your notes and retelling disagree." %}
       {% else %}
-      Review the points you missed or only partly recalled, then try again.
+      {% translate "Review the points you missed or only partly recalled, then try again." %}
       {% endif %}
     </strong>
   </p>
@@ -51,67 +52,67 @@
   {{ form.seen.errors }}
   {{ form.non_field_errors }}
   {# Keep an implicit Enter submission local when the Astra button comes first. #}
-  {% if can_ask %}<button type="submit" hidden>Save labels</button>{% endif %}
+  {% if can_ask %}<button type="submit" hidden>{% translate "Save labels" %}</button>{% endif %}
   {% if can_ask or view.knowledge == "not" %}
   {% if can_ask and view and view.knowledge != "not" %}
   <details class="fold">
-    <summary>Ask Astra again</summary>
+    <summary>{% translate "Ask Astra again" %}</summary>
   {% else %}
   <section class="card">
     {% if view.knowledge == "not" %}
-    <h2>Help Astra identify the source</h2>
-    <p>Astra doesn’t know this part well enough to judge your understanding.</p>
-    <p>Include the author’s name and the exact title in the lesson. Specify the chapters or section you studied, then try again.</p>
-    <a class="button primary" href="{% url 'lesson-edit' lesson.pk %}#id_source">Edit the lesson</a>
+    <h2>{% translate "Help Astra identify the source" %}</h2>
+    <p>{% translate "Astra doesn’t know this part well enough to judge your understanding." %}</p>
+    <p>{% translate "Include the author’s name and the exact title in the lesson. Specify the chapters or section you studied, then try again." %}</p>
+    <a class="button primary" href="{% url 'lesson-edit' lesson.pk %}#id_source">{% translate "Edit the lesson" %}</a>
     {% elif score %}
-    <h2>How well did you understand the author?</h2>
+    <h2>{% translate "How well did you understand the author?" %}</h2>
     {% else %}
-    <h2>Let Astra check your retelling</h2>
+    <h2>{% translate "Let Astra check your retelling" %}</h2>
     {% endif %}
   {% endif %}
     {% if can_ask %}
-    <p>Astra checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen.</p>
-    {% include "lessons/ask_astra.html" with action="Check with Astra" waiting="Astra is checking…" disclosure="Sends the source title, the chapter or section you entered, your full retelling and all your saved key points to OpenAI through your Codex account." also="Astra receives each point’s number and a list of the numbers that still need a label." secondary=view %}
+    <p>{% translate "Astra checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen." %}</p>
+    {% include "lessons/ask_astra.html" with action=_("Check with Astra") waiting=_("Astra is checking…") disclosure=_("Sends the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points to OpenAI through your Codex account.") also=_("Astra receives each point’s number and a list of the numbers that still need a label.") secondary=view %}
     {% endif %}
   {% if can_ask and view and view.knowledge != "not" %}</details>{% else %}</section>{% endif %}
   {% endif %}
 
   {% if not score %}
   <details class="fold">
-    <summary>Your retelling</summary>
+    <summary>{% translate "Your retelling" %}</summary>
     <div class="text">{{ retelling.text|linebreaks }}</div>
   </details>
   {% endif %}
   {% if not score and can_ask and not view %}
   <details class="fold"{% if form.errors %} open{% endif %}>
-    <summary>Or compare by hand</summary>
+    <summary>{% translate "Or compare by hand" %}</summary>
   {% endif %}
   {% if score %}
-  <h2>Your key points</h2>
+  <h2>{% translate "Your key points" %}</h2>
   {% else %}
-  <h2>{% if view %}Finish labelling your key points{% else %}Compare with your key points{% endif %}</h2>
+  <h2>{% if view %}{% translate "Finish labelling your key points" %}{% else %}{% translate "Compare with your key points" %}{% endif %}</h2>
   {% if view %}
-  <p>Points that still need a label come first. Compare each one with your retelling and choose a label.</p>
+  <p>{% translate "Points that still need a label come first. Compare each one with your retelling and choose a label." %}</p>
   {% else %}
-  <p>Choose one label for each point based on what you said in your retelling.</p>
+  <p>{% translate "Choose one label for each point based on what you said in your retelling." %}</p>
   {% endif %}
-  <p class="hint">Not finished. The score appears when every key point has a label.</p>
+  <p class="hint">{% translate "Not finished. The score appears when every key point has a label." %}</p>
   {% endif %}
   <details class="definitions">
-    <summary>What the labels mean</summary>
-    <p>Each label tells you how much of a saved point you recalled. A partial point counts half.</p>
+    <summary>{% translate "What the labels mean" %}</summary>
+    <p>{% translate "Each label tells you how much of a saved point you recalled. A partial point counts half." %}</p>
     <dl>
-      <dt>Recalled</dt><dd>You got the main idea right, even if you used different words.</dd>
-      <dt>Partial</dt><dd>You got part of it right but left out something important.</dd>
-      <dt>Missing</dt><dd>You didn’t mention the point.</dd>
-      <dt>Contradicted</dt><dd>You said something that conflicts with the point. Choose this even if part was right, unless you clearly corrected yourself.</dd>
+      <dt>{% translate "Recalled" %}</dt><dd>{% translate "You got the main idea right, even if you used different words." %}</dd>
+      <dt>{% translate "Partial" %}</dt><dd>{% translate "You got part of it right but left out something important." %}</dd>
+      <dt>{% translate "Missing" %}</dt><dd>{% translate "You didn’t mention the point." %}</dd>
+      <dt>{% translate "Contradicted" %}</dt><dd>{% translate "You said something that conflicts with the point. Choose this even if part was right, unless you clearly corrected yourself." %}</dd>
     </dl>
   </details>
   {# Filter inside each loop so the point IDs keep their original numbers. #}
   {% if score and not form.errors %}
     {% if score.contradicted %}
-    <h3>Check against the source</h3>
-    <p class="hint">Your retelling and a saved key point disagree. Check the source to see which is right.</p>
+    <h3>{% translate "Check against the source" %}</h3>
+    <p class="hint">{% translate "Your retelling and a saved key point disagree. Check the source to see which is right." %}</p>
     <ol class="points">
       {% for row in rows %}
         {% if row.label == "contradicted" %}{% include "lessons/point.html" %}{% endif %}
@@ -119,7 +120,7 @@
     </ol>
     {% endif %}
     {% if score.partial or score.missing %}
-    <h3>Study again</h3>
+    <h3>{% translate "Study again" %}</h3>
     <ol class="points">
       {% for row in rows %}
         {% if row.label == "partial" or row.label == "missing" %}{% include "lessons/point.html" %}{% endif %}
@@ -128,7 +129,7 @@
     {% endif %}
     {% if score.recalled %}
     <details class="fold">
-      <summary>Recalled ({{ score.recalled|length }})</summary>
+      <summary>{% translate "Recalled" %} ({{ score.recalled|length }})</summary>
       <ol class="points">
         {% for row in rows %}
           {% if row.label == "recalled" %}{% include "lessons/point.html" %}{% endif %}
@@ -148,7 +149,7 @@
   </ol>
   {% endif %}
   <div class="save{% if score and not form.errors %} finished{% endif %}">
-    <button{% if not can_ask and not view or view and view.knowledge != "not" %} class="primary"{% endif %}>Save labels</button>
+    <button{% if not can_ask and not view or view and view.knowledge != "not" %} class="primary"{% endif %}>{% translate "Save labels" %}</button>
   </div>
   {% if not score and can_ask and not view %}</details>{% endif %}
 </form>
@@ -167,16 +168,18 @@
 {% if not score and view and view.knowledge != "not" %}{% include "lessons/understanding.html" %}{% endif %}
 {% if score %}
 <details class="fold">
-  <summary>Your retelling</summary>
+  <summary>{% translate "Your retelling" %}</summary>
   <div class="text">{{ retelling.text|linebreaks }}</div>
 </details>
 {% endif %}
 {% endwith %}
 {% if pages %}
 <details class="fold">
-  <summary>Notes</summary>
+  <summary>{% translate "Notes" %}</summary>
   {% include "lessons/pages.html" %}
 </details>
 {% endif %}
-<div class="end"><a class="danger" href="{% url 'retelling-delete' retelling.pk %}">Delete retelling</a></div>
+<div class="end"><a class="danger" href="{% url 'retelling-delete' retelling.pk %}">{% translate "Delete retelling" %}</a></div>
 {% endblock %}
+{# Changing the language would lose the labels that are not saved yet. #}
+{% block language_switch %}{% if retelling.score and not form.errors %}{{ block.super }}{% endif %}{% endblock %}

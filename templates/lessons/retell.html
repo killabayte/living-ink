@@ -1,20 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Retell · Living Ink{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Retell" %} · Living Ink{% endblock %}
 {% block content %}
 <h1>{{ lesson.title }}</h1>
-<p>Explain the lesson from memory. You can type or dictate.</p>
+<p>{% translate "Explain the lesson from memory. You can type or dictate." %}</p>
 <form id="retell" method="post">
   {% csrf_token %}
   {{ form.as_div }}
   <details>
-    <summary>How to dictate</summary>
-    <p>On a phone, tap the text box, then the microphone on your keyboard.</p>
-    <p>On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac.</p>
-    <p class="hint">Your device or its dictation provider processes your speech. Living Ink receives only the text you submit.</p>
+    <summary>{% translate "How to dictate" %}</summary>
+    <p>{% translate "On a phone, tap the text box, then the microphone on your keyboard." %}</p>
+    <p>{% translate "On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac." %}</p>
+    <p class="hint">{% translate "Your device or its dictation provider processes your speech. Living Ink receives only the text you submit." %}</p>
   </details>
-  <p class="hint">Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved.</p>
+  <p class="hint">{% translate "Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved." %}</p>
   <p id="saving" role="status"></p>
-  <button class="primary">Submit retelling</button>
+  <button class="primary">{% translate "Submit retelling" %}</button>
 </form>
 <script>
 {
@@ -32,8 +33,8 @@
     data.delete("csrfmiddlewaretoken");
     const token = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] ?? "";
     button.disabled = true;
-    status.textContent = "Saving…";
-    let message = "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again.";
+    status.textContent = "{% filter escapejs %}{% translate "Saving…" %}{% endfilter %}";
+    let message = "{% filter escapejs %}{% translate "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again." %}{% endfilter %}";
     try {
       const response = await fetch(form.action, {
         method: "POST", body: data, headers: {"Accept": "application/json", "X-CSRFToken": token},
@@ -41,11 +42,11 @@
       const answer = await response.json();
       message = answer.refused ?? message;
       if (answer.saved && text.value !== sent) {
-        message = "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling.";
+        message = "{% filter escapejs %}{% translate "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling." %}{% endfilter %}";
       } else if (answer.saved) {
         location.assign(answer.saved);
         text.readOnly = true;
-        status.textContent = "Saved. Opening your retelling…";
+        status.textContent = "{% filter escapejs %}{% translate "Saved. Opening your retelling…" %}{% endfilter %}";
         window.addEventListener("pageshow", () => {
           text.readOnly = false;
           button.disabled = false;
@@ -60,3 +61,5 @@
 }
 </script>
 {% endblock %}
+{# Changing the language would lose what the reader typed. #}
+{% block language_switch %}{% endblock %}
