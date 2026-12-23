@@ -4,6 +4,7 @@ from django.conf import settings
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
+from django.utils.translation import gettext as _
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -100,8 +101,10 @@ class LessonCreate(CreateView):
         ):
             form.add_error(
                 None,
-                "This form has already saved a lesson. Nothing was changed. "
-                "Open the saved lesson from the home page and choose Edit.",
+                _(
+                    "This form has already saved a lesson. Nothing was changed. "
+                    "Open the saved lesson from the home page and choose Edit."
+                ),
             )
             return self.form_invalid(form)
         return HttpResponseRedirect(lesson.get_absolute_url())
@@ -116,9 +119,11 @@ class LessonUpdate(OwnLessons, UpdateView):
         except Changed:
             form.add_error(
                 None,
-                "This lesson was changed after you opened this page. Nothing was "
-                "saved. Your text is still here. Copy what you need, open the lesson "
-                "in another tab and edit it there.",
+                _(
+                    "This lesson was changed after you opened this page. Nothing was "
+                    "saved. Your text is still here. Copy what you need, open the "
+                    "lesson in another tab and edit it there."
+                ),
             )
             return self.form_invalid(form)
 

@@ -1,11 +1,12 @@
 import io
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 from PIL import Image, ImageOps
 
 MAX_BYTES = 2_000_000
 MAX_SIDE = 2000
-REFUSED = "Could not save this photo. Choose another JPEG and try again."
+REFUSED = _("Could not save this photo. Choose another JPEG and try again.")
 
 
 def fresh_jpeg(upload) -> bytes:

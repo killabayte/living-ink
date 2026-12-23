@@ -1,0 +1,210 @@
+"""Russian is the main language of the pages, English can be chosen."""
+
+import ast
+import html
+import re
+from gettext import GNUTranslations
+
+import pytest
+from django.conf import settings as project
+from django.urls import reverse
+from django.utils.translation import gettext, override
+
+from config import settings as real
+from lessons import views
+from lessons.forms import RetellingForm
+from lessons.models import Lesson, NotePage
+from tests.conftest import seen
+
+pytestmark = pytest.mark.django_db
+POINTS = ["Первая мысль", "Вторая мысль", "Третья мысль", "Четвёртая мысль"]
+LABELS = ["recalled", "partial", "missing", "contradicted"]
+VIEW = {
+    "source": "Книга",
+    "part": "Глава",
+    "knowledge": "roughly",
+    "author": "Мысль.",
+    "verdict": "Почти.",
+    "corrections": [{"said": "сказано", "meant": "имелось в виду"}],
+    "question": "Почему?",
+}
+NAMES = "Living Ink Astra Codex OpenAI JavaScript JPEG Mac Windows H English anna"
+
+
+@pytest.fixture
+def russian(settings):
+    settings.LANGUAGE_CODE = real.LANGUAGE_CODE
+
+
+@pytest.fixture
+def lesson(reader):
+    reader.username = "anna"
+    reader.save()
+    return Lesson.objects.create(
+        owner=reader,
+        kind="book",
+        source="Книга",
+        title="Глава",
+        key_points="\n".join(POINTS),
+    )
+
+
+def retold(lesson, labels, **values):
+    points = [
+        {"text": text, "label": label}
+        | ({"quote": "цитата", "reason": "причина"} if label else {})
+        for text, label in zip(POINTS, labels, strict=True)
+    ]
+    token = RetellingForm().fields["token"].initial()
+    return lesson.retellings.create(token=token, text="Текст", points=points, **values)
+
+
+def latin(page):
+    """The words in Latin letters that a reader can see or hear on this page."""
+    text = re.sub(r"<style>.*?</style>", " ", page.text, flags=re.S)
+    script = " ".join(re.findall(r"<script>(.*?)</script>", text, flags=re.S))
+    strings = map(ast.literal_eval, re.findall(r'"[^"\n]*"', script))
+    text = re.sub(r"<script>.*?</script>", " ", text, flags=re.S)
+    heard = re.findall(r'(?:alt|aria-label|title|placeholder)="([^"]*)"', text)
+    text = html.unescape(re.sub(r"<[^>]*>", " ", text) + " ".join(heard))
+    text += " " + " ".join(s for s in strings if " " in s or "…" in s)
+    return set(re.findall(r"[A-Za-z]+", text)) - set(NAMES.split())
+
+
+def test_every_page_is_russian(client, lesson, russian, settings):
+    empty = Lesson.objects.create(
+        owner=lesson.owner, kind="video", source="Видео", title="Часть"
+    )
+    page = NotePage.objects.create(lesson=lesson, image=b"x")
+    open_, partly = retold(lesson, [""] * 4), retold(lesson, ["recalled", "", "", ""])
+    partly.points[1]["reason"] = "stored in English"
+    partly.save()
+    results = [
+        retold(lesson, labels, understanding=view)
+        for labels in (LABELS, ["recalled"] * 4, ["recalled", *LABELS[:3]])
+        for view in (VIEW, VIEW | {"knowledge": "well"}, VIEW | {"knowledge": "not"})
+    ]
+    things = [lesson, empty, open_, partly, *results]
+    urls = [thing.get_absolute_url() for thing in things]
+    urls += [reverse("home"), reverse("lesson-new")]
+    urls += [reverse("retell", args=[lesson.pk])]
+    urls += [reverse("lesson-edit", args=[lesson.pk])]
+    urls += [reverse("lesson-delete", args=[lesson.pk])]
+    urls += [reverse("retelling-delete", args=[open_.pk])]
+    urls += [reverse("page-delete", args=[page.pk])]
+    for codex in (None, "codex"):
+        settings.CODEX = codex
+        for url in urls:
+            answer = client.get(url)
+            assert answer.status_code == 200 and '<html lang="ru">' in answer.text
+            assert not latin(answer), url
+
+    Lesson.objects.all().delete()
+    assert not latin(client.get(reverse("home")))
+    client.logout()
+    login = reverse("login")
+    assert not latin(client.get(login))
+    for _ in range(6):
+        answer = client.post(login, {"username": "anna", "password": "x"})
+        assert not latin(answer) and "errorlist" in answer.text
+
+
+def test_every_message_is_russian(client, lesson, russian, monkeypatch, settings):
+    new, edit = reverse("lesson-new"), reverse("lesson-edit", args=[lesson.pk])
+    values = {"kind": "book", "source": "Книга", "title": "Глава"}
+    token = RetellingForm().fields["token"].initial()
+    old = seen(client, edit)
+    Lesson.objects.filter(pk=lesson.pk).update(title="Новая")
+    bare = Lesson.objects.create(owner=lesson.owner, kind="book", source="К", title="Г")
+    answers = [
+        client.post(new, {"token": token}),
+        client.post(new, values | {"token": token, "key_points": "Одна"}),
+        client.post(new, values | {"token": token, "key_points": "Да\nда\nНет"}),
+        client.post(edit, values | {"seen": old, "key_points": ""}),
+        client.post(reverse("retell", args=[lesson.pk]), {"token": token}),
+        client.post(
+            reverse("retell", args=[lesson.pk]), {"token": token, "text": "а" * 20001}
+        ),
+        client.post(reverse("retell", args=[bare.pk]), {"token": token, "text": "а"}),
+        client.post(lesson.get_absolute_url(), {}),
+    ]
+    client.post(new, values | {"token": token, "key_points": ""})
+    answers.append(client.post(new, values | {"token": token, "title": "Другая"}))
+    for number, answer in enumerate(answers):
+        assert "errorlist" in answer.text, number
+        assert not latin(answer), number
+
+    lesson.pages.create(image=b"x")
+    settings.CODEX = "/no/such/program"
+    for thing in (lesson, retold(lesson, [""] * 4)):
+        url = thing.get_absolute_url()
+        answer = client.post(url, {"astra": "1", "seen": ",,,"})
+        assert "Astra не смогла" in answer.text and not latin(answer)
+    draft = [{"page": 1, "statement": "Сказано", "reason": "Причина"}]
+    for additions, doubts in ((["Ещё мысль"], draft), ([], [])):
+        monkeypatch.setattr(
+            views.astra, "read_notes", lambda *_, a=additions, d=doubts: (a, d)
+        )
+        answer = client.post(lesson.get_absolute_url(), {"astra": "1"})
+        assert "Сверь" in answer.text or "не нашла" in answer.text
+        assert not latin(answer)
+
+
+def test_every_marked_text_has_a_translation():
+    text = r'"(?:[^"\\]|\\.)*"'
+    marked = set()
+    for path in real.BASE_DIR.glob("[acl]*/*.py"):
+        found = re.findall(
+            rf"\b(?:_|gettext_lazy|gettext_noop)\(\s*((?:{text}\s*)+)\)",
+            path.read_text(),
+        )
+        marked |= {ast.literal_eval(f"({one})") for one in found}
+    for path in (real.BASE_DIR / "templates").rglob("*.html"):
+        page = path.read_text()
+        marked |= set(re.findall(r'(?:translate |_\()"([^"]+)"', page))
+        for block in re.findall(r"{% blocktranslate[^%]*%}(.*?){% end", page):
+            marked.add(re.sub(r"{{ (\w+) }}", r"%(\1)s", block.replace("%", "%%")))
+    assert len(marked) > 140
+    with override("ru"):
+        assert not [one for one in marked if gettext(one) == one]
+
+
+def test_compiled_texts_are_current():
+    folder = real.BASE_DIR / "config" / "locale" / "ru" / "LC_MESSAGES"
+    entries = (folder / "django.po").read_text().split("\n\n")[1:]
+    written = {}
+    for entry in entries:
+        assert "fuzzy" not in entry
+        found = re.search(r'msgid ((?:".*"\s*)+)msgstr ((?:".*"\s*)+)$', entry.strip())
+        source, text = (ast.literal_eval(f"({one})") for one in found.groups())
+        written[source] = text
+    with (folder / "django.mo").open("rb") as file:
+        compiled = {k: v for k, v in GNUTranslations(file)._catalog.items() if k}
+    assert compiled == written
+
+
+def test_dates_are_russian(client, lesson, russian):
+    page = client.get(retold(lesson, LABELS).get_absolute_url()).text
+    assert re.search(
+        r"\d+ (янва|февра|марта|апре|мая|ию|авгу|сент|октя|нояб|дека)", page
+    )
+
+
+def test_the_reader_chooses_a_language(client, lesson, russian):
+    home, english = reverse("home"), {"HTTP_ACCEPT_LANGUAGE": "en"}
+    assert "Твои уроки" in client.get(home, **english).text
+    client.logout()
+    login, choose = reverse("login"), reverse("set_language")
+    page = client.post(choose, {"language": "en", "next": login}, follow=True)
+    assert page.redirect_chain == [(login, 302)] and "Sign in" in page.text
+    page = client.post(choose, {"language": "ru", "next": login}, follow=True)
+    assert "Войти" in page.text and page["Content-Language"] == "ru"
+    client.post(choose, {"language": "en", "next": login})
+    assert client.cookies[project.LANGUAGE_COOKIE_NAME]["max-age"] > 300 * 24 * 3600
+    client.force_login(lesson.owner)
+    assert "Your lessons" in client.get(home).text
+    page = client.post(choose, {"language": "ru", "next": "https://example.com/"})
+    assert page["Location"] == "/"
+    assert "Твои уроки" in client.get(home, **english).text
+    client.cookies[project.LANGUAGE_COOKIE_NAME] = "xx"
+    assert "Твои уроки" in client.get(home).text

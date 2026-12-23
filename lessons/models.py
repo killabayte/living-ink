@@ -3,6 +3,7 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from lessons.score import Score, score
 
@@ -15,9 +16,9 @@ class Lesson(models.Model):
     """A chapter of a book, a part of a course or a video that a reader studies."""
 
     class Kind(models.TextChoices):
-        BOOK = "book", "Book"
-        COURSE = "course", "Course"
-        VIDEO = "video", "Video"
+        BOOK = "book", _("Book")
+        COURSE = "course", _("Course")
+        VIDEO = "video", _("Video")
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lessons"
@@ -74,10 +75,10 @@ class Retelling(models.Model):
     """What the reader remembered of a lesson, compared with its key points."""
 
     class Label(models.TextChoices):
-        RECALLED = "recalled", "Recalled"
-        PARTIAL = "partial", "Partial"
-        MISSING = "missing", "Missing"
-        CONTRADICTED = "contradicted", "Contradicted"
+        RECALLED = "recalled", _("Recalled")
+        PARTIAL = "partial", _("Partial")
+        MISSING = "missing", _("Missing")
+        CONTRADICTED = "contradicted", _("Contradicted")
 
     lesson = models.ForeignKey(
         Lesson, on_delete=models.CASCADE, related_name="retellings"

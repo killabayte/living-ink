@@ -1,40 +1,41 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}{{ lesson.title }} · Living Ink{% endblock %}
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p class="hint">{{ lesson.get_kind_display }} · {{ lesson.source }}</p>
 {% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
 {% if lesson.can_be_retold %}
-<a class="button primary" href="{% url 'retell' lesson.pk %}">Retell from memory</a>
+<a class="button primary" href="{% url 'retell' lesson.pk %}">{% translate "Retell from memory" %}</a>
 {% else %}
 <section class="card">
-  <h2>{% if pages %}Key points{% else %}Add your notes{% endif %}</h2>
+  <h2>{% if pages %}{% translate "Key points" %}{% else %}{% translate "Add your notes" %}{% endif %}</h2>
   {% if not pages %}
-  <p>Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here.</p>
+  <p>{% translate "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here." %}</p>
   {{ form.errors.photo }}
   {% include "lessons/add_page.html" %}
   {% endif %}
-  <p>Add 3 to 12 key points to start a retelling.</p>
-  {% if not lesson.points and pages %}<p class="hint">No key points yet. You can enter them yourself when your notes are ready.</p>{% endif %}
+  <p>{% translate "Add 3 to 12 key points to start a retelling." %}</p>
+  {% if not lesson.points and pages %}<p class="hint">{% translate "No key points yet. You can enter them yourself when your notes are ready." %}</p>{% endif %}
   {% if can_ask %}{% include "lessons/read_notes.html" %}{% endif %}
-  <a{% if pages and not can_ask %} class="button primary"{% endif %} href="{% url 'lesson-edit' lesson.pk %}#id_key_points">Enter key points</a>
+  <a{% if pages and not can_ask %} class="button primary"{% endif %} href="{% url 'lesson-edit' lesson.pk %}#id_key_points">{% translate "Enter key points" %}</a>
 </section>
 {% endif %}
 
 {% if lesson.can_be_retold or retellings %}
-<h2>Retellings</h2>
+<h2>{% translate "Retellings" %}</h2>
 {% if lesson.can_be_retold and not retellings %}
-<p class="hint">No retellings yet. Explain the lesson from memory, then compare it with your key points.</p>
+<p class="hint">{% translate "No retellings yet. Explain the lesson from memory, then compare it with your key points." %}</p>
 {% endif %}
 <ul class="list">
   {% for retelling in retellings %}
   <li>
     <a href="{{ retelling.get_absolute_url }}">
-      <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j F Y" }} · {{ retelling.submitted|time:"H:i" }}</time>
+      <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }} · {{ retelling.submitted|time:"H:i" }}</time>
       {% with score=retelling.score %}
-      <span>{% if score %}{{ score.coverage }}% · View result{% else %}Not finished · Continue labelling{% endif %}</span>
+      <span>{% if score %}{{ score.coverage }}% · {% translate "View result" %}{% else %}{% translate "Not finished · Continue labelling" %}{% endif %}</span>
       {% endwith %}
-      {% if retelling.has_other_points %}<small>Key points changed since the previous retelling</small>{% endif %}
+      {% if retelling.has_other_points %}<small>{% translate "Key points changed since the previous retelling" %}</small>{% endif %}
     </a>
   </li>
   {% endfor %}
@@ -43,7 +44,7 @@
 
 {% if lesson.points %}
 <details class="fold">
-  <summary>Key points ({{ lesson.points|length }})</summary>
+  <summary>{% translate "Key points" %} ({{ lesson.points|length }})</summary>
   <ol>
     {% for point in lesson.points %}
     <li>{{ point }}</li>
@@ -54,26 +55,26 @@
 {% if lesson.can_be_retold or pages %}
 {% if lesson.can_be_retold %}
 <details class="fold"{% if form.errors or astra_error %} open{% endif %}>
-  <summary>Notes ({{ pages|length }})</summary>
+  <summary>{% translate "Notes" %} ({{ pages|length }})</summary>
   {% if can_ask %}{% include "lessons/read_notes.html" with secondary=True %}{% endif %}
 {% else %}
-<h2>Notes</h2>
+<h2>{% translate "Notes" %}</h2>
 {% endif %}
 {% if pages %}
 {% include "lessons/pages.html" with removable=True %}
 {% else %}
-<p>Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here.</p>
+<p>{% translate "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here." %}</p>
 {% endif %}
 {{ form.errors.photo }}
 {% if full %}
-<p>This lesson already has 10 pages. Remove a page before adding another.</p>
+<p>{% translate "This lesson already has 10 pages. Remove a page before adding another." %}</p>
 {% else %}
 {% include "lessons/add_page.html" %}
 {% endif %}
 {% if lesson.can_be_retold %}</details>{% endif %}
 {% endif %}
 <div class="actions end">
-  <a href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
-  <a class="danger" href="{% url 'lesson-delete' lesson.pk %}">Delete</a>
+  <a href="{% url 'lesson-edit' lesson.pk %}">{% translate "Edit" %}</a>
+  <a class="danger" href="{% url 'lesson-delete' lesson.pk %}">{% translate "Delete" %}</a>
 </div>
 {% endblock %}

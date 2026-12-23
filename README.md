@@ -43,7 +43,7 @@ The first start asks for a name and a password and prints the address. `Ctrl+C` 
 
 **On your phone.** `./start phone` also opens the application to the Wi-Fi the Mac is in, prints the address for the phone, and keeps the Mac awake while it runs. Closing the lid can still put it to sleep. The connection is not encrypted, so use this only in your trusted home Wi-Fi and stop it before you change networks. Use a password that you use nowhere else and a private browser tab, and sign out when you are done.
 
-**Astra.** If the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) is installed, two buttons are available on the owner's Mac. Sign in with `codex login` before using them. "Read my notes with Astra" suggests key points from the photos and points out statements that look wrong. "Check with Astra" labels a retelling. Astra gives a short reason for each label and quotes the retelling unless the point is missing. You can change every label. The same press also asks how well you understood the author. If Astra knows the source well enough, it gives a judgement and may suggest up to three things to reconsider. That part comes from Astra's memory of the source, can be wrong and does not change the score, so name the author and the chapters exactly. Asking Astra to read notes sends the photos and saved key points to OpenAI. Asking it to check a retelling sends the retelling, its key points and the titles of the source and the chapter. Both use your Codex allowance.
+**Astra.** If the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) is installed, two buttons are available on the owner's Mac. Sign in with `codex login` before using them. "Read my notes with Astra" suggests key points from the photos and points out statements that look wrong. "Check with Astra" labels a retelling. Astra gives a short reason for each label and quotes the retelling unless the point is missing. You can change every label. The same press also asks how well you understood the author. If Astra knows the source well enough, it gives a judgement and may suggest up to three things to reconsider. That part comes from Astra's memory of the source, can be wrong and does not change the score, so name the author and the chapters exactly. Asking Astra to read notes sends the photos and saved key points to OpenAI. Asking it to check a retelling sends the retelling, its key points and the details entered for the author, source title and chapter or lesson. Both use your Codex allowance.
 
 **Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
 
@@ -91,6 +91,13 @@ uv run pytest
 uv run ruff check .
 uv run ruff format --check .
 docker build --tag living-ink . && scripts/smoke.sh living-ink
+```
+
+The texts in the code are English. The Russian ones are in `config/locale/ru/LC_MESSAGES/django.po`. After changing a text, install GNU gettext, run these commands and commit both files:
+
+```bash
+uv run python manage.py makemessages --locale ru --no-obsolete --no-wrap --add-location file --ignore .venv --ignore tests
+uv run python manage.py compilemessages --locale ru --ignore .venv
 ```
 
 Without `LIVING_INK_DEBUG=1` the application does not start until these are set. `./start` sets them for you.

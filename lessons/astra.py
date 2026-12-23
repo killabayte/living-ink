@@ -9,6 +9,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from lessons.models import MAX_POINTS, Retelling
 
@@ -38,7 +39,7 @@ def ask(prompt: str, data: dict, answer: dict, photos=(), *, failed: str) -> dic
     """Send one prompt with its data and photos, return the answer as JSON."""
     if not one_call.acquire(blocking=False):
         raise AstraError(
-            "Astra is already working. Wait for it to finish and try again."
+            _("Astra is already working. Wait for it to finish and try again.")
         )
     try:
         with tempfile.TemporaryDirectory(prefix="living-ink-") as name:
@@ -78,12 +79,12 @@ def ask(prompt: str, data: dict, answer: dict, photos=(), *, failed: str) -> dic
         # Codex's own message can hold private text, so it is only recognised here.
         message = result.stderr.lower()
         if "usage limit" in message:
-            failed = (
+            failed = _(
                 "You’ve reached your Codex usage limit. Astra changed nothing. "
                 "Try again later."
             )
         elif "401 unauthorized" in message or "sign in again" in message:
-            failed = "Sign in to Codex and try again. Astra changed nothing."
+            failed = _("Sign in to Codex and try again. Astra changed nothing.")
     except (OSError, subprocess.TimeoutExpired, ValueError):
         pass
     finally:
@@ -136,7 +137,7 @@ def plain(text: str) -> str:
 
 def read_notes(points: list[str], photos: list[bytes]) -> tuple[list[str], list[dict]]:
     """Return new key points and doubts about statements in the notes."""
-    failed = (
+    failed = _(
         "Astra could not read your notes. Nothing was changed. "
         "Try again or enter the key points by hand."
     )
@@ -168,7 +169,7 @@ def occurs(quote: str, *texts: str) -> bool:
 
 def check(retelling: Retelling) -> tuple[dict[int, dict], dict]:
     """Return a label for each open point, and how well the author was understood."""
-    failed = (
+    failed = _(
         "Astra could not check your retelling. Your own labels are saved. "
         "Try again or label by hand."
     )
@@ -236,8 +237,10 @@ def check_retelling(retelling: Retelling) -> None:
             return
         if (saved.lesson.source, saved.lesson.title) != (lesson.source, lesson.title):
             raise AstraError(
-                "The lesson was changed while Astra was working. Your own labels are "
-                "saved. Try again."
+                _(
+                    "The lesson was changed while Astra was working. Your own labels "
+                    "are saved. Try again."
+                )
             )
         for number, point in enumerate(saved.points):
             if not point["label"]:

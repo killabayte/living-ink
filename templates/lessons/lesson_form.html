@@ -1,19 +1,20 @@
 {% extends "base.html" %}
-{% block title %}{% if from_astra %}Review key points{% elif lesson %}Edit the lesson{% else %}New lesson{% endif %} · Living Ink{% endblock %}
+{% load i18n %}
+{% block title %}{% if from_astra %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %} · Living Ink{% endblock %}
 {% block content %}
 {% if lesson %}<a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>{% endif %}
-<h1>{% if from_astra %}Review key points{% elif lesson %}Edit the lesson{% else %}New lesson{% endif %}</h1>
+<h1>{% if from_astra %}{% translate "Review key points" %}{% elif lesson %}{% translate "Edit the lesson" %}{% else %}{% translate "New lesson" %}{% endif %}</h1>
 {% if from_astra %}
-<p>{% if additions %}Review the suggested key points. Nothing has been saved yet.{% else %}No new key points were added.{% endif %}</p>
+<p>{% if additions %}{% translate "Review the suggested key points. Nothing has been saved yet." %}{% else %}{% translate "No new key points were added." %}{% endif %}</p>
 {% if doubts %}
 <section class="warning">
-  <h2>Check against the source</h2>
+  <h2>{% translate "Check against the source" %}</h2>
   {% for doubt in doubts %}
-  <p>{% if doubt.page %}<strong>Page {{ doubt.page }}</strong><br>{% endif %}<em>“{{ doubt.statement }}”</em><br>{{ doubt.reason }}</p>
+  <p>{% if doubt.page %}<strong>{% blocktranslate with number=doubt.page %}Page {{ number }}{% endblocktranslate %}</strong><br>{% endif %}<em>{% blocktranslate with quote=doubt.statement %}“{{ quote }}”{% endblocktranslate %}</em><br>{{ doubt.reason }}</p>
   {% endfor %}
 </section>
 {% else %}
-<p>Astra found nothing in the notes that looks clearly wrong.</p>
+<p>{% translate "Astra found nothing in the notes that looks clearly wrong." %}</p>
 {% endif %}
 {% endif %}
 <form method="post"{% if lesson %} action="{% url 'lesson-edit' lesson.pk %}"{% endif %}>
@@ -23,7 +24,7 @@
   {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
   {{ form.key_points.as_field_group }}
   <details{% if form.kind.errors or form.source.errors or form.title.errors %} open{% endif %}>
-    <summary>Lesson details</summary>
+    <summary>{% translate "Lesson details" %}</summary>
     {{ form.kind.as_field_group }}
     {{ form.source.as_field_group }}
     {{ form.title.as_field_group }}
@@ -32,8 +33,10 @@
   {{ form.as_div }}
   {% endif %}
   <div class="actions">
-    <button class="primary">Save</button>
-    <a href="{% if lesson %}{{ lesson.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}">Cancel</a>
+    <button class="primary">{% translate "Save" %}</button>
+    <a href="{% if lesson %}{{ lesson.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}
+{# Changing the language would lose what the reader typed. #}
+{% block language_switch %}{% endblock %}
