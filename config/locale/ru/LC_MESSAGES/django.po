@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 18:01+0000\n"
+"POT-Creation-Date: 2026-12-23 21:00+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -139,6 +139,62 @@ msgstr "Мастер пера"
 msgid "Keeper"
 msgstr "Хранитель"
 
+#: lessons/ink.py
+msgid "First drop"
+msgstr "Первая капля"
+
+#: lessons/ink.py
+msgid "Earn a drop of ink"
+msgstr "Хотя бы одна капля чернил"
+
+#: lessons/ink.py
+msgid "No gaps"
+msgstr "Без пробелов"
+
+#: lessons/ink.py
+msgid "Earn 10 drops for one result"
+msgstr "10 капель за один пересказ без учёта бонуса"
+
+#: lessons/ink.py
+msgid "Leap"
+msgstr "Рывок"
+
+#: lessons/ink.py
+msgid "Beat your best result for a chapter by 3 drops"
+msgstr "Рост рекорда главы минимум на 3 капли"
+
+#: lessons/ink.py
+msgid "A week later"
+msgstr "Неделю спустя"
+
+#: lessons/ink.py
+msgid "Remember a chapter after 7 days"
+msgstr "Бонус за повтор через 7 дней или позже"
+
+#: lessons/ink.py
+msgid "Long memory"
+msgstr "Долгая память"
+
+#: lessons/ink.py
+msgid "Remember a chapter after 30 days"
+msgstr "Бонус за повтор через 30 дней или позже"
+
+#: lessons/ink.py
+msgid "Triptych"
+msgstr "Триптих"
+
+#: lessons/ink.py
+msgid "Master three chapters of one source"
+msgstr "Три освоенные главы из одного источника"
+
+#: lessons/ink.py
+msgid "Wide horizon"
+msgstr "Кругозор"
+
+#: lessons/ink.py
+msgid "Master a book, a course and a video chapter"
+msgstr "Освоены глава книги, урок курса и видео"
+
 #: lessons/models.py
 msgid "Book"
 msgstr "Книга"
@@ -183,22 +239,77 @@ msgstr "Урок изменился, пока эта страница была �
 msgid "Sign out"
 msgstr "Выйти"
 
+#: templates/home.html templates/lessons/source.html
+msgid "Library"
+msgstr "Библиотека"
+
+#: templates/home.html
+msgid "Add"
+msgstr "Добавить"
+
+#: templates/home.html
+msgid "Your first book, course or video will stand here."
+msgstr "Здесь появится твоя первая книга, курс или видео."
+
+#: templates/home.html
+msgid "Add to the library"
+msgstr "Добавить в библиотеку"
+
+#: templates/home.html
+msgid "All added videos are mastered"
+msgstr "Все добавленные видео освоены"
+
+#: templates/home.html
+msgid "All added lessons are mastered"
+msgstr "Все добавленные уроки освоены"
+
+#: templates/home.html
+msgid "All added chapters are mastered"
+msgstr "Все добавленные главы освоены"
+
 #: templates/home.html
 #, python-format
-msgid "Hello, %(name)s"
-msgstr "Привет, %(name)s"
+msgid "%(number)s book"
+msgid_plural "%(number)s books"
+msgstr[0] "%(number)s книга"
+msgstr[1] "%(number)s книги"
+msgstr[2] "%(number)s книг"
+msgstr[3] "%(number)s книги"
 
 #: templates/home.html
-msgid "Your lessons"
-msgstr "Твои уроки"
+#, python-format
+msgid "%(number)s course"
+msgid_plural "%(number)s courses"
+msgstr[0] "%(number)s курс"
+msgstr[1] "%(number)s курса"
+msgstr[2] "%(number)s курсов"
+msgstr[3] "%(number)s курса"
 
 #: templates/home.html
-msgid "Add a lesson"
-msgstr "Добавить урок"
+#, python-format
+msgid "%(number)s video"
+msgid_plural "%(number)s videos"
+msgstr[0] "%(number)s видео"
+msgstr[1] "%(number)s видео"
+msgstr[2] "%(number)s видео"
+msgstr[3] "%(number)s видео"
 
 #: templates/home.html
-msgid "You have no lessons yet. Start with a chapter of a book, part of a course or a video."
-msgstr "Уроков пока нет. Начни с главы книги, части курса или видео."
+msgid "As a list"
+msgstr "Списком"
+
+#: templates/home.html templates/lessons/source.html
+#, python-format
+msgid "Mastered %(mastered)s of %(total)s"
+msgstr "Освоено %(mastered)s из %(total)s"
+
+#: templates/home.html
+msgid "Awards"
+msgstr "Награды"
+
+#: templates/home.html
+msgid "Awards to earn"
+msgstr "Как получить награды"
 
 #: templates/lessons/add_page.html
 msgid "Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson."
@@ -248,6 +359,80 @@ msgstr "Всего капель:"
 #: templates/lessons/drops.html
 msgid "Drops:"
 msgstr "Капли:"
+
+#: templates/lessons/goal.html
+msgid "Time to review"
+msgstr "Время повторить"
+
+#: templates/lessons/goal.html
+msgid "Next step"
+msgstr "Следующий шаг"
+
+#: templates/lessons/goal.html
+msgid "This retelling is waiting for its check."
+msgstr "Этот пересказ ждёт проверки."
+
+#: templates/lessons/goal.html
+msgid "Check the retelling"
+msgstr "Проверить пересказ"
+
+#: templates/lessons/goal.html
+msgid "The AI needs a link or photos of notes to check this retelling."
+msgstr "Для проверки пересказа ИИ нужна ссылка или фото конспекта."
+
+#: templates/lessons/goal.html
+msgid "Add material"
+msgstr "Добавить материалы"
+
+#: templates/lessons/goal.html
+#, python-format
+msgid "Last time you scored <strong>%(percent)s%%</strong>."
+msgstr "Твой прошлый результат — <strong>%(percent)s%%</strong>."
+
+#: templates/lessons/goal.html
+msgid "Review what you missed, then try again."
+msgstr "Разбери, что упущено, и попробуй ещё раз."
+
+#: templates/lessons/goal.html
+msgid "What do you remember now?"
+msgstr "А что ты помнишь сейчас?"
+
+#: templates/lessons/goal.html
+msgid "Go through the mistakes"
+msgstr "Разобрать ошибки"
+
+#: templates/lessons/goal.html
+msgid "Retell the chapter"
+msgstr "Пересказать главу"
+
+#: templates/lessons/goal.html
+msgid "Retell the video"
+msgstr "Пересказать видео"
+
+#: templates/lessons/goal.html
+msgid "Retell the lesson"
+msgstr "Пересказать урок"
+
+#: templates/lessons/goal.html
+msgid "After reading or watching, try retelling it from memory."
+msgstr "После чтения или просмотра попробуй пересказать всё по памяти."
+
+#: templates/lessons/goal.html templates/lessons/source.html
+msgid "Start"
+msgstr "Начать"
+
+#: templates/lessons/goal.html
+msgid "Nothing to repeat now"
+msgstr "Сейчас повторять не нужно"
+
+#: templates/lessons/goal.html
+#, python-format
+msgid "Next review on %(day)s at %(time)s"
+msgstr "Следующий повтор — %(day)s в %(time)s"
+
+#: templates/lessons/goal.html templates/lessons/source.html
+msgid "Add a chapter"
+msgstr "Добавить главу"
 
 #: templates/lessons/lesson_confirm_delete.html
 msgid "Delete the lesson"
@@ -537,6 +722,10 @@ msgid "%(number)s contradicted"
 msgstr "противоречий: %(number)s"
 
 #: templates/lessons/retelling.html
+msgid "Retelling complete!"
+msgstr "Пересказ готов!"
+
+#: templates/lessons/retelling.html
 msgid "First retelling with these key points."
 msgstr "Первый пересказ с этими ключевыми мыслями."
 
@@ -609,6 +798,10 @@ msgstr "Повтори то, что в пересказе пропущено и�
 #, python-format
 msgid "Start with “%(point)s”"
 msgstr "Начни с мысли «%(point)s»"
+
+#: templates/lessons/retelling.html
+msgid "Awards for this retelling"
+msgstr "Награды за этот пересказ"
 
 #: templates/lessons/retelling.html
 msgid "Save labels"
@@ -747,6 +940,18 @@ msgid "Study again"
 msgstr "Повторить"
 
 #: templates/lessons/retelling.html
+msgid "Back to videos"
+msgstr "К видео"
+
+#: templates/lessons/retelling.html
+msgid "Back to course"
+msgstr "К курсу"
+
+#: templates/lessons/retelling.html
+msgid "Back to book"
+msgstr "К книге"
+
+#: templates/lessons/retelling.html
 #: templates/lessons/retelling_confirm_delete.html
 msgid "Delete retelling"
 msgstr "Удалить пересказ"
@@ -784,6 +989,43 @@ msgstr "Всего"
 #, python-format
 msgid "To reach %(name)s"
 msgstr "До уровня «%(name)s»"
+
+#: templates/lessons/source.html
+msgid "My videos"
+msgstr "Мои видео"
+
+#: templates/lessons/source.html
+msgid "My lessons"
+msgstr "Мои уроки"
+
+#: templates/lessons/source.html
+msgid "My chapters"
+msgstr "Мои главы"
+
+#: templates/lessons/source.html
+msgid "Add a video"
+msgstr "Добавить видео"
+
+#: templates/lessons/source.html
+msgid "Add a part"
+msgstr "Добавить урок"
+
+#: templates/lessons/source.html
+msgid "Best result"
+msgstr "Лучший результат"
+
+#: templates/lessons/source.html
+msgid "Retold"
+msgstr "Есть пересказ"
+
+#: templates/lessons/source.html
+msgid "Mastered"
+msgstr "Освоено"
+
+#: templates/lessons/source.html
+#, python-format
+msgid "Earlier lesson: %(title)s"
+msgstr "Прежний урок: %(title)s"
 
 #: templates/lessons/understanding.html
 msgid "How you understood the author"

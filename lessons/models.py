@@ -112,6 +112,10 @@ class Retelling(models.Model):
         return reverse("retelling", args=[self.pk])
 
     @property
+    def point_texts(self) -> tuple[str, ...]:
+        return tuple(point["text"] for point in self.points)
+
+    @property
     def score(self) -> Score | None:
         return score(self.points)
 

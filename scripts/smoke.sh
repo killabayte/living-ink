@@ -63,8 +63,8 @@ sign_in() {
         --data-urlencode "username=smoke" --data-urlencode "password=$password"
     grep -i "^set-cookie: sessionid=.*secure" "$work/headers" >/dev/null ||
         fail "signing in set no secure session cookie"
-    request "http://$address/" | grep "Привет, smoke" >/dev/null ||
-        fail "the home page does not greet the reader"
+    request "http://$address/" | grep "<h1>Библиотека</h1>" >/dev/null ||
+        fail "the home page does not show the library"
 }
 
 wait_until_ready

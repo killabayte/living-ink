@@ -1,10 +1,15 @@
 import re
+from datetime import timedelta
+from uuid import uuid4
 
 import pytest
 import requests
 from django.contrib.auth import get_user_model
+from django.utils import timezone
 
-from lessons.models import Lesson
+from lessons.models import Lesson, Retelling
+
+LABELS = {"": "", "r": "recalled", "p": "partial", "m": "missing", "c": "contradicted"}
 
 
 @pytest.fixture(autouse=True)
@@ -28,6 +33,26 @@ def foreign(reader):
     return Lesson.objects.create(
         owner=other, kind="book", source="Private source", title="Private title"
     )
+
+
+@pytest.fixture
+def tell(reader):
+    """Save a retelling: tell("rrpm", day=3, title="One"). Day 100 is today."""
+    start = timezone.now() - timedelta(days=100)
+
+    def tell(labels, day=0.0, title="One", corrections=(), owner=reader, **lesson):
+        values = {"kind": "book", "source": "S", "title": title} | lesson
+        lesson, _ = Lesson.objects.get_or_create(owner=owner, **values)
+        view = {"knowledge": "well", "corrections": list(corrections)}
+        points = [{"text": str(n), "label": LABELS[x]} for n, x in enumerate(labels)]
+        saved = lesson.retellings.create(
+            token=uuid4(), text="T", points=points, understanding=view
+        )
+        when = start + timedelta(days=day)
+        Retelling.objects.filter(pk=saved.pk).update(submitted=when)
+        return Retelling.objects.get(pk=saved.pk)
+
+    return tell
 
 
 def seen(client, url):

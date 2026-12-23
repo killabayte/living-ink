@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+{% block title %}{{ source.lesson.source }} · Living Ink{% endblock %}
+{% block content %}
+{% with kind=source.lesson.kind %}
+<a class="back to-shelf" href="{% url 'home' %}"><span aria-hidden="true">←</span> {% translate "Library" %}</a>
+{% include "lessons/bindings.svg" %}
+<div class="bookplate {{ source.pattern }} {{ source.colours }}{% if source.lesson.source|length > 44 %} long-title{% endif %}">
+  {% include "lessons/landscape.html" with wide=True %}
+  <div>
+    <p>{{ source.lesson.get_kind_display }}</p>
+    <h1>{{ source.lesson.source }}</h1>
+  </div>
+</div>
+<div class="heading chapter-head">
+  <div>
+    <h2>{% if kind == "video" %}{% translate "My videos" %}{% elif kind == "course" %}{% translate "My lessons" %}{% else %}{% translate "My chapters" %}{% endif %}</h2>
+    <p class="hint">{% blocktranslate with mastered=source.mastered total=source.entries|length %}Mastered {{ mastered }} of {{ total }}{% endblocktranslate %}</p>
+  </div>
+  <a class="add" href="{% url 'lesson-new' %}?source={{ source.lesson.pk|unlocalize }}">{% if kind == "video" %}{% translate "Add a video" %}{% elif kind == "course" %}{% translate "Add a part" %}{% else %}{% translate "Add a chapter" %}{% endif %}</a>
+</div>
+<ol class="card list chapters">
+  {% for entry in source.entries %}
+  <li>
+    <a href="{{ entry.lesson.get_absolute_url }}">
+      <span class="number{% if entry.done.is_mastered %} mastered{% elif not entry.newest %} fresh{% endif %}" aria-hidden="true">{{ forloop.counter }}</span>
+      <strong>{{ entry.lesson.title }}</strong>
+      <span class="best">
+        {% if entry.best != None %}<span class="sr-only">{% translate "Best result" %} </span>{{ entry.best }}%{% elif entry.newest %}{% translate "Retold" %}{% else %}{% translate "Start" %}{% endif %}
+        {% if entry.done.is_mastered %}<span class="sr-only"> {% translate "Mastered" %}</span>{% endif %}
+      </span>
+    </a>
+    {% for older in entry.lessons %}{% if older != entry.lesson %}
+    <a class="older" href="{{ older.get_absolute_url }}">{% blocktranslate with title=older.title %}Earlier lesson: {{ title }}{% endblocktranslate %}</a>
+    {% endif %}{% endfor %}
+  </li>
+  {% endfor %}
+</ol>
+{% endwith %}
+{% endblock %}

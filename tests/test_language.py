@@ -9,12 +9,14 @@ from gettext import GNUTranslations
 import pytest
 from django.conf import settings as project
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext, override
 
 from config import settings as real
 from config.ai import MODELS
 from lessons import views
 from lessons.forms import RetellingForm
+from lessons.library import Goal, Library, library
 from lessons.models import Lesson, NotePage
 from tests.conftest import seen
 
@@ -89,6 +91,7 @@ def test_every_page_is_russian(client, lesson, russian, settings):
     things = [lesson, empty, open_, partly, *results]
     urls = [thing.get_absolute_url() for thing in things]
     urls += [reverse("home"), reverse("lesson-new")]
+    urls += [reverse("source", args=[one.pk]) for one in (lesson, empty)]
     urls += [reverse("retell", args=[lesson.pk])]
     urls += [reverse("lesson-edit", args=[lesson.pk])]
     urls += [reverse("lesson-delete", args=[lesson.pk])]
@@ -165,6 +168,7 @@ def test_every_marked_text_has_a_translation():
         page = path.read_text()
         marked |= set(re.findall(r'(?:translate |_\()"([^"]+)"', page))
         for block in re.findall(r"{% blocktranslate[^%]*%}(.*?){% end", page):
+            block = block.split("{% plural %}")[0]
             marked.add(re.sub(r"{{ (\w+) }}", r"%(\1)s", block.replace("%", "%%")))
     assert len(marked) > 140
     with override("ru"):
@@ -177,12 +181,29 @@ def test_compiled_texts_are_current():
     written = {}
     for entry in entries:
         assert "fuzzy" not in entry
-        found = re.search(r'msgid ((?:".*"\s*)+)msgstr ((?:".*"\s*)+)$', entry.strip())
-        source, text = (ast.literal_eval(f"({one})") for one in found.groups())
-        written[source] = text
+        found = re.findall(r'^(msg\w+(?:\[\d\])?) ((?:".*"\s*)+)', entry, re.M)
+        texts = {name: ast.literal_eval(f"({one})") for name, one in found}
+        if "msgid_plural" in texts:
+            forms = {(texts["msgid"], n): texts[f"msgstr[{n}]"] for n in range(4)}
+            written |= forms
+        else:
+            written[texts["msgid"]] = texts["msgstr"]
     with (folder / "django.mo").open("rb") as file:
         compiled = {k: v for k, v in GNUTranslations(file)._catalog.items() if k}
     assert compiled == written
+
+
+@pytest.mark.parametrize(
+    "action", ["check", "material", "mistakes", "repeat", "start", "rest"]
+)
+def test_every_goal_is_russian(client, lesson, russian, monkeypatch, action):
+    retold(lesson, LABELS)
+    entry = None if action == "rest" else library(lesson.owner).entries[0]
+    source = entry and library(lesson.owner).sources[0]
+    goal = Goal(action, entry, source, timezone.now())
+    monkeypatch.setattr(Library, "goal", goal)
+    page = client.get(reverse("home"))
+    assert page.context["library"].goal.action == action and not latin(page)
 
 
 def test_dates_are_russian(client, lesson, russian):
@@ -194,7 +215,7 @@ def test_dates_are_russian(client, lesson, russian):
 
 def test_the_reader_chooses_a_language(client, lesson, russian):
     home, english = reverse("home"), {"HTTP_ACCEPT_LANGUAGE": "en"}
-    assert "Твои уроки" in client.get(home, **english).text
+    assert "Библиотека" in client.get(home, **english).text
     client.logout()
     login, choose = reverse("login"), reverse("set_language")
     page = client.post(choose, {"language": "en", "next": login}, follow=True)
@@ -204,9 +225,9 @@ def test_the_reader_chooses_a_language(client, lesson, russian):
     client.post(choose, {"language": "en", "next": login})
     assert client.cookies[project.LANGUAGE_COOKIE_NAME]["max-age"] > 300 * 24 * 3600
     client.force_login(lesson.owner)
-    assert "Your lessons" in client.get(home).text
+    assert "Library" in client.get(home).text
     page = client.post(choose, {"language": "ru", "next": "https://example.com/"})
     assert page["Location"] == "/"
-    assert "Твои уроки" in client.get(home, **english).text
+    assert "Библиотека" in client.get(home, **english).text
     client.cookies[project.LANGUAGE_COOKIE_NAME] = "xx"
-    assert "Твои уроки" in client.get(home).text
+    assert "Библиотека" in client.get(home).text

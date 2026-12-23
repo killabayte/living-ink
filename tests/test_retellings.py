@@ -189,8 +189,9 @@ def test_history_is_newest_first_and_marks_changed_points(client, lesson):
     newest, reordered, first = Retelling.objects.order_by("-pk")
     places = [page.text.index(r.get_absolute_url()) for r in (newest, reordered, first)]
     marker = "Key points changed since the previous retelling"
-    assert places == sorted(places) and page.text.count(marker) == 1
+    assert places == sorted(places) and page.text.count(marker) == 2
     assert places[0] < page.text.index(marker) < places[1]
+    assert page.text.rindex(marker) < places[2]  # percentages are not compared
 
 
 def test_retellings_are_private_and_can_be_deleted(client, lesson, foreign, caplog):

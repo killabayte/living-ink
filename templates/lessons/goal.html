@@ -1,0 +1,46 @@
+{% load i18n %}
+{% with entry=goal.entry lesson=goal.entry.lesson %}
+<section class="practice">
+  {% if goal.action == "repeat" or goal.action == "mistakes" %}
+  <h2>{% translate "Time to review" %}</h2>
+  {% elif entry %}
+  <h2>{% translate "Next step" %}</h2>
+  {% endif %}
+  <div class="card goal">
+    <svg width="36" height="44" viewBox="0 0 36 44" fill="currentColor" aria-hidden="true">
+      <path d="M5 41Q9 23 25 10M13 25 8 16M10 31 25 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M20 15Q19 5 33 2Q32 15 20 15ZM12 25Q2 24 3 10Q15 14 12 25Z"/>
+      <path d="M16 29Q22 18 35 23Q29 34 16 29Z" opacity=".72"/>
+    </svg>
+    {% if entry %}
+    <p class="hint">{{ goal.source.lesson.source }}</p>
+    <h3>{{ lesson.title }}</h3>
+    {% endif %}
+    {% if goal.action == "check" %}
+    <p>{% translate "This retelling is waiting for its check." %}</p>
+    <a class="button primary" href="{{ entry.newest.get_absolute_url }}">{% translate "Check the retelling" %}</a>
+    {% elif goal.action == "material" %}
+    <p>{% translate "The AI needs a link or photos of notes to check this retelling." %}</p>
+    <a class="button primary" href="{{ entry.newest.get_absolute_url }}">{% translate "Add material" %}</a>
+    {% elif goal.action == "mistakes" or goal.action == "repeat" %}
+    <p>
+      {% if entry.last_result != None %}{% blocktranslate with percent=entry.last_result %}Last time you scored <strong>{{ percent }}%</strong>.{% endblocktranslate %}<br>{% endif %}
+      {% if goal.action == "mistakes" %}{% translate "Review what you missed, then try again." %}
+      {% else %}{% translate "What do you remember now?" %}{% endif %}
+    </p>
+    {% if goal.action == "mistakes" %}
+    <a class="button primary" href="{{ entry.newest.get_absolute_url }}">{% translate "Go through the mistakes" %}</a>
+    {% else %}
+    <a class="button primary" href="{% url 'retell' lesson.pk %}">{% if lesson.kind == "book" %}{% translate "Retell the chapter" %}{% elif lesson.kind == "video" %}{% translate "Retell the video" %}{% else %}{% translate "Retell the lesson" %}{% endif %}</a>
+    {% endif %}
+    {% elif goal.action == "start" %}
+    <p>{% translate "After reading or watching, try retelling it from memory." %}</p>
+    <a class="button primary" href="{{ lesson.get_absolute_url }}">{% translate "Start" %}</a>
+    {% else %}
+    <h2>{% translate "Nothing to repeat now" %}</h2>
+    {% if goal.due %}<p>{% blocktranslate with day=goal.due|date:"j E" time=goal.due|time:"H:i" %}Next review on {{ day }} at {{ time }}{% endblocktranslate %}</p>{% endif %}
+    <a class="button" href="{% url 'lesson-new' %}">{% translate "Add a chapter" %}</a>
+    {% endif %}
+  </div>
+</section>
+{% endwith %}

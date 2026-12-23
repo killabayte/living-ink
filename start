@@ -31,6 +31,8 @@ unset LIVING_INK_DEBUG
 LIVING_INK_SECRET_KEY=$(cat "$folder/secret-key")
 export LIVING_INK_SECRET_KEY LIVING_INK_HOME=1
 export LIVING_INK_DATABASE="$folder/living-ink.sqlite3"
+LIVING_INK_TIME_ZONE=$(readlink /etc/localtime | sed 's|.*/zoneinfo/||')
+export LIVING_INK_TIME_ZONE
 export LIVING_INK_HOSTS="localhost,127.0.0.1${address:+,$address}"
 
 if [ "${1:-}" = manage ]; then

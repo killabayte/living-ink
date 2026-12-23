@@ -9,7 +9,7 @@ from django.views.generic import (
     CreateView,
     DeleteView,
     DetailView,
-    ListView,
+    TemplateView,
     UpdateView,
 )
 
@@ -22,7 +22,8 @@ from lessons.forms import (
     PageForm,
     RetellingForm,
 )
-from lessons.ink import reward
+from lessons.ink import AWARDS, reward
+from lessons.library import library
 from lessons.models import MAX_PAGES, Lesson, NotePage, Retelling
 
 
@@ -33,12 +34,26 @@ class OwnLessons:
         return Lesson.objects.filter(owner=self.request.user)
 
 
-class LessonList(OwnLessons, ListView):
+class Home(TemplateView):
+    """The shelf, the level, one goal and the awards."""
+
     template_name = "home.html"
 
+    def get_context_data(self, **kwargs):
+        shelf = library(self.request.user)
+        context = {
+            "library": shelf,
+            "reward": shelf.ink,
+            "hidden_awards": [a for a in AWARDS if a not in shelf.ink.awards],
+        }
+        return super().get_context_data(**context | kwargs)
 
-def point_texts(retelling: Retelling) -> set[str]:
-    return {point["text"] for point in retelling.points}
+
+def source(request, pk):
+    """All chapters of the book, course or channel that this lesson belongs to."""
+    lesson = get_object_or_404(Lesson, pk=pk, owner=request.user)
+    found = library(request.user).source_of(lesson)
+    return render(request, "lessons/source.html", {"source": found})
 
 
 class LessonDetail(OwnLessons, DetailView):
@@ -47,7 +62,7 @@ class LessonDetail(OwnLessons, DetailView):
         retellings = list(self.object.retellings.defer("text"))
         for newer, older in pairwise(retellings):
             both = newer.points and older.points
-            newer.has_other_points = both and point_texts(newer) != point_texts(older)
+            newer.has_other_points = both and newer.point_texts != older.point_texts
         context = {
             "pages": pages,
             "full": len(pages) >= MAX_PAGES,
@@ -92,6 +107,17 @@ class LessonDetail(OwnLessons, DetailView):
 class LessonCreate(CreateView):
     model = Lesson
     form_class = NewLessonForm
+
+    def get_initial(self):
+        """One more chapter of a source starts with its name filled in."""
+        pk = self.request.GET.get("source", "")
+        own = Lesson.objects.filter(owner=self.request.user)
+        lesson = own.filter(pk=pk).first() if pk.isdecimal() else None
+        if not lesson:
+            return {}
+        # The link names the channel of a video, and it can be another one.
+        is_video = lesson.kind == Lesson.Kind.VIDEO
+        return {"kind": lesson.kind} | ({} if is_video else {"source": lesson.source})
 
     def form_valid(self, form):
         values = dict(form.cleaned_data)

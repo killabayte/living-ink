@@ -1,6 +1,6 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. On the owner's Mac, an AI model writes the key points, checks the retelling and judges how well the author was understood.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. On the owner's Mac, an AI model writes the key points, checks the retelling and judges how well the author was understood. Books stand on a shelf and fill with colour as their chapters are remembered.
 
 **Write it down, retell it, see what you missed.**
 
@@ -109,5 +109,7 @@ Without `LIVING_INK_DEBUG=1` the application does not start until these are set.
 | `LIVING_INK_SECRET_KEY` | A long random value, kept secret |
 | `LIVING_INK_HOSTS` | Host names the application answers to, separated by commas |
 | `LIVING_INK_DATABASE` | Path of the SQLite file, on storage that survives a restart |
+
+`LIVING_INK_TIME_ZONE`, such as `Europe/Berlin`, sets the time zone of dates on the pages. Without it they are in UTC. `./start` takes it from the Mac.
 
 `LIVING_INK_HOME=1` is the mode of `./start`. Debug is off and plain HTTP is allowed. With neither home mode nor debug enabled, the application expects a proxy that ends HTTPS and sets `X-Forwarded-Proto`, and must not be reachable in any other way.

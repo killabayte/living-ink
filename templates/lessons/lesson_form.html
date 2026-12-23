@@ -28,7 +28,7 @@
   {% endif %}
   {{ form.link.as_field_group }}
   {% if not lesson %}
-  <details class="fold"{% if form.is_bound %} open{% endif %}>
+  <details class="fold"{% if form.is_bound or form.source.value %} open{% endif %}>
     <summary>{% translate "Book, course or video details" %}</summary>
   {% endif %}
   {{ form.kind.as_field_group }}

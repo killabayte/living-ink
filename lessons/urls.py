@@ -3,8 +3,9 @@ from django.urls import path
 from lessons import views
 
 urlpatterns = [
-    path("", views.LessonList.as_view(), name="home"),
+    path("", views.Home.as_view(), name="home"),
     path("lessons/new/", views.LessonCreate.as_view(), name="lesson-new"),
+    path("sources/<int:pk>/", views.source, name="source"),
     path("lessons/<int:pk>/", views.LessonDetail.as_view(), name="lesson"),
     path("lessons/<int:pk>/edit/", views.LessonUpdate.as_view(), name="lesson-edit"),
     path(
