@@ -1,4 +1,4 @@
-# Later · hosting, quiz, practice and automatic assessment
+# Later · hosting, quiz and practice
 
 [Overview](../README.md) · [System design](SYSTEM-DESIGN.md) · [Concept](CONCEPT.md) · [Pilot design](MVP.md)
 
@@ -64,20 +64,3 @@ A wrong prediction or a failed task still counts as an attempt. A quiz answer, a
 - Keep **No opportunity**, **Skipped** and no entry at all apart.
 - Record whether a prompt came before the use, with **Unknown** as a choice. Never infer independent use from an unopened reminder.
 - Show retelling, recall, lab use and work use separately. There is no combined score.
-
-## Automatic assessment
-
-A model could read the photographed notes, propose key points and label a retelling. The reader agrees before anything is sent to a provider, corrects the text read from a photo before it is used, and can always label by hand. Requests are bounded and share a monthly spending limit.
-
-### Can the score be trusted?
-
-The first version does not need a model: the reader labels the points. Before any automatic assessment, one experiment runs outside the application. It uses one six-point reference and three Russian retellings: an accurate paraphrase, an incomplete one, and one with a confident factual error such as a reversed condition. At least one is a real retelling by the owner, who labels all three before seeing a model's answer. The same model setup then assesses each text three times.
-
-It passes when all of these hold:
-
-- at least five of six labels match the owner's on every run;
-- every planted contradiction is found;
-- Every label except **Missing** has a nonempty verbatim excerpt from the retelling that supports the judgement. The owner checks that the evidence supports the label. Missing points require no excerpt.
-- the scores of one text differ by at most half a point, and the advice stays the same.
-
-Start with Claude Haiku 5.5. Try Claude Sonnet 5.6 on the same texts only if it fails. Passing allows a provisional assessor whose every judgement the reader can correct. It proves nothing about grading in general.

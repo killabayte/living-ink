@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from django.contrib.auth import get_user_model
 
@@ -17,3 +19,8 @@ def foreign(reader):
     return Lesson.objects.create(
         owner=other, kind="book", source="Private source", title="Private title"
     )
+
+
+def seen(client, url):
+    """What the form on this page remembers of the record it was made from."""
+    return re.search(r'name="seen" value="([^"]+)"', client.get(url).text)[1]

@@ -5,6 +5,7 @@ over plain HTTP. Without either of them this is production.
 """
 
 import os
+import shutil
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -30,6 +31,9 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in setting("LIVING_INK_HOSTS", "localhost,127.0.0.1").split(",")
 ]
+
+# Astra checks notes and retellings through the owner's Codex login, only at home.
+CODEX = shutil.which("codex") if DEBUG or HOME else None
 
 INSTALLED_APPS = [
     "django.contrib.auth",

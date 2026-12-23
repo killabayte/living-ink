@@ -3,6 +3,7 @@
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p>Retelling of {{ retelling.submitted|date:"j F Y" }} · <a href="{{ lesson.get_absolute_url }}">Back to lesson</a></p>
+{% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
 {% with score=retelling.score %}
 {% if score %}
 <div class="score">
@@ -30,7 +31,7 @@
 {% endif %}
 {% if score.recalled|length == retelling.points|length %}<p>You recalled all your key points.</p>{% endif %}
 {% else %}
-<p>Not finished. The score appears when every key point has a label.</p>
+<p>Not finished. The score appears when every key point has a label.{% if can_ask %} <a href="#astra">Let Astra check it</a> or label by hand.{% endif %}</p>
 {% endif %}
 {% endwith %}
 <h2>Your retelling</h2>
@@ -46,10 +47,25 @@
   <dt>Missing</dt><dd>The retelling says nothing about it.</dd>
   <dt>Contradicted</dt><dd>You said something that cannot be true together with the point. This wins over partial, unless you clearly corrected yourself.</dd>
 </dl>
-<form method="post">
+<form id="labels" method="post">
   {% csrf_token %}
   {{ form.as_div }}
   <button>Save labels</button>
+  {% if can_ask %}
+  <p>Astra keeps your choices and fills in the remaining labels.</p>
+  {% include "lessons/ask_astra.html" with action="Check with Astra" waiting="Astra is checking…" sends="your retelling and the points without a label" %}
+  {% endif %}
 </form>
+<script>
+{
+  // Mark every label the reader touches, so that it is saved whatever happened meanwhile.
+  const form = document.getElementById("labels");
+  form.addEventListener("change", event => {
+    const labels = form.elements.seen.value.split(",");
+    labels[event.target.name.replace("label-", "")] = "?";
+    form.elements.seen.value = labels.join(",");
+  });
+}
+</script>
 <p><a href="{% url 'retelling-delete' retelling.pk %}">Delete retelling</a></p>
 {% endblock %}

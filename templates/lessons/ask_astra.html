@@ -1,0 +1,27 @@
+<button id="astra" name="astra" value="1">{{ action }}</button>
+<p id="astra-status" role="status"></p>
+<button id="astra-stop" type="button" hidden>Stop waiting</button>
+<p><small>Sends {{ sends }} to OpenAI through your Codex account.</small></p>
+<script>
+{
+  const button = document.getElementById("astra");
+  const status = document.getElementById("astra-status");
+  const stop = document.getElementById("astra-stop");
+  function wait(waiting) {
+    status.textContent = waiting ? "{{ waiting }}" : "";
+    stop.hidden = !waiting;
+    for (const element of button.form.elements) {
+      element.disabled = waiting && element !== stop;
+    }
+  }
+  button.form.addEventListener("submit", event => {
+    if (event.submitter !== button) return;
+    // The browser leaves out what is disabled, so do it after the form was sent.
+    // A label chosen from now on would be lost.
+    setTimeout(wait, 0, true);
+  });
+  // The page stays as it is. An answer that still comes only fills in missing labels.
+  stop.addEventListener("click", () => { window.stop(); wait(false); });
+  window.addEventListener("pageshow", () => wait(false));
+}
+</script>
