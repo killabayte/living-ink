@@ -109,7 +109,8 @@ NOTES = shape(
         "items": shape(page=NUMBER, statement=STRING, reason=STRING),
     },
 )
-ASSESSMENTS = shape(
+KNOWLEDGE = ["well", "roughly", "not"]
+CHECKED = shape(
     assessments={
         "type": "array",
         "items": shape(
@@ -119,6 +120,13 @@ ASSESSMENTS = shape(
             reason=STRING,
         ),
     },
+    view=shape(
+        knowledge={"type": "string", "enum": KNOWLEDGE},
+        author=STRING,
+        verdict=STRING,
+        corrections={"type": "array", "items": shape(said=STRING, meant=STRING)},
+        question=STRING,
+    ),
 )
 
 
@@ -142,63 +150,100 @@ def read_notes(points: list[str], photos: list[bytes]) -> tuple[list[str], list[
                 known.add(plain(text))
                 additions.append(" ".join(text.split()))
         doubts = [
-            {name: doubt[name] for name in ("page", "statement", "reason")}
+            {
+                "page": doubt["page"] if 1 <= doubt["page"] <= len(photos) else None,
+                "statement": doubt["statement"],
+                "reason": doubt["reason"],
+            }
             for doubt in answer["doubts"]
-            if 1 <= doubt["page"] <= len(photos)
         ]
     except (AttributeError, KeyError, TypeError):
         raise AstraError(failed) from None
     return additions[:free], doubts[:3]
 
 
-def check(text: str, points: dict[int, str]) -> dict[int, dict]:
-    """Return a label with a quote and a reason for each of these points."""
+def occurs(quote: str, *texts: str) -> bool:
+    return bool(plain(quote)) and any(plain(quote) in plain(text) for text in texts)
+
+
+def check(retelling: Retelling) -> tuple[dict[int, dict], dict]:
+    """Return a label for each open point, and how well the author was understood."""
     failed = (
         "Astra could not check your retelling. Your own labels are saved. "
         "Try again or label by hand."
     )
-    asked = [{"id": id, "text": point} for id, point in points.items()]
-    data = {"retelling": text, "points": asked}
-    answer = ask("check-retelling.txt", data, ASSESSMENTS, failed=failed)
+    text, points = retelling.text, [point["text"] for point in retelling.points]
+    still_open = [n for n, point in enumerate(retelling.points) if not point["label"]]
+    data = {
+        "source": retelling.lesson.source,
+        "part": retelling.lesson.title,
+        "points": [{"id": n, "text": point} for n, point in enumerate(points)],
+        "to_label": still_open,
+        "retelling": text,
+    }
+    answer = ask("check-retelling.txt", data, CHECKED, failed=failed)
     try:
-        found = {}
-        for one in answer["assessments"]:
-            label, quote, reason = one["label"], one["quote"].strip(), one["reason"]
-            if one["id"] in found or label not in Retelling.Label.values:
-                raise ValueError
-            if not reason.strip():
-                raise ValueError
-            if label == Retelling.Label.MISSING:
-                proven = not quote
-            else:
-                proven = bool(quote) and plain(quote) in plain(text)
-            found[one["id"]] = (
-                {"label": label, "quote": quote, "reason": reason}
-                if proven
-                else {"label": "", "quote": "", "reason": UNPROVEN}
-            )
-        if found.keys() != points.keys():
-            raise ValueError
+        labels = read_labels(answer["assessments"], still_open, text)
+        return labels, read_understanding(answer["view"], [text, *points])
     except (AttributeError, KeyError, TypeError, ValueError):
         raise AstraError(failed) from None
+
+
+def read_labels(assessments: list, still_open: list[int], text: str) -> dict:
+    found = {}
+    for one in assessments:
+        label, quote, reason = one["label"], one["quote"].strip(), one["reason"]
+        if one["id"] in found or label not in Retelling.Label.values:
+            raise ValueError
+        if not reason.strip():
+            raise ValueError
+        missing = label == Retelling.Label.MISSING
+        proven = not quote if missing else occurs(quote, text)
+        found[one["id"]] = (
+            {"label": label, "quote": quote, "reason": reason}
+            if proven
+            else {"label": "", "quote": "", "reason": UNPROVEN}
+        )
+    if sorted(found) != still_open:
+        raise ValueError
     return found
 
 
-def label_open_points(retelling: Retelling) -> None:
-    """Fill in the labels that are missing, and never touch one that is there."""
-    still_open = {
-        number: point["text"]
-        for number, point in enumerate(retelling.points)
-        if not point["label"]
-    }
-    if not still_open:
-        return
-    answers = check(retelling.text, still_open)
+def read_understanding(view: dict, texts: list[str]) -> dict:
+    if view["knowledge"] not in KNOWLEDGE:
+        raise ValueError
+    if view["knowledge"] == "not":
+        return {"knowledge": "not"}
+    if not all(view[name].strip() for name in ("author", "verdict", "question")):
+        raise ValueError
+    corrections = [
+        {"said": one["said"].strip(), "meant": one["meant"]}
+        for one in view["corrections"]
+        if one["meant"].strip() and occurs(one["said"], *texts)
+    ]
+    names = ("knowledge", "author", "verdict", "question")
+    return {name: view[name] for name in names} | {"corrections": corrections[:3]}
+
+
+def check_retelling(retelling: Retelling) -> None:
+    """Fill in the missing labels, never touch one that is there. Save the judgement."""
+    lesson = retelling.lesson
+    labels, understanding = check(retelling)
     with transaction.atomic():
-        saved = Retelling.objects.filter(pk=retelling.pk).first()
+        saved = Retelling.objects.select_related("lesson").filter(pk=retelling.pk)
+        saved = saved.first()
         if saved is None:  # deleted while Astra was working
             return
+        if (saved.lesson.source, saved.lesson.title) != (lesson.source, lesson.title):
+            raise AstraError(
+                "The lesson was changed while Astra was working. Your own labels are "
+                "saved. Try again."
+            )
         for number, point in enumerate(saved.points):
             if not point["label"]:
-                point.update(answers.get(number, {}))
-        saved.save(update_fields=["points"])
+                point.update(labels.get(number, {}))
+        saved.understanding = understanding | {
+            "source": saved.lesson.source,
+            "part": saved.lesson.title,
+        }
+        saved.save(update_fields=["points", "understanding"])

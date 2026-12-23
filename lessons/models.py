@@ -88,6 +88,9 @@ class Retelling(models.Model):
     submitted = models.DateTimeField(auto_now_add=True)
     # The key points at that moment: [{"text": "...", "label": ""}, ...]
     points = models.JSONField()
+    # What Astra said about the author's meaning, see lessons.astra. It never counts
+    # for the score.
+    understanding = models.JSONField(null=True)
 
     class Meta:
         ordering = ["-submitted", "-pk"]
@@ -106,3 +109,20 @@ class Retelling(models.Model):
     @property
     def score(self) -> Score | None:
         return score(self.points)
+
+    @property
+    def current_understanding(self) -> dict | None:
+        """Show a judgement only for the source and part Astra was asked about."""
+        view = self.understanding
+        if view and (view.get("source"), view.get("part")) == (
+            self.lesson.source,
+            self.lesson.title,
+        ):
+            return view
+        return None
+
+    @property
+    def is_checked(self) -> bool:
+        """Every point has a label and Astra has judged the current source and part."""
+        knowledge = (self.current_understanding or {}).get("knowledge", "not")
+        return bool(self.score) and knowledge != "not"

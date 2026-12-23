@@ -7,8 +7,10 @@
 {% if doubts %}
 <h2>Check against the source</h2>
 {% for doubt in doubts %}
-<p><strong>Page {{ doubt.page }}</strong><br>“{{ doubt.statement }}”<br>{{ doubt.reason }}</p>
+<p>{% if doubt.page %}<strong>Page {{ doubt.page }}</strong><br>{% endif %}“{{ doubt.statement }}”<br>{{ doubt.reason }}</p>
 {% endfor %}
+{% else %}
+<p>Astra found nothing in the notes that looks clearly wrong.</p>
 {% endif %}
 {% endif %}
 <form method="post"{% if lesson %} action="{% url 'lesson-edit' lesson.pk %}"{% endif %}>

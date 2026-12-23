@@ -34,6 +34,30 @@
 <p>Not finished. The score appears when every key point has a label.{% if can_ask %} <a href="#astra">Let Astra check it</a> or label by hand.{% endif %}</p>
 {% endif %}
 {% endwith %}
+{% with view=retelling.current_understanding %}
+{% if view %}
+<h2>How well you understood the author</h2>
+{% if view.knowledge == "not" %}
+<p>Astra doesn’t know this part well enough to judge your understanding.</p>
+<p>Include the author’s name and the exact title in the lesson, specify the chapters or section you studied, then try again.</p>
+{% else %}
+<p>{% if view.knowledge == "well" %}Astra knows this part of the source well.{% else %}Astra knows the source but is unsure exactly what this part covers.{% endif %}</p>
+<h3>The author’s main idea</h3>
+<p>{{ view.author }}</p>
+<h3>Astra’s verdict</h3>
+<p>{{ view.verdict }}</p>
+{% if view.corrections %}
+<h3>What to reconsider</h3>
+{% for correction in view.corrections %}
+<p><strong>Your words:</strong> “{{ correction.said }}”<br><strong>What the author meant:</strong> {{ correction.meant }}</p>
+{% endfor %}
+{% endif %}
+<h3>A question to think about</h3>
+<p>{{ view.question }}</p>
+<p><small>Astra answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score.</small></p>
+{% endif %}
+{% endif %}
+{% endwith %}
 <h2>Your retelling</h2>
 <div class="text">{{ retelling.text|linebreaks }}</div>
 {% if pages %}
@@ -52,8 +76,8 @@
   {{ form.as_div }}
   <button>Save labels</button>
   {% if can_ask %}
-  <p>Astra keeps your choices and fills in the remaining labels.</p>
-  {% include "lessons/ask_astra.html" with action="Check with Astra" waiting="Astra is checking…" sends="your retelling and the points without a label" %}
+  <p>Astra checks your understanding and fills in any missing labels. It keeps the labels you’ve already chosen.</p>
+  {% include "lessons/ask_astra.html" with action="Check with Astra" waiting="Astra is checking…" sends="the source title, the chapter or section you entered, your full retelling and all your saved key points" also="Astra receives each point’s number and a list of the numbers that still need a label." %}
   {% endif %}
 </form>
 <script>

@@ -1,7 +1,7 @@
 <button id="astra" name="astra" value="1">{{ action }}</button>
 <p id="astra-status" role="status"></p>
 <button id="astra-stop" type="button" hidden>Stop waiting</button>
-<p><small>Sends {{ sends }} to OpenAI through your Codex account.</small></p>
+<p><small>Sends {{ sends }} to OpenAI through your Codex account.{% if also %} {{ also }}{% endif %}</small></p>
 <script>
 {
   const button = document.getElementById("astra");
@@ -20,7 +20,7 @@
     // A label chosen from now on would be lost.
     setTimeout(wait, 0, true);
   });
-  // The page stays as it is. An answer that still comes only fills in missing labels.
+  // The page stays as it is. An answer that still comes never replaces a label.
   stop.addEventListener("click", () => { window.stop(); wait(false); });
   window.addEventListener("pageshow", () => wait(false));
 }
