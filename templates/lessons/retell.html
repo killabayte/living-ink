@@ -3,15 +3,18 @@
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p>Explain the lesson from memory. You can type or dictate.</p>
-<p>On a phone, tap the text box, then the microphone on your keyboard.<br>
-On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac.</p>
-<p><small>Your device or its dictation provider processes your speech. Living Ink receives only the text you submit.</small></p>
 <form id="retell" method="post">
   {% csrf_token %}
   {{ form.as_div }}
-  <p>Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved.</p>
+  <details>
+    <summary>How to dictate</summary>
+    <p>On a phone, tap the text box, then the microphone on your keyboard.</p>
+    <p>On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac.</p>
+    <p class="hint">Your device or its dictation provider processes your speech. Living Ink receives only the text you submit.</p>
+  </details>
+  <p class="hint">Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved.</p>
   <p id="saving" role="status"></p>
-  <button>Submit retelling</button>
+  <button class="primary">Submit retelling</button>
 </form>
 <script>
 {

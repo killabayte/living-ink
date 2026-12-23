@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Delete the lesson · Living Ink{% endblock %}
 {% block content %}
-<h1>Delete “{{ lesson.title }}”?</h1>
-<p>The lesson, its pages, key points and retellings will be gone. This cannot be undone here.</p>
-<form method="post">
-  {% csrf_token %}
-  <button>Delete</button>
-</form>
-<p><a href="{{ lesson.get_absolute_url }}">Keep it</a></p>
+<section class="card">
+  <h1>Delete “{{ lesson.title }}”?</h1>
+  <p>The lesson, its pages, key points and retellings will be gone. This cannot be undone here.</p>
+  <form class="actions" method="post">
+    {% csrf_token %}
+    <a class="button primary" href="{{ lesson.get_absolute_url }}">Keep it</a>
+    <button class="danger">Delete</button>
+  </form>
+</section>
 {% endblock %}

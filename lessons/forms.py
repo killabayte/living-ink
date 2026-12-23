@@ -5,7 +5,6 @@ import uuid
 from django import forms
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.utils.html import escape, format_html
 
 from lessons import photos
 from lessons.models import MAX_PAGES, MAX_POINTS, MIN_POINTS, Lesson, Retelling
@@ -141,18 +140,22 @@ class LabelForm(forms.Form):
                 initial=point["label"],
                 required=False,
                 widget=forms.RadioSelect,
-                help_text=self.evidence(point),
             )
 
-    @staticmethod
-    def evidence(point: dict) -> str:
-        """What Astra said about the point, as HTML."""
-        if not point.get("reason"):
-            return ""
-        if not point["label"]:
-            return escape(point["reason"])
-        quote = format_html("“{}”<br>", point["quote"]) if point["quote"] else ""
-        return format_html("{}<strong>Astra:</strong> {}", quote, point["reason"])
+    @property
+    def rows(self) -> list[dict]:
+        """Each key point with its choice of labels, for the page."""
+        return [
+            {
+                "text": point["text"],
+                "label": point["label"],
+                "name": Retelling.Label(point["label"]).label if point["label"] else "",
+                "quote": point.get("quote", ""),
+                "reason": point.get("reason", ""),
+                "choices": self[f"label-{number}"],
+            }
+            for number, point in enumerate(self.retelling.points)
+        ]
 
     def save(self) -> None:
         """Save only the labels that the reader changed on this page."""

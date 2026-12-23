@@ -165,7 +165,7 @@ def test_astra_labels_what_the_reader_left_open(client, retelling, codex):
     assert labels(retelling) == ["recalled", "contradicted", "partial", "missing"]
     assert "38% recall coverage" in page.text and "Check with Astra" not in page.text
     assert "“a service FINDS pods by name.”" in page.text
-    assert "<strong>Astra:</strong> By &lt;label&gt;." in page.text
+    assert "By &lt;label&gt;." in page.text
 
     chosen = {f"label-{n}": label for n, label in enumerate(labels(retelling))}
     url = retelling.get_absolute_url()
@@ -261,7 +261,7 @@ def test_an_answer_of_the_wrong_shape_is_refused(client, retelling, codex, answe
     codex(answer | {"assessments": wanted})
     page = ask(client, retelling, **{"label-1": "partial"})
     assert "Astra could not check your retelling." in page.text
-    assert page.text.count(" checked") == 1  # the reader's own label is saved
+    assert page.text.count(" checked>") == 1  # the reader's own label is saved
     assert labels(retelling) == ["", "partial", "", ""]
     assert retelling.understanding is None
 

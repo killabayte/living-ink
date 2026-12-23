@@ -123,8 +123,10 @@ def test_score(client, lesson, counts, coverage, low, again, source):
     lesson.key_points = "\n".join(f"point {n}" for n in range(len(names)))
     lesson.save()
     submit(client, lesson)
-    page = text_of(label(client, Retelling.objects.get(), names))
-    assert f"{coverage}% recall coverage" in page
+    page = label(client, Retelling.objects.get(), names)
+    assert f'"{coverage}% recall coverage"' in page.text  # said by a screen reader
+    page = text_of(page)
+    assert f" {coverage}% " in page
     for name, count in zip(LABELS, counts, strict=True):
         assert f"{count} {name}" in page
     assert (LOW in page) == low
@@ -147,7 +149,7 @@ def test_labels_can_be_finished_and_corrected_later(client, lesson):
     retelling = Retelling.objects.get()
     page = label(client, retelling, ["recalled", "", "missing"])
     assert "Not finished." in page.text and "recall coverage" not in page.text
-    assert page.text.count(" checked") == 2
+    assert page.text.count(" checked>") == 2
     lesson_page = text_of(client.get(lesson.get_absolute_url()))
     assert "Not finished · Continue labelling" in lesson_page
 

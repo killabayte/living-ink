@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Remove the page · Living Ink{% endblock %}
 {% block content %}
-<h1>Remove this page?</h1>
-<p>From “{{ notepage.lesson.title }}”. This cannot be undone here.</p>
-<form method="post">
-  {% csrf_token %}
-  <button>Remove</button>
-</form>
-<p><a href="{{ notepage.lesson.get_absolute_url }}">Keep it</a></p>
-<img src="{{ notepage.get_absolute_url }}" alt="The page to remove">
+<section class="card">
+  <h1>Remove this page?</h1>
+  <p>From “{{ notepage.lesson.title }}”. This cannot be undone here.</p>
+  <img src="{{ notepage.get_absolute_url }}" alt="The page to remove">
+  <form class="actions" method="post">
+    {% csrf_token %}
+    <a class="button primary" href="{{ notepage.lesson.get_absolute_url }}">Keep it</a>
+    <button class="danger">Remove</button>
+  </form>
+</section>
 {% endblock %}

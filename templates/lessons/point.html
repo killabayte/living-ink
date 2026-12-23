@@ -1,0 +1,19 @@
+<li class="{{ row.label|default:'open' }}">
+  {% if row.label %}<p class="mark">{{ row.name }}</p>{% endif %}
+  <p id="point-{{ forloop.counter }}"><strong>{{ row.text }}</strong></p>
+  {% if row.reason %}<p class="reason">{{ row.reason }}</p>{% endif %}
+  {% if row.label %}
+  <details{% if row.choices.errors %} open{% endif %}>
+    <summary>{% if row.quote %}See quote or change label{% else %}Change label{% endif %}</summary>
+  {% endif %}
+  {% if row.quote %}<p><em>“{{ row.quote }}”</em></p>{% endif %}
+  <fieldset aria-labelledby="point-{{ forloop.counter }}">
+    <div class="choices">
+      {% for choice in row.choices %}
+      <label>{{ choice.tag }} {{ choice.choice_label }}</label>
+      {% endfor %}
+    </div>
+    {{ row.choices.errors }}
+  </fieldset>
+  {% if row.label %}</details>{% endif %}
+</li>
