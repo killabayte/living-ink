@@ -4,6 +4,8 @@ from django.conf import settings
 from django.db import models
 from django.urls import reverse
 
+from lessons.score import Score, score
+
 MIN_POINTS = 3
 MAX_POINTS = 12
 MAX_PAGES = 10
@@ -46,6 +48,10 @@ class Lesson(models.Model):
     def points(self) -> list[str]:
         return self.key_points.splitlines()
 
+    @property
+    def can_be_retold(self) -> bool:
+        return MIN_POINTS <= len(self.points) <= MAX_POINTS
+
 
 class NotePage(models.Model):
     """A photographed page of the reader's handwritten notes."""
@@ -62,3 +68,41 @@ class NotePage(models.Model):
 
     def get_absolute_url(self) -> str:
         return reverse("page", args=[self.pk])
+
+
+class Retelling(models.Model):
+    """What the reader remembered of a lesson, compared with its key points."""
+
+    class Label(models.TextChoices):
+        RECALLED = "recalled", "Recalled"
+        PARTIAL = "partial", "Partial"
+        MISSING = "missing", "Missing"
+        CONTRADICTED = "contradicted", "Contradicted"
+
+    lesson = models.ForeignKey(
+        Lesson, on_delete=models.CASCADE, related_name="retellings"
+    )
+    # Made from the form and the text, so that sending both again saves nothing new.
+    token = models.UUIDField(editable=False)
+    text = models.TextField()
+    submitted = models.DateTimeField(auto_now_add=True)
+    # The key points at that moment: [{"text": "...", "label": ""}, ...]
+    points = models.JSONField()
+
+    class Meta:
+        ordering = ["-submitted", "-pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["lesson", "token"], name="one_retelling_per_form_and_text"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"Retelling {self.pk}"
+
+    def get_absolute_url(self) -> str:
+        return reverse("retelling", args=[self.pk])
+
+    @property
+    def score(self) -> Score | None:
+        return score(self.points)

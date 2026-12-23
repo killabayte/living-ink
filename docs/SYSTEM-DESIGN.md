@@ -29,7 +29,7 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 
 | Area | Decision | Reconsider when |
 | --- | --- | --- |
-| Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos and displays them when opened. No JavaScript build. | A screen that readers need cannot work as a form |
+| Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos, displays them when opened, and keeps a retelling on the page until it is saved. No JavaScript build. | A screen that readers need cannot work as a form |
 | Accounts | Django's standard user model. The operator creates accounts by hand. No public sign-up. | Creating accounts by hand becomes a burden |
 | Database | SQLite in WAL mode on the server's volume, with short write transactions. | Measured lock contention, or a second Machine |
 | Hosting | Fly.io in Frankfurt with one always-on shared-cpu-1x Machine, 256 MB of memory, one Gunicorn worker with two threads, a 1 GB volume and a neutral `*.fly.dev` address. About US$2.70 per 30 days for the Machine and volume at the prices of 22 December 2026. | Measured memory use exceeds the budget below or readers need more uptime than one Machine gives |
@@ -62,14 +62,14 @@ We do not promise that writing by hand works better than typing. Repeated studie
 
 After writing the notes, the reader names three to twelve key points of the lesson in their own words, one per line. They are what a retelling is compared with. The reader can change them later. Each retelling keeps the points it was compared with.
 
-The result page says “This score measures recall of the key points you chose from your notes. It does not check whether your notes are correct or complete.”
+The result page says “This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right.”
 
 The application does not accept the text of a commercial chapter, a transcript or slides. A reader's own notes in their own words are enough for a book, a course and a video alike.
 
 ## Retelling
 
 1. The reader starts a retelling. The page shows the title of the lesson and an empty text field. The page and its HTML source contain no notes, key points or earlier retellings.
-2. The reader dictates with the device's own dictation or types, corrects misheard words and submits. The text is then frozen.
+2. The reader dictates with the device's own dictation or types up to 20,000 characters, corrects misheard words and submits. Living Ink receives no audio and stores no drafts. With JavaScript enabled, the writing page keeps the text until the server confirms the save. The submitted text and the key points saved with it are then frozen.
 3. The page shows the text beside the key points and the photographed notes. The reader gives each point one label.
 4. The page shows the score, the gaps and the advice.
 
@@ -100,7 +100,7 @@ Two scores of one lesson can be compared only when the key points were the same.
 | --- | --- |
 | `Lesson` | Owner, source kind (book, course or video), source title, title of the chapter or lesson, current key points |
 | `NotePage` | Lesson, processed image |
-| `Retelling` | Lesson, text, time submitted, a frozen copy of the key points, one label per point |
+| `Retelling` | Lesson, submission token, text, time submitted, a frozen copy of the key points, one editable label per point |
 
 There are no tables for books, courses, audio, schedules or scores. The score is computed from the labels.
 

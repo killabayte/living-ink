@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Retell · Living Ink{% endblock %}
+{% block content %}
+<h1>{{ lesson.title }}</h1>
+<p>Explain the lesson from memory. You can type or dictate.</p>
+<p>On a phone, tap the text box, then the microphone on your keyboard.<br>
+On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac.</p>
+<p><small>Your device or its dictation provider processes your speech. Living Ink receives only the text you submit.</small></p>
+<form id="retell" method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <p>Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved.</p>
+  <p id="saving" role="status"></p>
+  <button>Submit retelling</button>
+</form>
+<script>
+{
+  // Leave the page only when the server has confirmed the save, so that no text is lost.
+  const form = document.getElementById("retell");
+  const status = document.getElementById("saving");
+  const button = form.querySelector("button");
+  const text = form.elements.namedItem("text");
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const sent = text.value;
+    // Signing in again in another tab changes this token, so take the current one.
+    data.delete("csrfmiddlewaretoken");
+    const token = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] ?? "";
+    button.disabled = true;
+    status.textContent = "Saving…";
+    let message = "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again.";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", body: data, headers: {"Accept": "application/json", "X-CSRFToken": token},
+      });
+      const answer = await response.json();
+      message = answer.refused ?? message;
+      if (answer.saved && text.value !== sent) {
+        message = "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling.";
+      } else if (answer.saved) {
+        location.assign(answer.saved);
+        text.readOnly = true;
+        status.textContent = "Saved. Opening your retelling…";
+        window.addEventListener("pageshow", () => {
+          text.readOnly = false;
+          button.disabled = false;
+          status.textContent = "";
+        }, {once: true});
+        return;
+      }
+    } catch { /* The connection failed or a login page came back. */ }
+    status.textContent = message;
+    button.disabled = false;
+  });
+}
+</script>
+{% endblock %}

@@ -10,6 +10,13 @@ urlpatterns = [
     path(
         "lessons/<int:pk>/delete/", views.LessonDelete.as_view(), name="lesson-delete"
     ),
+    path("lessons/<int:pk>/retell/", views.retell, name="retell"),
+    path("retellings/<int:pk>/", views.retelling, name="retelling"),
+    path(
+        "retellings/<int:pk>/delete/",
+        views.RetellingDelete.as_view(),
+        name="retelling-delete",
+    ),
     path("pages/<int:pk>/", views.page_image, name="page"),
     path("pages/<int:pk>/delete/", views.PageDelete.as_view(), name="page-delete"),
 ]
