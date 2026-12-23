@@ -13,7 +13,7 @@ from django.views.generic import (
     UpdateView,
 )
 
-from lessons import astra
+from lessons import ai
 from lessons.forms import (
     Changed,
     EditLessonForm,
@@ -46,20 +46,21 @@ class LessonDetail(OwnLessons, DetailView):
         pages = self.object.pages.defer("image")
         retellings = list(self.object.retellings.defer("text"))
         for newer, older in pairwise(retellings):
-            newer.has_other_points = point_texts(newer) != point_texts(older)
+            both = newer.points and older.points
+            newer.has_other_points = both and point_texts(newer) != point_texts(older)
         context = {
             "pages": pages,
             "full": len(pages) >= MAX_PAGES,
             "form": PageForm(),
             "retellings": retellings,
-            "can_ask": settings.CODEX and pages,
+            "can_ask": settings.AI and pages,
         }
         return super().get_context_data(**context | kwargs)
 
     def post(self, request, *args, **kwargs):
-        """Add a photographed page, or let Astra read all of them."""
+        """Add a photographed page, or let the AI read all of them."""
         self.object = self.get_object()
-        if "astra" in request.POST:
+        if "ai" in request.POST:
             return self.read_notes()
         form = PageForm(request.POST, request.FILES)
         if form.is_valid() and form.add_to(self.object):
@@ -67,21 +68,21 @@ class LessonDetail(OwnLessons, DetailView):
         return self.render_to_response(self.get_context_data(form=form))
 
     def read_notes(self):
-        """Show the edit page with Astra's key points in it. Nothing is saved."""
+        """Show the edit page with the AI's key points in it. Nothing is saved."""
         lesson = self.object
         photos = [bytes(page.image) for page in lesson.pages.all()]
-        if not settings.CODEX or not photos:
+        if not settings.AI or not photos:
             return redirect(lesson)
         try:
-            additions, doubts = astra.read_notes(lesson.points, photos)
-        except astra.AstraError as error:
-            context = self.get_context_data(astra_error=error)
+            additions, doubts = ai.read_notes(lesson.points, photos)
+        except ai.AIError as error:
+            context = self.get_context_data(ai_error=error)
             return self.render_to_response(context)
         draft = {"key_points": "\n".join(lesson.points + additions)}
         context = {
             "lesson": lesson,
             "form": EditLessonForm(instance=lesson, initial=draft),
-            "from_astra": True,
+            "from_ai": True,
             "additions": additions,
             "doubts": doubts,
         }
@@ -174,23 +175,25 @@ def retell(request, pk):
 
 def retelling(request, pk):
     """Label the key points and read the result."""
-    retelling = get_object_or_404(
-        Retelling.objects.select_related("lesson"), pk=pk, lesson__owner=request.user
+    found = Retelling.objects.select_related("lesson").filter(
+        lesson__owner=request.user
     )
+    retelling = get_object_or_404(found, pk=pk)
     form = LabelForm(retelling, request.POST if request.method == "POST" else None)
-    astra_error = None
+    ai_error = None
     if form.is_valid():
         form.save()
         try:
-            if settings.CODEX and "astra" in request.POST and not retelling.is_checked:
-                astra.check_retelling(retelling)
+            if settings.AI and "ai" in request.POST and not retelling.is_checked:
+                ai.check_retelling(retelling)
             return redirect(retelling)
-        except astra.AstraError as error:
-            astra_error = error
+        except ai.AIError as error:
+            ai_error = error
+            retelling = get_object_or_404(found, pk=pk)
             form = LabelForm(retelling)  # with the labels that were just saved
     context = {
-        "can_ask": settings.CODEX and not retelling.is_checked,
-        "astra_error": astra_error,
+        "can_ask": settings.AI and not retelling.is_checked,
+        "ai_error": ai_error,
         "retelling": retelling,
         "reward": reward(retelling) if retelling.score else None,
         "lesson": retelling.lesson,

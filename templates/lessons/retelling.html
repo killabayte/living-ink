@@ -6,7 +6,7 @@
 <a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>
 <h1 class="retelling-title"><span>{% translate "Retelling" %}</span> <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }}</time></h1>
 {% if reward.is_new_level %}</div>{% endif %}
-{% if astra_error %}<p class="errorlist" role="alert">{{ astra_error }}</p>{% endif %}
+{% if ai_error %}<p class="errorlist" role="alert">{{ ai_error }}</p>{% endif %}
 
 {% with score=retelling.score view=retelling.current_understanding rows=form.rows %}
 {% if score %}
@@ -64,12 +64,12 @@
     {% endif %}
     {% if score.tenths > 7 %}
     {% if score.contradicted or retelling.understanding.corrections %}
-    <p class="hint">{% translate "With a contradiction or a correction from Astra, the limit for this retelling is seven drops." %}</p>
+    <p class="hint">{% translate "With a contradiction or a correction from the AI, the limit for this retelling is seven drops." %}</p>
     {% endif %}
     {% endif %}
   </div>
   {% endif %}
-  <p class="hint">{% translate "This score covers your own saved key points. It doesn’t measure recall of the whole chapter or check whether your notes are right." %}</p>
+  <p class="hint">{% translate "The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct." %}</p>
   <p class="next">
     <svg width="36" height="44" viewBox="0 0 36 44" fill="currentColor" aria-hidden="true">
       <path d="M5 41Q9 23 25 10M13 25 8 16M10 31 25 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -83,7 +83,7 @@
       {% elif score.is_low %}
       {% translate "Go through the whole lesson again, then retell it." %}
       {% elif score.contradicted %}
-      {% translate "Check the source where your notes and retelling disagree." %}
+      {% translate "Check the source where the key points and your retelling disagree." %}
       {% else %}
       {% translate "Review the points you missed or only partly recalled, then try again." %}
       {% endif %}
@@ -101,28 +101,42 @@
   {{ form.seen }}
   {{ form.seen.errors }}
   {{ form.non_field_errors }}
-  {# Keep an implicit Enter submission local when the Astra button comes first. #}
+  {# Keep an implicit Enter submission local when the the AI button comes first. #}
   {% if can_ask %}<button type="submit" hidden>{% translate "Save labels" %}</button>{% endif %}
+  {% if not ai and not retelling.points %}<p class="hint">{% translate "Your retelling is saved. Reopen it when AI is available to check it." %}</p>{% endif %}
   {% if can_ask or view.knowledge == "not" %}
   {% if can_ask and view and view.knowledge != "not" %}
   <details class="fold">
-    <summary>{% translate "Ask Astra again" %}</summary>
+    <summary>{% translate "Ask the AI again" %}</summary>
   {% else %}
   <section class="card">
     {% if view.knowledge == "not" %}
-    <h2>{% translate "Help Astra identify the source" %}</h2>
-    <p>{% translate "Astra doesn’t know this part well enough to judge your understanding." %}</p>
-    <p>{% translate "Include the author’s name and the exact title in the lesson. Specify the chapters or section you studied, then try again." %}</p>
-    <a class="button primary" href="{% url 'lesson-edit' lesson.pk %}#id_source">{% translate "Edit the lesson" %}</a>
+    <h2>{% translate "Help the AI identify the source" %}</h2>
+    {% if not lesson.link %}
+    <p>{% translate "The AI doesn’t know this part well enough to judge your understanding." %}</p>
+    <p>{% translate "If it’s on YouTube, add the video link. Otherwise, check the author, exact title and chapter or lesson. Save your changes, then reopen this retelling and try again." %}</p>
+    {% elif view.no_subtitles %}
+    <p>{% translate "Living Ink couldn’t get subtitles from YouTube." %} {% translate "The AI doesn’t know this part well enough to judge your understanding." %}</p>
+    <p>{% translate "Check the link, channel name and video title, or try again later." %}</p>
+    {% else %}
+    <p>{% translate "The subtitles don’t give the AI enough information to judge your understanding. Check that the link opens the right video." %}</p>
+    {% endif %}
+    {% if not retelling.points and not lesson.points %}<p>{% translate "You can also add photos of your notes to the lesson and let the AI read them." %}</p>{% endif %}
+    <a class="button primary" href="{% url 'lesson-edit' lesson.pk %}#id_link">{% translate "Edit the lesson" %}</a>
     {% elif score %}
     <h2>{% translate "How well did you understand the author?" %}</h2>
     {% else %}
-    <h2>{% translate "Let Astra check your retelling" %}</h2>
+    <h2>{% translate "Let the AI check your retelling" %}</h2>
     {% endif %}
   {% endif %}
     {% if can_ask %}
-    <p>{% translate "Astra checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen." %}</p>
-    {% include "lessons/ask_astra.html" with action=_("Check with Astra") waiting=_("Astra is checking…") disclosure=_("Sends the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points to OpenAI through your Codex account.") also=_("Astra receives each point’s number and a list of the numbers that still need a label.") secondary=view %}
+    {% if not retelling.points and not lesson.points %}
+    {% if view.knowledge != "not" %}<p>{% translate "The AI first writes and saves key points without seeing your retelling. Then it checks your retelling against them and assesses your understanding of the author. It can make mistakes." %}</p>{% endif %}
+    {% include "lessons/ask_ai.html" with action=_("Check with AI") waiting=_("The AI is checking…") disclosure=_("Sends the source type, the author’s name, the source title, the chapter or lesson title and your full retelling.") secondary=view video_link=lesson.link %}
+    {% else %}
+    <p>{% translate "The AI checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen." %}</p>
+    {% include "lessons/ask_ai.html" with action=_("Check with AI") waiting=_("The AI is checking…") disclosure=_("Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points.") also=_("The AI receives each point’s number and a list of the numbers that still need a label.") secondary=view video_link=lesson.link %}
+    {% endif %}
     {% endif %}
   {% if can_ask and view and view.knowledge != "not" %}</details>{% else %}</section>{% endif %}
   {% endif %}
@@ -133,6 +147,7 @@
     <div class="text">{{ retelling.text|linebreaks }}</div>
   </details>
   {% endif %}
+  {% if retelling.points %}
   {% if not score and can_ask and not view %}
   <details class="fold"{% if form.errors %} open{% endif %}>
     <summary>{% translate "Or compare by hand" %}</summary>
@@ -202,6 +217,7 @@
     <button{% if not can_ask and not view or view and view.knowledge != "not" %} class="primary"{% endif %}>{% translate "Save labels" %}</button>
   </div>
   {% if not score and can_ask and not view %}</details>{% endif %}
+  {% endif %}
 </form>
 <script>
 {

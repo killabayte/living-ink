@@ -2,7 +2,7 @@
 <li class="{{ row.label|default:'open' }}">
   {% if row.label %}<p class="mark">{{ row.name }}</p>{% endif %}
   <p id="point-{{ forloop.counter }}"><strong>{{ row.text }}</strong></p>
-  {% if row.reason %}<p class="reason">{% if row.label %}{{ row.reason }}{% else %}{% translate "Astra’s evidence could not be verified. Choose a label." %}{% endif %}</p>{% endif %}
+  {% if row.reason %}<p class="reason">{% if row.label %}{{ row.reason }}{% else %}{% translate "The AI’s evidence could not be verified. Choose a label." %}{% endif %}</p>{% endif %}
   {% if row.label %}
   <details{% if row.choices.errors %} open{% endif %}>
     <summary>{% if row.quote %}{% translate "See quote or change label" %}{% else %}{% translate "Change label" %}{% endif %}</summary>

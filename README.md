@@ -1,10 +1,10 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons with photographed notes and key points, and compares a retelling with them. On the owner's Mac, Astra can read the notes, check the retelling and judge how well the author was understood.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. On the owner's Mac, an AI model writes the key points, checks the retelling and judges how well the author was understood.
 
 **Write it down, retell it, see what you missed.**
 
-Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader makes notes by hand, photographs them, and names the key points. Then they retell the chapter or lesson from memory, by voice or by typing, and see which points came back, which are missing and which conflict with their notes. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
+Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader names a chapter or pastes a link to a video, and can photograph handwritten notes. Then they retell it from memory, by voice or by typing, and see which key points came back, which are missing and which they got wrong. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
 
 *A line to test with readers* — “Turn what you read into who you become.”
 
@@ -43,7 +43,9 @@ The first start asks for a name and a password and prints the address. `Ctrl+C` 
 
 **On your phone.** `./start phone` also opens the application to the Wi-Fi the Mac is in, prints the address for the phone, and keeps the Mac awake while it runs. Closing the lid can still put it to sleep. The connection is not encrypted, so use this only in your trusted home Wi-Fi and stop it before you change networks. Use a password that you use nowhere else and a private browser tab, and sign out when you are done.
 
-**Astra.** If the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) is installed, two buttons are available on the owner's Mac. Sign in with `codex login` before using them. "Read my notes with Astra" suggests key points from the photos and points out statements that look wrong. "Check with Astra" labels a retelling. Astra gives a short reason for each label and quotes the retelling unless the point is missing. You can change every label. The same press also asks how well you understood the author. If Astra knows the source well enough, it gives a judgement and may suggest up to three things to reconsider. That part comes from Astra's memory of the source, can be wrong and does not change the score, so name the author and the chapters exactly. Asking Astra to read notes sends the photos and saved key points to OpenAI. Asking it to check a retelling sends the retelling, its key points and the details entered for the author, source title and chapter or lesson. Both use your Codex allowance.
+**AI.** Sign in to the [`claude` command](https://code.claude.com/docs/en/setup), and Opus 5.6 checks your retellings through your Claude subscription. Paste a YouTube link or name a book and its chapters, retell it, and press "Check with AI". For the first retelling of a lesson the AI also writes the key points. It uses the subtitles of the video. Without them it relies on its memory, so name the author and the chapters exactly. It labels each point, explains the label, and suggests up to three things to reconsider. It can be wrong. You can change every label. "Read my notes with AI" takes key points from photos of your notes and points out statements that look wrong. The page says what is sent and to which company. Without the command there are no AI buttons, and you type the key points yourself.
+
+To try another model, name it at the start: `LIVING_INK_MODEL=sonnet ./start`. The others are `astra`, `terra` and `luna`, which use the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) and your Codex allowance.
 
 **Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
 

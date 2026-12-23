@@ -1,0 +1,32 @@
+{% load i18n %}
+<button id="ai" name="ai" value="1"{% if not secondary %} class="primary"{% endif %}>{{ action }}</button>
+<p id="ai-status" role="status"></p>
+<button id="ai-stop" type="button" hidden>{% translate "Stop waiting" %}</button>
+<p class="hint">
+  {{ disclosure }}{% if also %} {{ also }}{% endif %}
+  {% if video_link %}{% translate "Living Ink requests subtitles from YouTube and sends them too if available." %}{% endif %}
+  {% blocktranslate with company=ai.company account=ai.account model=ai.name %}{{ company }} gets it through your {{ account }} account, and {{ model }} answers.{% endblocktranslate %}
+</p>
+<script>
+{
+  const button = document.getElementById("ai");
+  const status = document.getElementById(button.id + "-status");
+  const stop = document.getElementById(button.id + "-stop");
+  function wait(waiting) {
+    status.textContent = waiting ? "{{ waiting|escapejs }}" : "";
+    stop.hidden = !waiting;
+    for (const element of button.form.elements) {
+      element.disabled = waiting && element !== stop;
+    }
+  }
+  button.form.addEventListener("submit", event => {
+    if (event.submitter !== button) return;
+    // The browser leaves out what is disabled, so do it after the form was sent.
+    // A label chosen from now on would be lost.
+    setTimeout(wait, 0, true);
+  });
+  // The page stays as it is. An answer that still comes never replaces a label.
+  stop.addEventListener("click", () => { window.stop(); wait(false); });
+  window.addEventListener("pageshow", () => wait(false));
+}
+</script>
