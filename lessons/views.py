@@ -17,6 +17,7 @@ from django.views.generic import (
 
 from lessons import ai
 from lessons.cleanup import Choice, source_key
+from lessons.experience import AWARDS, reward
 from lessons.forms import (
     Changed,
     EditLessonForm,
@@ -25,7 +26,6 @@ from lessons.forms import (
     PageForm,
     RetellingForm,
 )
-from lessons.ink import AWARDS, reward
 from lessons.library import library
 from lessons.models import MAX_PAGES, Lesson, NotePage, Retelling
 
@@ -46,8 +46,8 @@ class Home(TemplateView):
         shelf = library(self.request.user)
         context = {
             "library": shelf,
-            "reward": shelf.ink,
-            "hidden_awards": [a for a in AWARDS if a not in shelf.ink.awards],
+            "reward": shelf.experience,
+            "hidden_awards": [a for a in AWARDS if a not in shelf.experience.awards],
         }
         return super().get_context_data(**context | kwargs)
 

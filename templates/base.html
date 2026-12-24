@@ -293,7 +293,7 @@
       transform: rotate(-45deg); background: var(--card); box-shadow: 0 0 0 1px var(--card);
     }
     {% endif %}
-    {% if library.ink.awards or reward.awards %}
+    {% if library.experience.awards or reward.awards %}
     .honours {
       --rim: light-dark(#e7d8b8, #594931);
       border: 1px solid var(--rim); border-radius: .875rem; background: var(--wash);
@@ -353,13 +353,14 @@
     }
     .reward h2 { margin: .125rem 0 .25rem; font: bold 1.75rem/1.14 Georgia, "Times New Roman", serif; letter-spacing: -.025em; text-wrap: balance; }
     .balance, .remaining, .breakdown p { display: flex; align-items: center; gap: .375rem; }
-    .balance { flex-wrap: wrap; color: var(--soft); font-size: 1rem; }
-    .drops {
+    .balance { flex-wrap: wrap; column-gap: .75rem; color: var(--soft); font-size: 1rem; }
+    .xp {
       display: inline-flex; align-items: center; gap: .25rem; color: var(--accent); white-space: nowrap;
       font-weight: 700; font-variant-numeric: tabular-nums;
     }
-    .balance .drops ~ .drops { color: inherit; font-weight: inherit; }
-    .balance .drops svg { order: -1; }
+    .total { white-space: nowrap; }
+    .total .xp { color: inherit; font-weight: inherit; }
+    .balance .xp svg { order: -1; }
     .rank {
       grid-template-columns: min(36%, 10rem) minmax(0, 1fr); gap: .625rem; padding: .875rem 1rem .875rem .25rem;
       border: 1px solid light-dark(#cfdfdc, #344b50); border-radius: .875rem; background: light-dark(#edf3f1, #1d2c30);
@@ -372,7 +373,6 @@
     {% if library %}
     .rank > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     .rank .balance { grid-area: 1 / 2; font-size: .9375rem; }
-    .rank .balance > [aria-hidden] { display: none; }
     .rank :is(h2, .progress, .remaining) { grid-column: 1 / -1; }
     {% endif %}
     @media (min-width: 40rem) {

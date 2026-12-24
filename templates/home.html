@@ -55,11 +55,11 @@
 </details>
 {% include "lessons/reward.html" %}
 {% include "lessons/goal.html" with goal=library.goal %}
-{% if library.ink.awards %}
+{% if library.experience.awards %}
 <section class="honours">
   <h2>{% translate "Awards" %}</h2>
   {% include "lessons/medals.svg" %}
-  {% for award in library.ink.awards %}{% include "lessons/award.html" %}{% endfor %}
+  {% for award in library.experience.awards %}{% include "lessons/award.html" %}{% endfor %}
 </section>
 {% endif %}
 {% if hidden_awards %}

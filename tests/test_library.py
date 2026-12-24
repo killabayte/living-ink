@@ -220,7 +220,7 @@ def test_home_shows_the_goal(client, tell, settings, labels, day, words):
     assert words in page and "A &lt;b&gt;book&lt;/b&gt;" in page
     assert f'href="/sources/{lesson.pk}/"' in page and "1 book" in page
     assert "Mastered" in page and "Awards to earn" in page
-    assert ("First drop" in page.split("Awards to earn")[0]) == (labels != "")
+    assert ("First step" in page.split("Awards to earn")[0]) == (labels != "")
 
 
 def test_the_page_of_a_source(client, add, tell):
@@ -262,7 +262,7 @@ def test_the_result_page_shows_new_awards_and_thanks_for_practice(client, tell):
     first, again = tell("rrr"), tell("rmm", day=1)
     page = client.get(first.get_absolute_url()).text
     assert (
-        "First drop" in page and "No gaps" in page and "Retelling complete!" not in page
+        "First step" in page and "No gaps" in page and "Retelling complete!" not in page
     )
     page = client.get(again.get_absolute_url()).text
-    assert "Retelling complete!" in page and "First drop" not in page
+    assert "Retelling complete!" in page and "First step" not in page

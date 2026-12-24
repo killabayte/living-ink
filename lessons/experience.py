@@ -1,4 +1,4 @@
-"""Drops of ink: what the reader earns by remembering. Nothing of it is stored."""
+"""Experience: what the reader earns by remembering. Nothing of it is stored."""
 
 from dataclasses import dataclass, field
 
@@ -6,10 +6,10 @@ from django.utils.translation import gettext_lazy as _
 
 from lessons.models import Lesson, Retelling
 
-MASTERED = 8  # drops of one retelling, out of 10
+MASTERED = 8  # experience of one retelling, out of 10
 WITH_MISTAKES = 7  # the most for a retelling that contradicts the source or the notes
 STARTED = 5  # what a retelling needs so that a pause after it can count
-PAUSES = ((30, 5), (7, 3))  # full days and drops
+PAUSES = ((30, 5), (7, 3))  # full days and experience
 
 
 @dataclass(frozen=True)
@@ -17,7 +17,7 @@ class Level:
     number: int
     key: str
     name: str
-    drops: int
+    start: int
 
 
 LEVELS = [
@@ -38,9 +38,13 @@ class Award:
 
 
 AWARDS = [
-    Award("drop", _("First drop"), _("Earn a drop of ink")),
-    Award("whole", _("No gaps"), _("Earn 10 drops for one result")),
-    Award("leap", _("Leap"), _("Beat your best result for a chapter by 3 drops")),
+    Award("start", _("First step"), _("Earn experience for a retelling")),
+    Award(
+        "whole", _("No gaps"), _("Earn 10 XP for a single retelling, excluding bonuses")
+    ),
+    Award(
+        "leap", _("Leap"), _("Beat your personal best for a chapter by at least 3 XP")
+    ),
     Award("week", _("A week later"), _("Remember a chapter after 7 days")),
     Award("month", _("Long memory"), _("Remember a chapter after 30 days")),
     Award("triptych", _("Triptych"), _("Master three chapters of one source")),
@@ -66,7 +70,7 @@ class Chapter:
 
 
 class Standing:
-    """The level that a number of drops gives."""
+    """The level that an amount of experience gives."""
 
     total: int
 
@@ -80,15 +84,15 @@ class Standing:
 
     @property
     def missing(self) -> int:
-        return self.next.drops - self.total if self.next else 0
+        return self.next.start - self.total if self.next else 0
 
     @property
     def progress(self) -> int:
         """Percent of the way from this level to the next one."""
         if not self.next:
             return 100
-        way = self.next.drops - self.level.drops
-        return 100 * (self.total - self.level.drops) // way
+        way = self.next.start - self.level.start
+        return 100 * (self.total - self.level.start) // way
 
 
 @dataclass(frozen=True)
@@ -113,21 +117,21 @@ class Reward(Standing):
 
 
 def level(total: int) -> Level:
-    return [level for level in LEVELS if level.drops <= total][-1]
+    return [level for level in LEVELS if level.start <= total][-1]
 
 
-def drops(retelling: Retelling) -> int:
+def worth(retelling: Retelling) -> int:
     """One for each full 10% of a finished retelling."""
     corrected = (retelling.understanding or {}).get("corrections")
     most = WITH_MISTAKES if retelling.score.contradicted or corrected else 10
     return min(retelling.score.tenths, most)
 
 
-def pause_drops(days: int, before: int, now: int) -> int:
+def pause_worth(days: int, before: int, now: int) -> int:
     """For a chapter that is still remembered after a week or a month."""
     if before < STARTED or now < MASTERED:
         return 0
-    return next((drops for least, drops in PAUSES if days >= least), 0)
+    return next((bonus for least, bonus in PAUSES if days >= least), 0)
 
 
 def same(name: str) -> str:
@@ -143,7 +147,7 @@ def same_chapter(lesson: Lesson) -> tuple:
     return *same_source(lesson), same(lesson.title)
 
 
-class Ink(Standing):
+class Experience(Standing):
     """All that a reader has earned, one finished retelling after another."""
 
     def __init__(self):
@@ -156,10 +160,10 @@ class Ink(Standing):
 
     def add(self, one: Retelling) -> Reward:
         chapter, points = self.chapter(one.lesson), one.point_texts
-        now, coverage, days, pause = drops(one), one.score.coverage, None, 0
+        now, coverage, days, pause = worth(one), one.score.coverage, None, 0
         if chapter.last:
             days = (one.submitted - chapter.last.submitted).days
-            pause = pause_drops(days, drops(chapter.last), now)
+            pause = pause_worth(days, worth(chapter.last), now)
         before = chapter.best.get(points)
         better = before is not None and coverage > before
         added, bonus = max(now - chapter.result, 0), max(pause - chapter.pause, 0)
@@ -169,7 +173,7 @@ class Ink(Standing):
         chapter.last = one
         chapter.best[points] = max(coverage, before or 0)
         earned = {
-            "drop": self.total > 0,
+            "start": self.total > 0,
             "whole": now == 10,
             "leap": bool(before) and added >= 3,
             "week": pause > 0,
@@ -196,8 +200,8 @@ def reward(retelling: Retelling) -> Reward:
     history = history.select_related("lesson").defer("text", "lesson__key_points")
     earlier = history.filter(submitted__lte=retelling.submitted)
     earlier = earlier.exclude(submitted=retelling.submitted, pk__gte=retelling.pk)
-    ink = Ink()
+    experience = Experience()
     for one in earlier.order_by("submitted", "pk").iterator():
         if one.score:
-            ink.add(one)
-    return ink.add(retelling)
+            experience.add(one)
+    return experience.add(retelling)
