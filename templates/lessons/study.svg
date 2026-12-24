@@ -1,0 +1,168 @@
+{% with keys=reward.keys %}
+<svg width="0" height="0" aria-hidden="true" class="engravings" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="study-skin" x1=".2" y1=".15" x2=".79" y2=".85"><stop stop-color="#ffcf88"/><stop offset=".55" stop-color="#f4ad70"/><stop offset="1" stop-color="#d9794e"/></linearGradient>
+<g id="study-halo">
+ <circle cx="298" cy="197" r="167" fill="url(#study-sun)"/>
+ <circle cx="298" cy="197" r="167" fill="url(#study-dots)" opacity=".28"/>
+ <circle cx="298" cy="197" r="177" fill="none" stroke="#c28c42" stroke-linecap="round" stroke-width="2.7" stroke-dasharray=".1 8"/>
+ <path fill="#fff3cd" d="M141 157q17-13 29-8 9-15 18-3l29 2 7 9Zm216-40 40-6q10-16 24-2l18 1 6 7Zm13 66 44-5 32 2 13 3Zm-239 20 33-4 35 4Z"/>
+</g>
+<g id="study-torso">
+ <path fill="#0b3443" d="M158 346q-7-59 31-87l52-31 86-6 69 29q40 23 36 95Z"/>
+ <path fill="url(#study-page)" d="M149 350q3-75 34-89l43-19 19-17 84-10 24 11 44 26q23 10 38 59l7 39Z"/>
+ <path fill="#d0a268" d="M161 290q13-20 27-21l17 1-8 49q-8-24-36-29m210-4 9-29q25 12 35 29l-18-11 8 15-15-6-4 25Z"/>
+ <path fill="url(#study-sea)" d="m187 258 53-32 44 86 55-95 53 33q-23 27-8 91H197q15-52-10-83Z"/>
+ <path fill="#0c3d4d" d="m330 231 13-7-53 110 45-67-18 65 61-6 8 19H206l3-36 37 17-11-46 39 48-39-95 8-2 42 79Z"/>
+ <path fill="none" stroke="#93bcb0" stroke-width="3" d="M192 256q21 19 14 67m181-75q-23 28-12 77M231 234l53 88 64-98"/>
+ <path fill="none" stroke="#f8cc77" stroke-width="2" d="M196 253q21 19 15 62m172-70q-24 34-13 76M235 231l49 85 60-96"/>
+ <path fill="url(#study-grain)" d="m187 258 53-32 44 86 55-95 53 33q-23 27-8 91H197q15-52-10-83Z" opacity=".39"/>
+ <path fill="url(#study-twill)" d="m218 272 19 31-14 30-10-14 8-20Zm135-28 15 32-19 32-14-29Z"/>
+ <path fill="#ad5035" d="m249 187 14 48 20 23 48-36-4-55Z"/>
+ <path fill="url(#study-skin)" d="m266 222 19 28q29-10 43-34l-3-30q-18 30-59 36Z"/>
+ <path fill="#c99557" d="m238 229 20 52 24-27 21 29 44-55-20-15-44 34-34-25Z"/>
+ <path fill="#fff7d9" d="m240 225 17 47 23-22-29-33Zm44 26 21 22 38-47-14-14Z"/>
+ <path stroke="#d7a665" fill="none" stroke-width="1.6" d="m245 227 13 39 15-14m17 1 15 14 32-40m-54 39v29"/>
+ <circle cx="277" cy="279" r="3" fill="#9e653c"/>
+</g>
+<g id="study-head">
+ <path fill="#102d3a" d="M219 154q-17-10-18-31l-2-34 46-37 84 1 40 56-3 51q1 23-15 31l4-11q-5 16-21 22l1-17-18 21-70-9Z"/>
+ <path fill="url(#study-skin)" d="M220 118q0-50 63-53 58-4 66 56l-4 32q-6 38-29 53-17 14-47 15-25-2-37-26-11-20-11-38Z"/>
+ <path fill="#bd5c3c" opacity=".64" d="M223 139q4-18 9-24 33 4 57-18 5 15 29 22l17 31 3 8q-8 35-45 55l-14 7q41-3 60-36l13-55-24-48-100-2Z"/>
+ <path fill="url(#study-skin)" d="M334 150q8-22 23-15 14 9 1 29-10 14-25 8Z"/>
+ <path d="M341 155q9-19 16-10m-9 3q8 11-5 16" stroke="#aa5037" stroke-width="3" fill="none"/>
+ <path fill="#102d3a" d="M216 146q-13-9-14-32-18-10-7-32 0 11 8 10-13-20 11-34 18-6 28-16 17-18 45-11 16 6 27-9 2 10-8 18 22-12 37 6l12 15q18-1 20 18 18 8 5 32 6-1 9-8-1 21-23 28l-8 5q-10-9-17 13l-9 3q2-28-14-39-17-7-23-25-24 20-60 17-14 6-14 29l-1 13Z"/>
+ <path fill="#1e4651" d="M200 86q4-21 29-26 13-6 25-16 21-15 45-2l9-5q-9 16-34 17-17 2-27 15 16-12 32-9l23-1q-23 5-38 17-17 13-39 9l8-5q-19 4-23 16Z"/>
+ <path fill="#295662" d="M304 61q10-24 31-12 12 14 19 16 11 3 12 16l-12-5q9 8 9 21-14-27-31-27l9 8q-18-9-37-17Z"/>
+ <path fill="#153c4b" d="M307 73q21 3 32 24l12 19-2-15 8 13-12 16q-3-14-15-19-16-14-23-38Z"/>
+ <path fill="#102d3a" d="M286 77q-15 45-64 29-17-5-16-23 10 17 42 10Zm27 6q-21 25-59 32 26 2 47-11Z"/>
+ <g fill="none" stroke-linecap="round">
+ <path stroke="#467377" stroke-width="3" d="M217 76q11-11 25-13t21-13q11-8 22-6m-48 28q-8 7-13 7m95-27q12-3 18 7m7 4 8 4"/>
+ <path stroke="#5d8581" stroke-width="1.7" d="M205 78q6-11 19-14m22 13q6-3 14-10m96 6q10 5 12 14"/>
+ <path stroke="#10313c" stroke-width="4" d="M276 35q-8-14-22-4m-20 20q-22-6-24 12m152 23q25-14 29 5"/>
+ <path stroke="#f2bc6e" stroke-width="2" d="M200 94q-6-12-2-16m17-12 13-6m14-8q10-16 30-17m100 81 6-5"/>
+ </g>
+ <path fill="#172f36" d="M223 134q7-17 26-11 5 5-2 6-12-2-24 5Zm52-10q14-14 37 1-15-4-31 4-8 2-6-5Z"/>
+ <g fill="#bf563c" opacity=".52">
+ <ellipse cx="237" cy="166" rx="13" ry="8"/><ellipse cx="302" cy="167" rx="18" ry="10"/>
+ </g>
+ <path fill="#ffe5ae" d="M230 147q8-8 20 0-5 10-20 0m47 2q14-11 24-2-12 12-24 2Z"/>
+ <g fill="#122d35"><ellipse cx="240" cy="148" rx="5.6" ry="6.8"/><ellipse cx="286" cy="149" rx="6.1" ry="7.2"/></g>
+ <path d="M229 147q9-9 20-1m28 2q12-9 25-1" fill="none" stroke="#1b2e33" stroke-width="3.3" stroke-linecap="round"/>
+ <path fill="#fffce1" d="M239 146a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 1 1 3.4 0m46 1a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 1 1 3.4 0"/>
+ <path fill="#df7850" d="M264 142q-2 12-13 25 3 8 15 8l5-3Z"/>
+ <path fill="none" stroke="#9e472c" stroke-linecap="round" stroke-width="2.7" d="m260 156-8 12q2 5 12 5"/>
+ <path fill="#763729" d="M252 186q19 5 36-7-6 12-19 13-9 1-17-6Z"/>
+ <path d="M284 178q4-1 7 3m-29 16q6 2 11-1" stroke="#b65a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M229 164h.1m5 4h.1m7-3h.1m55 2h.1m6-4h.1m4 6h.1m6-5h.1" stroke="#a94c37" stroke-width="2.5" stroke-linecap="round"/>
+<path fill="url(#study-grain)" d="M223 117q51-5 72-20 23 19 36 49l16 21q-32 58-78 54-41-6-48-63Z" opacity=".14"/>
+ <path fill="url(#study-grain)" d="M210 114q-22-47 41-71l41-7q33 5 61 29 22 17 21 55l-33 10-42-49Z" opacity=".18"/>
+ <path fill="#749590" d="M323 93q21 13 20 33l-5 9q1-21-15-42Z"/>
+ <path d="M321 100q10 10 12 23m5-15 6 12" stroke="#e0ca94" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ <path d="M302 37q21-12 36 6m5 7 11 13m19 17q12 11 5 27" stroke="#e8bd73" stroke-width="1.65" fill="none" stroke-linecap="round"/>
+ <path d="m248 157-8 2m48-1 6-1m16-9 5-2" stroke="#a65a3b" fill="none" stroke-width="1.5" opacity=".7"/>
+</g>
+<linearGradient id="study-oak" x2=".18" y2="1"><stop stop-color="#ab5f36"/><stop offset=".19" stop-color="#d89651"/><stop offset=".72" stop-color="#f2bc71"/><stop offset="1" stop-color="#c27742"/></linearGradient>
+<g id="study-desk">
+ <ellipse cx="303" cy="405" rx="268" ry="15" fill="#153946" opacity=".18"/>
+ <path fill="#622f28" d="M25 378h550v15q-6 7-20 8l-11 9H55l-12-9q-13-1-18-8Z"/>
+ <path fill="#a55332" d="M25 380h550v11q-5 5-15 5H40q-15-2-15-6Z"/>
+ <path fill="url(#study-oak)" d="m55 322 486 1q14 0 17 10l17 46q3 10-13 10H38q-17 0-13-12l16-43q3-12 14-12Z"/>
+ <path fill="none" stroke="#743622" stroke-width="1.6" opacity=".54" d="M131 329h209m-291 9h138m147 3h83M49 361h110m291 11h114M40 378h64m31 0h91m233 4h26m4 0h52M76 382h68"/>
+ <path fill="none" stroke="#ffd98c" stroke-width="2.3" d="M30 385q5 3 19 3h500q19 1 23-5M55 400h488"/>
+ <path fill="url(#study-grain)" opacity=".37" d="M55 324h487l21 30 9 35H29l6-33Z"/>
+ <path fill="#873e28" d="M75 328h438l-48 21-119 19-195-12-80-17Z" opacity=".43"/>
+ <ellipse cx="299" cy="380" rx="134" ry="10" fill="#6a3128" opacity=".53"/>
+ <path fill="#fff1cd" d="m213 341 139-2 36 36-180 4Z"/>
+</g>
+<g id="study-sleeves">
+ <path fill="url(#study-page)" d="M177 271q-18 0-27 21l-14 39q-3 23 14 29 18 7 43-6l-9-33 10-32Z"/>
+ <path fill="#d29459" d="M145 312q2-15 21-16l-9 10 17-5q-17 10-24 21l-5 24 11 14q-15-2-17-13Z"/>
+ <path fill="#bd793e" d="M178 319q-16 7-20 38l28-7Z"/>
+ <path fill="#fff5ce" d="M169 312q0-12 17-16 15 0 26 15l-20 30-7 12-28-3q3-20 12-38Z"/>
+ <path d="M164 311q11-10 26-9m-29 21 5-6m230-47q15 9 23 27l-17-10" fill="none" stroke="#c69455" stroke-width="2"/>
+ <path fill="url(#study-page)" d="M387 280q19-22 35 4 14 14 21 50 6 30-33 27l-39-5-9-41Z"/>
+ <path fill="#d19a5f" d="M394 290q20 13 24 27l-13-6 18 33-35-24Zm-4 60 41 5-14 6-36-5Z"/>
+ <path fill="#fff6d8" d="M361 308q18-13 33-6 13 12 14 47l-25 10-29-12Z"/>
+ <path fill="none" stroke="#d8ae6b" stroke-width="2.3" d="M398 310q-12-9-32 1m34 6-7-4m-34 2q17-2 27 30"/>
+ <path fill="#90432d" d="M185 320q15-9 34 8l13 31-27 4-31-9Z"/>
+ <path fill="url(#study-skin)" d="M180 323q9-13 24-11 13-5 25 15l3 15-10 10-32-3Z"/>
+ <path fill="#c86a45" d="M338 322q11-11 30-8 20 8 20 29-4 10-36 12l-14 5-8-4q-12 5-15 0-10 2-11-3-6 1-7-3l11-11Z"/>
+ <path fill="url(#study-skin)" d="M341 318q15-11 27-4 15 8 17 28-15 6-27 4l-21 11q-6 0-4-5l-11 4q-9 1-6-4-10 3-10-3-14 2-6-6l18-13Z"/>
+ <path fill="none" stroke="#ac5139" stroke-width="2" d="m306 349 18-12 12-3m-20 18 14-9 12-3m-9 12 17-8"/>
+ <path fill="#ffe2a1" d="M318 334q14-14 29-14l-11 5Zm-15 10 7-2-6 5Z"/>
+</g>
+<g id="study-grip">
+ <path fill="url(#study-skin)" d="M172 331q4-11 16-16 8-2 20 4l8 3q8 6 2 11 7 4 2 10 6 7 0 12 2 7-4 9l-17-2-15-3q-18-7-12-28Z"/>
+ <path stroke="#a74933" fill="none" stroke-width="2.3" d="M218 333q-10-10-18-6l-7 4m27 12q-6-8-14-6l-9 4m23 14q-6-9-18-5m15 13q-19 0-32-6"/>
+ <path stroke="#ffdb9c" fill="none" stroke-width="3" d="M181 323q10-11 24-2m6 11 4 3m-5 5 4 3"/>
+</g>
+<g id="study-shelf">
+ <path fill="#713828" d="M408 213h175v9h-11l-8 10h-8v-10H437v10h-8l-9-10h-12Z"/>
+ <path fill="url(#study-oak)" d="m416 206 154 1 13 6v5H408v-5Z"/>
+ <path d="M411 213h169" stroke="#ffce73" stroke-width="2"/>
+</g>
+<clipPath id="study-arch"><path d="M133 328V188a165 165 0 0 1 330 0v140Z"/></clipPath>
+<path id="study-pine" d="M0 0-5 20l3-1-8 15 6-2-11 20 8-3-12 21 9-4-14 20 21-4v12h6V82l21 4-14-20 9 4L7 49l8 3L4 32l6 2-8-15 3 1Z" fill="currentColor"/>
+<g id="study-view">
+ <path fill="url(#study-gold)" stroke="#713e2e" stroke-width="4" d="M123 329V188a175 175 0 0 1 350 0v141Z"/>
+ <g clip-path="url(#study-arch)">
+  <path fill="url(#study-evening)" d="M128 22h343v309H128Z"/>
+  <circle cx="400" cy="125" r="36" fill="#ffdd8e"/>
+  <path fill="#ffebae" d="M122 146h84l-7-7-19-1q-7-9-19 1l-35 2Zm247 3h69l-10-7-33 2Zm27-35h70l-6-6-22-1q-11-8-25 4Zm-272 62h96l-5-7-43 1-11 3Z"/>
+  <path fill="#548680" d="m353 194 51-38 12 11 39-41 19 24v93H126v-80l25 23 22-34 44 42Z"/>
+  <path fill="#fff1bc" d="m154 182 19-30 23 22-18-8-5 7-3-7Zm274-27 27-29 17 20-16-9-4 13-6-4Zm-43 17 19-16 10 11-10-4-4 5-4-1Z"/>
+  <path fill="#19576a" d="m122 197 24-4 12 6 31-17 29 18h127l66-20 45-18 20 20v84H122Z"/>
+  <path d="m381 222 40-20 53-8v95h-86Zm-257-18 73 12 26 23-12 32h-87Z" fill="#4a9791"/>
+  <path d="M392 220h43l-21 4 28 4-37 1 10 4-31 4Zm-255-8 44 4h-19l22 4h-39l7-3Z" fill="#ffd47a"/>
+  <path fill="#123545" d="m120 225 42 12 44 9 13 84H120Zm353-17-67 32-29 45v45h96Z"/>
+  <use href="#study-pine" color="#236060" transform="translate(183 176) scale(.99)"/>
+  <use href="#study-pine" color="#143e4d" transform="translate(146 170) scale(1.09)"/>
+  <use href="#study-pine" color="#133948" transform="translate(416 175) scale(1.14)"/>
+  <use href="#study-pine" color="#092f41" transform="translate(391 199) scale(.82)"/>
+  <path fill="url(#study-dots)" d="M127 20h350v311H127Z" opacity=".21"/>
+  <path d="M172 116q6-2 10 4 3-7 9-9m197-30q7-1 10 4 2-7 8-8" stroke="#122f40" stroke-width="2.6" fill="none"/>
+  <use href="#study-glint" x="195" y="81" color="#ffe7a4"/><use href="#study-glint" color="#fff4cf" transform="translate(387 51) scale(.65)"/>
+ </g>
+</g>
+<g id="study-flecks" color="#cf8c33">
+ <use href="#study-glint" x="173" y="23"/><use href="#study-glint" x="423" y="48"/>
+ <use href="#study-glint" transform="translate(395 20) scale(.49)"/><use href="#study-glint" transform="translate(111 54) scale(.54)"/>
+ <use href="#study-glint" transform="translate(31 163) scale(.64)"/><use href="#study-glint" x="544" y="34"/>
+ <path fill="currentColor" d="M510 42a3 3 0 1 1-6 0 3 3 0 1 1 6 0M114 31a3 3 0 1 1-6 0 3 3 0 1 1 6 0M579 75a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 66a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
+</g>
+<g id="study-flourish">
+ <use href="#study-laurel" transform="translate(446 324) rotate(3) scale(1.06)" color="#518c83"/>
+ <use href="#study-laurel" transform="translate(453 325) rotate(26) scale(.8)" color="#d4a450"/>
+ <use href="#study-glint" x="511" y="146" color="#bd8031"/>
+ <use href="#study-glint" transform="translate(540 166) scale(.5)" color="#407a7d"/>
+ <circle cx="484" cy="179" r="3" fill="#498585"/><circle cx="561" cy="254" r="3" fill="#b8782b"/>
+</g>
+</defs>
+</svg>
+<svg class="scene" viewBox="0 0 600 430" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+<use href="#study-halo"/>
+{% if "view" in keys %}<use href="#study-view"/>{% endif %}
+<use href="#study-flecks"/>
+{% if "books" in keys or "globe" in keys %}<use href="#study-shelf"/>{% endif %}
+{% if "books" in keys %}<use href="#study-books"/>{% endif %}
+{% if "globe" in keys %}<use href="#study-globe"/>{% endif %}
+{% if "plant" in keys %}<use href="#study-plant" transform="translate(1 6) scale(.88)"/>{% endif %}
+{% if "clock" in keys %}<use href="#study-clock" transform="translate(146 92) scale(.9)"/>{% endif %}
+{% if "machine" not in keys and "books" not in keys and "globe" not in keys %}<use href="#study-flourish"/>{% endif %}
+<use href="#study-torso"/>
+{% if "bow" in keys %}<use href="#study-bow"/>{% endif %}
+<g transform="rotate(-8 281 146)">
+ <use href="#study-head"/>
+ {% if "specs" in keys %}<use href="#study-specs"/>{% endif %}
+</g>
+<use href="#study-desk"/>
+{% if "book" in keys %}<use href="#study-book"/>{% endif %}
+<use href="#study-sleeves"/>
+{% if "quill" in keys %}<use href="#study-quill" transform="rotate(9 238 369)"/>{% endif %}
+<use href="#study-grip"/>
+{% if "lamp" in keys %}<use href="#study-lamp" transform="translate(1 10) scale(.96 .97)"/>{% endif %}
+{% if "cup" in keys %}<use href="#study-cup"/>{% endif %}
+{% if "machine" in keys %}<use href="#study-machine"/>{% endif %}
+</svg>
+{% endwith %}

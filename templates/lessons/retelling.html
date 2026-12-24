@@ -2,15 +2,13 @@
 {% load i18n %}
 {% block title %}{% translate "Retelling" %} · {{ lesson.title }} · Living Ink{% endblock %}
 {% block content %}
-{% if reward.is_new_level %}<div class="level-heading">{% endif %}
 <a class="back" href="{{ lesson.get_absolute_url }}">← {{ lesson.title }}</a>
 <h1 class="retelling-title"><span>{% translate "Retelling" %}</span> <time datetime="{{ retelling.submitted|date:'c' }}">{{ retelling.submitted|date:"j E Y" }}</time></h1>
-{% if reward.is_new_level %}</div>{% endif %}
 {% if ai_error %}<p class="errorlist" role="alert">{{ ai_error }}</p>{% endif %}
 
 {% with score=retelling.score view=retelling.current_understanding rows=form.rows %}
 {% if score %}
-{% if reward %}{% include "lessons/reward.html" %}{% endif %}
+{% if reward.things %}{% include "lessons/win.html" %}{% elif reward %}{% include "lessons/reward.html" %}{% endif %}
 <section class="card result">
   <div class="score">
     <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{% blocktranslate with percent=score.coverage %}{{ percent }}% recall coverage{% endblocktranslate %}">
@@ -94,18 +92,6 @@
     </strong>
   </p>
 </section>
-{% if reward.things %}
-<section class="honours">
-  <h2>{% translate "New things for this retelling" %}</h2>
-  {% include "lessons/things.svg" %}
-  {% for thing in reward.things %}
-  <div class="thing">
-    <svg aria-hidden="true"><use href="#thing-{{ thing.key }}"/></svg>
-    <div><strong>{{ thing.name }}</strong> <small>{{ thing.condition }}</small></div>
-  </div>
-  {% endfor %}
-</section>
-{% endif %}
 {% if view and view.knowledge != "not" %}{% include "lessons/understanding.html" %}{% endif %}
 {% endif %}
 

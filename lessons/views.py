@@ -38,7 +38,7 @@ class OwnLessons:
 
 
 class Home(TemplateView):
-    """The shelf, the level, one goal and the reader's things."""
+    """The shelf, the level and one goal."""
 
     template_name = "home.html"
 
@@ -46,6 +46,12 @@ class Home(TemplateView):
         shelf = library(self.request.user)
         context = {"library": shelf, "reward": shelf.experience}
         return super().get_context_data(**context | kwargs)
+
+
+def study(request):
+    """The reader at the desk with the things collected so far."""
+    context = {"reward": library(request.user).experience, "study": True}
+    return render(request, "lessons/study.html", context)
 
 
 def source(request, pk):

@@ -1,0 +1,7 @@
+{% load i18n %}
+{% include "lessons/xp.html" with amount=reward.gained plus=True word=True %}
+<span class="total">
+  <span aria-hidden="true">{% translate "Total" %}</span>
+  {% include "lessons/xp.html" with amount=reward.total overall=True %}
+  {% if reward.things %}· {% translate "Level" %} {{ reward.level.number }}{% endif %}
+</span>

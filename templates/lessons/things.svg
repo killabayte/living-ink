@@ -1,5 +1,10 @@
 <svg width="0" height="0" aria-hidden="true" class="engravings" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<linearGradient id="study-sun" x2=".28" y2="1"><stop stop-color="#ffe9aa"/><stop offset=".58" stop-color="#f8c56d"/><stop offset="1" stop-color="#d89647"/></linearGradient>
+<g id="study-laurel" fill="currentColor">
+ <path d="M0 0Q15-74 79-116" fill="none" stroke="currentColor" stroke-width="3"/>
+ <path d="M4-13q-27-15-23-50 24 11 23 50ZM8-25q16-28 55-23-18 25-55 23ZM18-49Q-3-69 7-102q20 16 11 53ZM27-62q28-25 61-15-19 18-61 15ZM41-82q-14-19 5-49 10 30-5 49ZM58-99q5-27 47-31-13 26-47 31Z"/>
+</g>
 <linearGradient id="study-gold" x2=".87" y2=".43"><stop stop-color="#a36129"/><stop offset=".23" stop-color="#ffdc84"/><stop offset=".54" stop-color="#d59335"/><stop offset=".83" stop-color="#ffe19b"/><stop offset="1" stop-color="#b97527"/></linearGradient>
 <linearGradient id="study-sea" x2=".78" y2=".84"><stop stop-color="#43978e"/><stop offset=".43" stop-color="#156675"/><stop offset="1" stop-color="#0b3346"/></linearGradient>
 <linearGradient id="study-wine" x2=".86" y2=".35"><stop stop-color="#a13e2d"/><stop offset=".38" stop-color="#d26540"/><stop offset="1" stop-color="#843326"/></linearGradient>
