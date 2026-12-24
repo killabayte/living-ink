@@ -1,6 +1,6 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. When the reader requests an AI check, Living Ink sends the lesson details, key points, retelling and any available video subtitles to Anthropic or OpenAI, depending on the selected model. The model can write the key points, check the retelling and assess how well the reader understood the author. Books stand on a shelf and fill with colour as their chapters are remembered.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. When the reader requests an AI check, Living Ink sends the lesson details, key points, retelling and any available video subtitles to Anthropic or OpenAI, depending on the selected model. The model can write the key points, check the retelling and assess how well the reader understood the author. A brass plate on each book shows how many of the added chapters the reader has mastered.
 
 **Write it down, retell it, see what you missed.** [Website](https://killabayte.github.io/living-ink/en/) · [Guide](https://killabayte.github.io/living-ink/en/guide.html) · [На русском](https://killabayte.github.io/living-ink/)
 

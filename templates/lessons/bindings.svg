@@ -7,11 +7,6 @@
       <path d="M1 1h.1M3 3h.1" stroke="#8c4c1b" stroke-linecap="round"/>
     </pattern>
     <path id="ink-light" d="M0-9Q1 0 7 0 1 0 0 9-1 0-7 0-1 0 0-9" fill="#ffe1a0"/>
-    <g id="ink-quill">
-      <path fill="#ffda80" d="M-6 7Q-9-5 9-11L7-4 3-1 7-2 3 3-6 7Z"/>
-      <path d="M-9 11Q-3 1 6-7" fill="none" stroke="#ffe597" stroke-width="1.5"/>
-      <path d="M-6 7 5-6" stroke="#62421d"/>
-    </g>
     <g id="ink-stars" stroke="currentColor" stroke-width=".85" fill="none">
       <circle r="8"/><circle r="5.6" stroke-dasharray="1 2"/>
       <path d="M0-12 1.8-2 11 0 1.8 2 0 12-1.8 2-11 0-1.8-2Z"/>

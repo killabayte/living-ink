@@ -45,7 +45,7 @@ def test_lessons_of_one_source_stand_together(reader, add, tell):
     assert [s.lesson.source for s in found.sources] == ["Channel", "A book", "A book"]
     book = found.sources[-1]
     assert [entry.lesson.title for entry in book.entries] == ["Two", "three"]
-    assert (book.mastered, book.filled, book.is_complete) == (1, 50, False)
+    assert (book.mastered, book.is_complete) == (1, False)
     assert found.counts == {"book": 1, "course": 1, "video": 2}
 
 
@@ -69,6 +69,21 @@ def test_a_percentage_belongs_to_the_points_of_the_lesson(reader, tell):
     tell("rrmmm", day=2)
     [entry] = library(reader).entries
     assert (entry.best, entry.last_result) == (80, 40)
+
+
+def test_a_book_shows_how_many_chapters_are_mastered(client, tell):
+    def check_plate(mastered, total, *, tick):
+        page = client.get("/").text
+        book = page.split('class="tally"', 1)[1].split("</a>", 1)[0]
+        plate, label = book.split('class="sr-only"', 1)
+        assert f"{mastered}<span>/</span>{total}" in plate
+        assert ("<svg" in plate) == tick
+        assert f"Mastered {mastered} of {total}" in label
+
+    tell("rrrrr", title="One")
+    check_plate(1, 1, tick=True)
+    tell("rmmmm", title="Two")
+    check_plate(1, 2, tick=False)
 
 
 def test_a_mastered_chapter_stays_mastered(reader, tell):

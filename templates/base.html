@@ -124,10 +124,10 @@
       background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
                   linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
     }
-    .petrol { --cloth: #07394d; --pale: #506973; }
-    .terracotta { --cloth: #873627; --pale: #866057; }
-    .pine { --cloth: #0c4038; --pale: #506d62; }
-    .plum { --cloth: #482849; --pale: #74607b; }
+    .petrol { --cloth: #07394d; }
+    .terracotta { --cloth: #873627; }
+    .pine { --cloth: #0c4038; }
+    .plum { --cloth: #482849; }
     .bookplate, .shelf a {
       position: relative; overflow: hidden; isolation: isolate;
       color: #fff6d9; font-family: Georgia, "Times New Roman", serif;
@@ -173,8 +173,8 @@
     .shelf a:hover strong { text-decoration: underline; }
     .shelf .cover { width: calc(var(--height) * .6); border-right: 3px double #dabe8c; }
     .covers { gap: clamp(.625rem, 3vw, 1.25rem); }
-    .covers .cover { flex: 1 1 0; max-width: 11rem; height: clamp(13.5rem, 66vw, 16.75rem); }
-    .cover:only-child { height: 16.75rem; }
+    .covers .cover { flex: 1 1 0; max-width: 11rem; height: clamp(14rem, 69vw, 17.5rem); }
+    .cover:only-child { height: 17.5rem; }
     .cover::after { left: 13%; border-radius: 3px; }
     .shelf strong {
       display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
@@ -183,17 +183,17 @@
     .cover strong {
       position: absolute; inset: 21% 8% auto 16%; transform: translateY(-50%);
       font-size: 11.5cqi; line-height: 1.06; -webkit-line-clamp: 3;
+      /* Only a long word may be divided, and never near its ends. */
+      hyphens: auto; hyphenate-limit-chars: 10 5 5;
+      -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5;
     }
     .cover .medium { font-size: 10.5cqi; -webkit-line-clamp: 4; }
     .cover .long { font-size: max(.75rem, 9.25cqi); -webkit-line-clamp: 5; }
-    .stamp, .feather { position: absolute; width: 1.375rem; height: 1.375rem; color: #ffdf97; }
-    .cover :is(.stamp, .feather) { top: 42%; left: 53.5%; transform: translate(-50%, -50%); }
-    .cover:has(.feather) .stamp { display: none; }
     .spine, .cover::before {
       --binding:
         linear-gradient(90deg, #06131c99, #fff4bb42 min(11%, 3px), transparent min(22%, 6px) 78%, #06131c70),
         repeating-linear-gradient(#fff5d80c 0 1px, transparent 1px 3px),
-        linear-gradient(to top, var(--cloth) var(--filled), var(--pale) var(--filled));
+        var(--cloth);
     }
     .cover::before {
       content: ""; position: absolute; inset: 0 auto 0 0; z-index: 1; width: 9%;
@@ -203,9 +203,11 @@
       border-right: 1px solid #061722;
     }
     .shelf .spine {
-      width: clamp(44px, 11.25vw, 3.5rem); background: var(--binding);
-      justify-content: center; padding: 2.125rem 0 .875rem;
+      width: clamp(2.75rem, 11.25vw, 3.5rem); background: var(--binding);
+      justify-content: center; padding: 2.125rem 0 2.5rem;
     }
+    .shelf .spine.wide { width: 4rem; }
+    .shelf .spine.wider { width: 5.5rem; }
     .spine:nth-child(4n+2) { height: calc(var(--height) - 1rem); }
     .spine:nth-child(4n+4) { height: calc(var(--height) - .55rem); }
     .spine:nth-child(4n+5) { height: calc(var(--height) - 1.45rem); }
@@ -217,10 +219,24 @@
       flex: none; width: 100cqh; transform: rotate(-90deg);
       font-size: clamp(.75rem, 9.5cqh, .875rem); line-height: 1.15; -webkit-line-clamp: 2;
     }
-    .spine :is(.stamp, .feather) { width: 1.125rem; height: 1.125rem; }
-    .spine .stamp { top: .75rem; }
-    .spine:has(.feather) { padding-bottom: 2.125rem; }
-    .spine .feather { bottom: .75rem; }
+    .spine .stamp { position: absolute; top: .75rem; width: 1.125rem; height: 1.125rem; color: #ffdf97; }
+    /* Line up the brass plates even when the books have different heights. */
+    .tally {
+      position: absolute; bottom: .75rem; inset-inline: 2px; height: 1.375rem;
+      display: flex; align-items: center; justify-content: center; white-space: nowrap;
+      font: bold .8125rem/1 Arial, sans-serif; font-variant-numeric: tabular-nums;
+      color: #31220f; background: linear-gradient(#ffe8af, #eac178);
+      border: 1px solid #b38545; border-radius: 3px;
+      box-shadow: inset 0 0 0 1px #fff3c788, 0 1px 2px #08161580;
+    }
+    .tally span { margin-inline: .08em; }
+    .tally svg { flex: none; width: 1em; height: 1em; margin-right: .125em; color: #073e34; }
+    .cover .tally, .tally-label { left: 53.5%; right: auto; transform: translateX(-50%); z-index: 1; }
+    .cover .tally { width: max-content; min-width: 4.25rem; padding-inline: .25rem; }
+    .tally-label {
+      position: absolute; bottom: 2.25rem; color: #fff1ca;
+      font: 600 .75rem/1.2 system-ui, sans-serif; white-space: nowrap;
+    }
     .catalogue { margin: .125rem 0 1rem; }
     .catalogue summary, .as-list { display: flex; gap: .375rem; align-items: center; }
     .catalogue summary { justify-content: space-between; flex-wrap: wrap; font-weight: 400; }

@@ -97,11 +97,6 @@ class Source:
         return self.mastered == len(self.entries)
 
     @property
-    def filled(self) -> int:
-        """Percent of the added chapters that are mastered."""
-        return 100 * self.mastered // len(self.entries)
-
-    @property
     def number(self) -> int:
         return crc32(same_source(self.lesson)[1].encode())
 
