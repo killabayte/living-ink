@@ -94,11 +94,16 @@
     </strong>
   </p>
 </section>
-{% if reward.awards %}
-<section class="honours earned">
-  <h2>{% translate "Awards for this retelling" %}</h2>
-  {% include "lessons/medals.svg" %}
-  {% for award in reward.awards %}{% include "lessons/award.html" %}{% endfor %}
+{% if reward.things %}
+<section class="honours">
+  <h2>{% translate "New things for this retelling" %}</h2>
+  {% include "lessons/things.svg" %}
+  {% for thing in reward.things %}
+  <div class="thing">
+    <svg aria-hidden="true"><use href="#thing-{{ thing.key }}"/></svg>
+    <div><strong>{{ thing.name }}</strong> <small>{{ thing.condition }}</small></div>
+  </div>
+  {% endfor %}
 </section>
 {% endif %}
 {% if view and view.knowledge != "not" %}{% include "lessons/understanding.html" %}{% endif %}

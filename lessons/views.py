@@ -17,7 +17,7 @@ from django.views.generic import (
 
 from lessons import ai
 from lessons.cleanup import Choice, source_key
-from lessons.experience import AWARDS, reward
+from lessons.experience import reward
 from lessons.forms import (
     Changed,
     EditLessonForm,
@@ -38,17 +38,13 @@ class OwnLessons:
 
 
 class Home(TemplateView):
-    """The shelf, the level, one goal and the awards."""
+    """The shelf, the level, one goal and the reader's things."""
 
     template_name = "home.html"
 
     def get_context_data(self, **kwargs):
         shelf = library(self.request.user)
-        context = {
-            "library": shelf,
-            "reward": shelf.experience,
-            "hidden_awards": [a for a in AWARDS if a not in shelf.experience.awards],
-        }
+        context = {"library": shelf, "reward": shelf.experience}
         return super().get_context_data(**context | kwargs)
 
 

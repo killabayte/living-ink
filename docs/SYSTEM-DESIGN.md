@@ -40,7 +40,7 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | Assessment | The AI writes the key points for the first retelling and labels them, and the reader can change any label. Code computes the score. The AI also judges how well the reader understood the author. That never counts for the score. | The reader often has to correct the AI, or another reader needs this |
 | Videos | An optional YouTube link. Its public subtitles go to the AI and are not stored. `youtube-transcript-api` reads them, because YouTube offers no official way without an account. | YouTube refuses often, or a needed video is elsewhere |
 | Model | Opus 5.6 through the `claude` command. `LIVING_INK_MODEL` chooses another one from the table in `config/ai.py`. | A cheaper model gives the same labels on real retellings |
-| Reward | Experience for a finished retelling, six levels, a personal record, seven awards, a shelf with the progress of every book and one goal. Computed from the saved records on each request. Nothing is stored and the AI is not asked. | The history of one reader makes the page slow |
+| Reward | Experience for a finished retelling, six levels, a personal record, twelve things, a shelf with the progress of every book and one goal. Computed from the saved records on each request. Nothing is stored and the AI is not asked. | The history of one reader makes the page slow |
 | Reminders | None | |
 
 **Rejected.** Next.js with Supabase adds a second language, a second vendor and access rules to maintain. Cloudflare Workers with D1 leaves authentication to us. A Telegram bot has cheap reminders, but it keeps private notes in a third party's chat. A transcription service costs little, but it adds a recording screen, stored audio and another company that hears the reader. A rented server is not needed while the owner is the only reader and uses the application at home.
@@ -139,9 +139,17 @@ The home page suggests one thing. The first rule that fits wins.
 3. A chapter was never retold, the oldest first.
 4. Otherwise the page says when the next chapter is due. Repeating earlier would restart the pause.
 
-### Awards
+### Things
 
-Each award comes once, with the retelling that earned it, and adds no experience: the first experience, 10 XP for one result, a chapter's best result beaten by 3 XP with the same key points, a chapter remembered after 7 and after 30 days, three mastered chapters of one source, and a mastered chapter from a book, a course and a video.
+The reader can collect twelve things for the planned study. Each comes once, with the first finished retelling that meets its condition, and adds no experience. The library shows the things the reader has under “My things”. A folded list shows the outlines and conditions of the things still to collect.
+
+- Levels 2 to 6 bring a notebook, round glasses, ivy, a bow tie and a mountain view, respectively.
+- The first experience earned for a retelling brings a quill.
+- A retelling worth 10 XP before bonuses brings a typewriter, even if it adds less than 10 XP to the total.
+- Raising the chapter’s best result by at least 3 XP before bonuses brings a teacup. The reader must have an earlier score above 0% for the same key points in that chapter.
+- A retelling that qualifies for the pause bonus brings a desk lamp after at least 7 full days and a wall clock after at least 30. One retelling can bring both.
+- Mastering three distinct chapters from one source brings a three-volume set.
+- Mastering at least one chapter each from a book, a course and a video brings a globe.
 
 ## AI
 
@@ -183,6 +191,6 @@ There are no tables for books, courses, audio, schedules or scores. The score is
 - On the first start of each day and before pending migrations, the launcher uses SQLite's online backup facility to make a consistent copy of the existing database. It checks the copy before retaining it. One copy covers both conditions when they coincide. Keep the five most recent successful copies. There is no fixed expiry period and no scheduled backup while the application is running.
 - Local backups protect against some mistakes and failed updates. Loss or failure of the Mac can destroy the database and all local backups. The owner can keep an independent copy by transferring a completed backup to an encrypted external disk. Recovery can lose everything written since the latest usable copy.
 - Stop the application before restoring. Set aside the current database and its WAL and shared-memory files together. Restore a completed backup, check the recovered records, invalidate restored sessions and repeat any applicable deletions before enabling phone access.
-- The reader deletes one lesson, retelling or photo on its own page, or several things at once on the page "Delete items". A ticked source includes its lessons, and a ticked lesson includes its retellings and photos. The confirmation lists all of it and says that drops, the level and awards can change. The page for one lesson does the same. If anything on that list has changed by the time it is confirmed, such as a new chapter in a ticked book, a new retelling or another title, nothing is deleted and the reader sees the new list.
+- The reader deletes one lesson, retelling or photo on its own page, or several things at once on the page "Delete items". A ticked source includes its lessons, and a ticked lesson includes its retellings and photos. The confirmation lists all of it and says that experience, the level and things can change. The page for one lesson does the same. If anything on that list has changed by the time it is confirmed, such as a new chapter in a ticked book, a new retelling or another title, nothing is deleted and the reader sees the new list.
 - Deleted records disappear from the live application immediately. Older backups can still contain them. The owner is responsible for repeating deletions after a restore and managing independent copies. Deleting a photograph from Living Ink does not delete the original on the phone.
 - Before inviting another reader, provide encrypted access, explain the operator's access to the database, agree backup retention and recovery rules, and introduce a private deletion register outside the restored data. Record only the record type, stable identifier and deletion date. Repeat applicable deletions before returning a restored database to service. Remove register entries when every relevant backup has expired.

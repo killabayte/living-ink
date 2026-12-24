@@ -1,8 +1,11 @@
+import re
+
 import pytest
 from django.contrib.auth import get_user_model
 from django.template.loader import render_to_string
 
 from lessons import experience
+from lessons.library import library
 from lessons.models import Retelling
 
 pytestmark = pytest.mark.django_db
@@ -167,40 +170,67 @@ def test_a_label_cleared_in_another_tab_does_not_break_the_page(tell):
 
 
 def keys(retelling):
-    return [award.key for award in experience.reward(retelling).awards]
+    return [thing.key for thing in experience.reward(retelling).things]
 
 
-def test_awards_come_once_with_the_retelling_that_earned_them(tell):
+def test_things_come_once_with_the_retelling_that_earned_them(tell):
     told = [tell("mmm"), tell("rmm", day=1), tell("rrp", day=8), tell("rrr", day=9)]
-    assert [keys(one) for one in told] == [[], ["start"], ["leap"], ["whole"]]
+    assert [keys(one) for one in told] == [[], ["quill"], ["cup"], ["book", "machine"]]
     late = [tell("rrr", day=39), tell("rrr", day=70)]
-    assert [keys(one) for one in late] == [["week", "month"], []]
+    assert [keys(one) for one in late] == [["lamp", "clock"], []]
 
 
-def test_a_leap_needs_an_earlier_result_with_the_same_points(tell):
+def test_a_teacup_needs_an_earlier_result_with_the_same_points(tell):
     tell("rmm")
-    assert keys(tell("rrrr", day=1)) == ["whole"]
+    assert keys(tell("rrrr", day=1)) == ["book", "machine"]
     tell("rrmmm", title="Two")
     assert keys(tell("rrrmm", title="Two", day=1)) == []  # 2 XP
 
 
-def test_a_leap_can_be_the_same_percentage_without_a_mistake(tell):
+def test_a_teacup_can_come_for_the_same_percentage_without_a_mistake(tell):
     tell("rrr", corrections=[{"said": "a", "meant": "b"}])
-    assert keys(tell("rrr", day=1)) == ["whole", "leap"]
+    assert keys(tell("rrr", day=1)) == ["book", "cup", "machine"]
 
 
 def test_mastered_chapters_of_one_source_and_of_every_kind(tell):
     good = "rrrrm"
-    assert keys(tell(good)) == ["start"]
-    assert keys(tell(good, title="Two", day=1)) == []
+    assert keys(tell(good)) == ["quill"]
+    assert keys(tell(good, title="Two", day=1)) == ["book"]
     assert keys(tell(good, title="Three", source="Other", day=2)) == []
     assert keys(tell("rrrpm", title="Three", day=3)) == []  # not mastered
-    assert keys(tell(good, title="Three", day=4)) == ["triptych"]
-    assert keys(tell(good, kind="course", day=5)) == []
-    assert keys(tell(good, kind="video", day=6)) == ["horizon"]
+    assert keys(tell(good, title="Three", day=4)) == ["books"]
+    assert keys(tell(good, kind="course", day=5)) == ["specs"]
+    assert keys(tell(good, kind="video", day=6)) == ["globe"]
 
 
-@pytest.mark.parametrize("award", experience.AWARDS, ids=lambda award: award.key)
-def test_every_award_has_its_picture(award):
-    page = render_to_string("lessons/award.html", {"award": award})
-    assert "<svg" in page and str(award.name) in page
+def test_five_things_come_with_the_levels(tell):
+    found = {}
+    for day in range(30):
+        shown = experience.reward(tell("rrr", title=str(day), day=day))
+        found |= {thing.key: shown.total for thing in shown.things if thing.level}
+    assert found == {"book": 10, "specs": 40, "plant": 80, "bow": 150, "view": 300}
+
+
+def test_deleting_a_retelling_takes_its_things_back(reader, tell):
+    tell("rrm")
+    best = tell("rrr", title="Two")
+    assert [thing.key for thing in library(reader).experience.things] == [
+        "quill",
+        "book",
+        "machine",
+    ]
+    best.delete()
+    assert [thing.key for thing in library(reader).experience.things] == ["quill"]
+
+
+@pytest.mark.parametrize("thing", experience.THINGS, ids=lambda thing: thing.key)
+def test_every_thing_has_its_picture_and_its_outline(thing):
+    assert f'id="thing-{thing.key}"' in render_to_string("lessons/things.svg")
+    assert f'id="line-{thing.key}"' in render_to_string("lessons/outlines.svg")
+
+
+def test_the_pictures_find_all_their_parts():
+    drawing = render_to_string("lessons/things.svg")
+    parts = re.findall(r' id="([^"]+)"', drawing)
+    assert len(parts) == len(set(parts))
+    assert set(re.findall(r'(?:href="|url\()#([\w-]+)', drawing)) <= set(parts)

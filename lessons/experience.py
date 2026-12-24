@@ -31,26 +31,39 @@ LEVELS = [
 
 
 @dataclass(frozen=True)
-class Award:
+class Thing:
+    """A reader's thing. It comes with a level or with what the reader did."""
+
     key: str
     name: str
-    condition: str
+    action: str = ""
+    level: Level | None = None
+
+    @property
+    def condition(self) -> str:
+        if not self.level:
+            return self.action
+        level = {"number": self.level.number, "start": self.level.start}
+        return _("Level %(number)s · %(start)s XP") % level
 
 
-AWARDS = [
-    Award("start", _("First step"), _("Earn experience for a retelling")),
-    Award(
-        "whole", _("No gaps"), _("Earn 10 XP for a single retelling, excluding bonuses")
+THINGS = [
+    Thing("quill", _("Quill"), _("Earn XP for a retelling")),
+    Thing("book", _("Notebook"), level=LEVELS[1]),
+    Thing("specs", _("Round glasses"), level=LEVELS[2]),
+    Thing("lamp", _("Desk lamp"), _("Recall a chapter after 7 days")),
+    Thing("cup", _("Teacup"), _("Beat your chapter best by at least 3 XP")),
+    Thing("machine", _("Typewriter"), _("Earn 10 XP in one retelling before bonuses")),
+    Thing("clock", _("Wall clock"), _("Recall a chapter after 30 days")),
+    Thing(
+        "books", _("Three-volume set"), _("Master three chapters from the same source")
     ),
-    Award(
-        "leap", _("Leap"), _("Beat your personal best for a chapter by at least 3 XP")
+    Thing(
+        "globe", _("Globe"), _("Master a chapter each from a book, course and video")
     ),
-    Award("week", _("A week later"), _("Remember a chapter after 7 days")),
-    Award("month", _("Long memory"), _("Remember a chapter after 30 days")),
-    Award("triptych", _("Triptych"), _("Master three chapters of one source")),
-    Award(
-        "horizon", _("Wide horizon"), _("Master a book, a course and a video chapter")
-    ),
+    Thing("plant", _("Ivy"), level=LEVELS[3]),
+    Thing("bow", _("Bow tie"), level=LEVELS[4]),
+    Thing("view", _("Mountain view"), level=LEVELS[5]),
 ]
 
 
@@ -105,7 +118,7 @@ class Reward(Standing):
     before: int | None
     is_record: bool
     total: int
-    awards: tuple[Award, ...] = ()
+    things: tuple[Thing, ...] = ()
 
     @property
     def gained(self) -> int:
@@ -153,7 +166,7 @@ class Experience(Standing):
     def __init__(self):
         self.total = 0
         self.chapters: dict[tuple, Chapter] = {}
-        self.awards: list[Award] = []
+        self.things: list[Thing] = []
 
     def chapter(self, lesson: Lesson) -> Chapter:
         return self.chapters.setdefault(same_chapter(lesson), Chapter())
@@ -173,18 +186,27 @@ class Experience(Standing):
         chapter.last = one
         chapter.best[points] = max(coverage, before or 0)
         earned = {
-            "start": self.total > 0,
-            "whole": now == 10,
-            "leap": bool(before) and added >= 3,
-            "week": pause > 0,
-            "month": pause == PAUSES[0][1],
-            "triptych": self.mastered(same_source(one.lesson)) >= 3,
-            "horizon": all(self.mastered((kind,)) for kind in Lesson.Kind.values),
+            "quill": self.total > 0,
+            "lamp": pause > 0,
+            "cup": bool(before) and added >= 3,
+            "machine": now == 10,
+            "clock": pause == PAUSES[0][1],
+            "books": self.mastered(same_source(one.lesson)) >= 3,
+            "globe": all(self.mastered((kind,)) for kind in Lesson.Kind.values),
         }
-        new = [a for a in AWARDS if earned[a.key] and a not in self.awards]
-        self.awards += new
+        new = [
+            thing
+            for thing in self.wanted
+            if (thing.level in LEVELS[: self.level.number] or earned.get(thing.key))
+        ]
+        self.things += new
         record = days is None or better
         return Reward(added, bonus, days, before, record, self.total, tuple(new))
+
+    @property
+    def wanted(self) -> list[Thing]:
+        """The things that the reader doesn't have yet."""
+        return [thing for thing in THINGS if thing not in self.things]
 
     def mastered(self, start: tuple) -> int:
         """How many chapters are mastered of one kind or one source."""
