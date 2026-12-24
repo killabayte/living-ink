@@ -33,8 +33,7 @@ class LessonForm(forms.ModelForm):
         max_length=2000,
         label=gettext_lazy("YouTube link (optional)"),
         help_text=gettext_lazy(
-            "Paste the link and save. Living Ink can fill in the channel and video "
-            "title from YouTube."
+            "Paste the link and select Save. Living Ink can fill in the channel name and video title from YouTube."
         ),
         widget=forms.TextInput(attrs={"inputmode": "url"}),
     )
@@ -43,10 +42,20 @@ class LessonForm(forms.ModelForm):
         model = Lesson
         fields = ["link", "kind", "source", "title", "key_points"]
         labels = {
-            "kind": gettext_lazy("Kind"),
-            "source": gettext_lazy("Author and title of the book, course or video"),
-            "title": gettext_lazy("Chapter or lesson"),
+            "kind": gettext_lazy("Source type"),
+            "source": gettext_lazy(
+                "Author and title of the book or course, or channel name"
+            ),
+            "title": gettext_lazy("Chapter, lesson or video title"),
             "key_points": gettext_lazy("Key points"),
+        }
+        error_messages = {
+            name: {
+                "max_length": gettext_lazy(
+                    "Use at most %(limit_value)d characters. You have %(show_value)d."
+                )
+            }
+            for name in ("source", "title")
         }
         help_texts = {
             "key_points": format_lazy(
@@ -101,7 +110,9 @@ class LessonForm(forms.ModelForm):
         for point in points:
             if point.casefold() in seen:
                 raise ValidationError(
-                    _("This key point is there twice: {point}").format(point=point)
+                    _("This key point appears more than once: {point}").format(
+                        point=point
+                    )
                 )
             seen.add(point.casefold())
         return "\n".join(points)

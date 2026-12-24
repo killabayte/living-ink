@@ -3,7 +3,7 @@
 {% block title %}{% translate "Retell" %} · Living Ink{% endblock %}
 {% block content %}
 <h1>{{ lesson.title }}</h1>
-<p>{% translate "Explain the lesson from memory. You can type or dictate." %}</p>
+<p>{% translate "Explain what you remember from the lesson in your own words. You can type or dictate." %}</p>
 <form id="retell" method="post">
   {% csrf_token %}
   {{ form.as_div }}
@@ -34,7 +34,7 @@
     const token = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1] ?? "";
     button.disabled = true;
     status.textContent = "{% filter escapejs %}{% translate "Saving…" %}{% endfilter %}";
-    let message = "{% filter escapejs %}{% translate "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again." %}{% endfilter %}";
+    let message = "{% filter escapejs %}{% translate "We couldn’t confirm that your retelling was saved. Keep this page open. Sign in and check the lesson in another tab. Submit again only if the retelling is missing." %}{% endfilter %}";
     try {
       const response = await fetch(form.action, {
         method: "POST", body: data, headers: {"Accept": "application/json", "X-CSRFToken": token},

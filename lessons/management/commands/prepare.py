@@ -8,6 +8,9 @@ from django.contrib.auth import get_user_model
 from django.core.management import BaseCommand, call_command
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
+from django.utils.translation import gettext as _
+
+from config.language import terminal_language
 
 KEEP = 5
 
@@ -32,6 +35,7 @@ def back_up(database: Path, folder: Path) -> None:
 class Command(BaseCommand):
     help = "Back up and update the database before a start, and create the reader."
 
+    @terminal_language()
     def handle(self, *args, **options):
         database = Path(settings.DATABASES["default"]["NAME"])
         backups = database.parent / "backups"
@@ -42,5 +46,7 @@ class Command(BaseCommand):
                 back_up(database, backups)
         call_command("migrate", verbosity=0)
         if not get_user_model().objects.exists():
-            self.stdout.write("Create your account. The password needs 12 characters.")
-            call_command("create_reader", input("Name: "))
+            self.stdout.write(
+                _("Create your account. The password needs at least 12 characters.")
+            )
+            call_command("create_reader", input(_("Username: ")))

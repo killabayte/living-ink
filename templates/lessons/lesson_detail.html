@@ -21,7 +21,7 @@
 {% if retellings or lesson.can_be_retold %}
 <h2>{% translate "Retellings" %}</h2>
 {% if lesson.can_be_retold and not retellings %}
-<p class="hint">{% translate "No retellings yet. Explain the lesson from memory, then see what you missed." %}</p>
+<p class="hint">{% translate "No retellings yet. Retell the lesson from memory, then see what you missed." %}</p>
 {% endif %}
 <ul class="list">
   {% for retelling in retellings %}
@@ -57,7 +57,7 @@
   {% if pages %}
   {% include "lessons/pages.html" with removable=True %}
   {% else %}
-  <p>{% translate "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here." %}</p>
+  <p>{% translate "Take notes by hand on paper as you read or watch. Then photograph each page and add it here." %}</p>
   {% endif %}
   {{ form.errors.photo }}
   {% if full %}

@@ -59,6 +59,7 @@
     footer button { background: none; border: 0; padding-inline: 0; color: var(--soft); font-size: .9375rem; font-weight: 400; }
     footer button:hover, footer button:focus-visible { color: var(--accent); text-decoration: underline; }
     .end { margin-top: 1.5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+    .end form { display: flex; flex-wrap: wrap; column-gap: .75rem; }
 
     /* Links and controls */
     a, button, summary { min-width: 44px; min-height: 44px; color: var(--accent); cursor: pointer; text-underline-offset: .18em; }
@@ -434,7 +435,7 @@
     .counts li, .mark { display: flex; align-items: center; gap: .4rem; margin: 0; }
     @media (min-width: 23.5rem) and (max-width: 39.99rem) {
       .counts { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; }
-      :lang(ru) .counts li:last-child { grid-column: 1 / -1; }
+      :is(:lang(uk), :lang(ru)) .counts li:last-child { grid-column: 1 / -1; }
     }
     .next {
       display: flex; align-items: center; gap: .75rem; line-height: 1.4;

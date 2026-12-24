@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 11:20+0000\n"
+"POT-Creation-Date: 2026-12-24 12:47+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,14 +13,43 @@ msgstr ""
 msgid "Too many failed attempts. Try again in 15 minutes."
 msgstr "Слишком много неудачных попыток. Попробуй ещё раз через 15 минут."
 
+#: accounts/management/commands/create_reader.py
+msgid "Password: "
+msgstr "Пароль: "
+
+#: accounts/management/commands/create_reader.py
+msgid "Confirm password: "
+msgstr "Повтори пароль: "
+
+#: accounts/management/commands/create_reader.py
+msgid "The passwords don’t match."
+msgstr "Пароли не совпадают."
+
+#: accounts/management/commands/create_reader.py
+#, python-format
+msgid "Account %(name)s created."
+msgstr "Аккаунт %(name)s создан."
+
+#: config/language.py
+msgid "username"
+msgstr "имя пользователя"
+
+#: config/language.py
+msgid "This field is required."
+msgstr "Обязательное поле."
+
 #: config/language.py
 msgid "- Select an option -"
 msgstr "Выбери вариант"
 
 #: config/language.py
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Имя пользователя может содержать только буквы, цифры и знаки «@», «.», «+», «-» и «_»."
+
+#: config/language.py
 #, python-format
 msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
-msgstr "Проверь %(username)s и пароль. Большие и маленькие буквы различаются."
+msgstr "Проверь %(username)s и пароль. Обрати внимание на заглавные и строчные буквы в обоих полях."
 
 #: lessons/ai.py
 msgid "The lesson was changed while the AI was working. Your own labels are saved. Try again."
@@ -28,7 +57,7 @@ msgstr "Пока ИИ работал, урок изменился. Твои оц
 
 #: lessons/ai.py
 msgid "The AI is already working. Wait and try again."
-msgstr "ИИ уже отвечает. Подожди и попробуй ещё раз."
+msgstr "ИИ уже работает. Подожди и попробуй ещё раз."
 
 #: lessons/ai.py
 #, python-format
@@ -50,7 +79,7 @@ msgstr "ИИ не смог прочитать конспект. Попробуй
 
 #: lessons/ai.py
 msgid "The AI could not check your retelling. Your own labels are saved. Try again or label by hand."
-msgstr "ИИ не смог проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или оцени вручную."
+msgstr "ИИ не смог проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или поставь оценки вручную."
 
 #: lessons/experience.py
 msgid "Reader"
@@ -79,7 +108,7 @@ msgstr "Хранитель"
 #: lessons/experience.py
 #, python-format
 msgid "Level %(number)s · %(start)s XP"
-msgstr "Уровень %(number)s · %(start)s опыта"
+msgstr "Уровень %(number)s · %(start)s баллов опыта"
 
 #: lessons/experience.py
 msgid "Quill"
@@ -87,7 +116,7 @@ msgstr "Перо"
 
 #: lessons/experience.py
 msgid "Earn XP for a retelling"
-msgstr "Получи опыт за пересказ"
+msgstr "Получи баллы опыта за пересказ"
 
 #: lessons/experience.py
 msgid "Notebook"
@@ -102,16 +131,16 @@ msgid "Desk lamp"
 msgstr "Настольная лампа"
 
 #: lessons/experience.py
-msgid "Recall a chapter after 7 days"
-msgstr "Вспомни главу через 7 дней"
+msgid "Retell a chapter from memory after at least 7 days"
+msgstr "Перескажи главу по памяти через 7 дней или позже"
 
 #: lessons/experience.py
-msgid "Teacup"
+msgid "Cup of tea"
 msgstr "Чашка чая"
 
 #: lessons/experience.py
-msgid "Beat your chapter best by at least 3 XP"
-msgstr "Побей свой рекорд по главе хотя бы на 3 опыта"
+msgid "Beat your personal best for a chapter by at least 3 XP"
+msgstr "Побей свой рекорд за пересказ главы хотя бы на 3 балла опыта"
 
 #: lessons/experience.py
 msgid "Typewriter"
@@ -119,15 +148,15 @@ msgstr "Пишущая машинка"
 
 #: lessons/experience.py
 msgid "Earn 10 XP in one retelling before bonuses"
-msgstr "Набери 10 опыта за пересказ без учёта бонуса"
+msgstr "Набери 10 баллов опыта за один пересказ без учёта бонусов"
 
 #: lessons/experience.py
 msgid "Wall clock"
 msgstr "Настенные часы"
 
 #: lessons/experience.py
-msgid "Recall a chapter after 30 days"
-msgstr "Вспомни главу через 30 дней"
+msgid "Retell a chapter from memory after at least 30 days"
+msgstr "Перескажи главу по памяти через 30 дней или позже"
 
 #: lessons/experience.py
 msgid "Three-volume set"
@@ -142,8 +171,8 @@ msgid "Globe"
 msgstr "Глобус"
 
 #: lessons/experience.py
-msgid "Master a chapter each from a book, course and video"
-msgstr "Освой по главе из книги, курса и видео"
+msgid "Master a book chapter, a course lesson and a video"
+msgstr "Освой материал одной главы книги, одного урока курса и одного видео"
 
 #: lessons/experience.py
 msgid "Ivy"
@@ -162,24 +191,29 @@ msgid "YouTube link (optional)"
 msgstr "Ссылка на YouTube (необязательно)"
 
 #: lessons/forms.py
-msgid "Paste the link and save. Living Ink can fill in the channel and video title from YouTube."
-msgstr "Вставь ссылку и нажми «Сохранить». Living Ink подставит названия канала и видео с YouTube."
+msgid "Paste the link and select Save. Living Ink can fill in the channel name and video title from YouTube."
+msgstr "Вставь ссылку и нажми «Сохранить». Living Ink может автоматически подставить названия канала и видео с YouTube."
 
 #: lessons/forms.py
-msgid "Kind"
+msgid "Source type"
 msgstr "Тип источника"
 
 #: lessons/forms.py
-msgid "Author and title of the book, course or video"
-msgstr "Автор и название книги, курса или видео"
+msgid "Author and title of the book or course, or channel name"
+msgstr "Автор и название книги или курса либо название канала"
 
 #: lessons/forms.py
-msgid "Chapter or lesson"
-msgstr "Глава или урок"
+msgid "Chapter, lesson or video title"
+msgstr "Название главы, урока или видео"
 
 #: lessons/forms.py templates/lessons/lesson_detail.html
 msgid "Key points"
 msgstr "Ключевые мысли"
+
+#: lessons/forms.py
+#, python-format
+msgid "Use at most %(limit_value)d characters. You have %(show_value)d."
+msgstr "Не больше %(limit_value)d знаков. Сейчас их %(show_value)d."
 
 #: lessons/forms.py
 #, python-brace-format
@@ -197,8 +231,8 @@ msgstr "Запиши от {least} до {most} ключевых мыслей, к�
 
 #: lessons/forms.py
 #, python-brace-format
-msgid "This key point is there twice: {point}"
-msgstr "Эта мысль записана дважды: {point}"
+msgid "This key point appears more than once: {point}"
+msgstr "Эта ключевая мысль повторяется: {point}"
 
 #: lessons/forms.py
 msgid "Choose only one photo at a time."
@@ -214,11 +248,19 @@ msgstr "Сначала напиши или надиктуй пересказ."
 
 #: lessons/forms.py
 msgid "Write up to 20,000 characters. Your text is still here. Shorten it before submitting."
-msgstr "Пересказ может быть не длиннее 20 000 знаков. Текст на месте. Сократи его и отправь ещё раз."
+msgstr "В пересказе может быть не больше 20 000 знаков. Текст на месте. Сократи его и отправь ещё раз."
 
 #: lessons/forms.py
 msgid "Your retelling hasn’t been saved. This lesson needs 3 to 12 key points. Keep this page open while you add them in another tab."
 msgstr "Пересказ не сохранён. Для этого урока нужно от 3 до 12 ключевых мыслей. Не закрывай эту страницу и добавь их в другой вкладке."
+
+#: lessons/management/commands/prepare.py
+msgid "Create your account. The password needs at least 12 characters."
+msgstr "Создай аккаунт. Пароль должен быть не короче 12 знаков."
+
+#: lessons/management/commands/prepare.py
+msgid "Username: "
+msgstr "Имя пользователя: "
 
 #: lessons/models.py
 msgid "Book"
@@ -234,7 +276,7 @@ msgstr "Видео"
 
 #: lessons/models.py templates/lessons/retelling.html
 msgid "Recalled"
-msgstr "Вспомнено"
+msgstr "Полностью"
 
 #: lessons/models.py templates/lessons/retelling.html
 msgid "Partial"
@@ -250,11 +292,11 @@ msgstr "Противоречие"
 
 #: lessons/photos.py
 msgid "Could not save this photo. Choose another JPEG and try again."
-msgstr "Не удалось сохранить фото. Выбери другой JPEG и попробуй ещё раз."
+msgstr "Не удалось сохранить это фото. Выбери другое фото в формате JPEG и попробуй ещё раз."
 
 #: lessons/views.py
-msgid "This form has already saved a lesson. Nothing was changed. Open the saved lesson from the home page and choose Edit."
-msgstr "Урок уже сохранён с помощью этой формы. Ничего не изменилось. Открой сохранённый урок с главной страницы и нажми «Изменить»."
+msgid "A lesson has already been saved using this form. Nothing was changed. Open the saved lesson in the library and select Edit."
+msgstr "Урок уже сохранён с помощью этой формы. Ничего не изменилось. Открой сохранённый урок в библиотеке и нажми «Изменить»."
 
 #: lessons/views.py
 msgid "This lesson was changed after you opened this page. Nothing was saved. Your text is still here. Copy what you need, open the lesson in another tab and edit it there."
@@ -274,7 +316,7 @@ msgid "Add"
 msgstr "Добавить"
 
 #: templates/home.html
-msgid "Your first book, course or video will stand here."
+msgid "Your first book, course or video will appear here."
 msgstr "Здесь появится твоя первая книга, курс или видео."
 
 #: templates/home.html
@@ -318,7 +360,7 @@ msgstr[2] "%(number)s видео"
 msgstr[3] "%(number)s видео"
 
 #: templates/home.html
-msgid "As a list"
+msgid "List view"
 msgstr "Списком"
 
 #: templates/home.html templates/lessons/cleanup.html
@@ -342,8 +384,8 @@ msgid "This browser cannot open the photo. Save it as a JPEG and try again."
 msgstr "Браузер не может открыть это фото. Сохрани его как JPEG и попробуй ещё раз."
 
 #: templates/lessons/add_page.html
-msgid "Choose a photo up to 10 MB and 30 megapixels."
-msgstr "Выбери фото до 10 МБ и 30 мегапикселей."
+msgid "Choose a photo no larger than 10 MB and with a resolution of up to 30 megapixels."
+msgstr "Выбери фото размером до 10 МБ и разрешением до 30 мегапикселей."
 
 #: templates/lessons/add_page.html
 msgid "Preparing photo…"
@@ -351,7 +393,7 @@ msgstr "Готовлю фото…"
 
 #: templates/lessons/add_page.html
 msgid "Could not prepare this photo. Try a smaller photo or export it as a JPEG."
-msgstr "Не удалось подготовить фото. Возьми фото поменьше или сохрани его как JPEG."
+msgstr "Не удалось подготовить фото. Выбери фото меньшего размера или сохрани это фото в формате JPEG."
 
 #: templates/lessons/amounts.html
 #, python-format
@@ -376,13 +418,13 @@ msgid "Stop waiting"
 msgstr "Не ждать"
 
 #: templates/lessons/ask_ai.html
-msgid "Living Ink requests subtitles from YouTube and sends them too if available."
-msgstr "Если Living Ink получит субтитры с YouTube, они тоже уйдут."
+msgid "Living Ink requests subtitles from YouTube. If they’re available, it sends them along with the other data."
+msgstr "Living Ink запрашивает субтитры у YouTube. Если они доступны, то отправляет их вместе с остальными данными."
 
 #: templates/lessons/ask_ai.html
 #, python-format
-msgid "%(company)s gets it through your %(account)s account, and %(model)s answers."
-msgstr "Данные получит %(company)s через твой аккаунт %(account)s. Отвечает %(model)s."
+msgid "%(company)s receives the data through your %(account)s account. %(model)s responds."
+msgstr "%(company)s получит данные через твой аккаунт %(account)s. Ответит модель %(model)s."
 
 #: templates/lessons/cleanup.html
 msgid "There is nothing to delete."
@@ -390,7 +432,7 @@ msgstr "В библиотеке пока нечего удалять."
 
 #: templates/lessons/cleanup.html
 msgid "The selected items are no longer here. They were deleted, moved or renamed."
-msgstr "Выбранного здесь больше нет. Оно уже удалено, перемещено или переименовано."
+msgstr "Выбранных элементов здесь больше нет. Их удалили, переместили или переименовали."
 
 #: templates/lessons/cleanup.html
 msgid "Tick what you want to delete."
@@ -398,7 +440,7 @@ msgstr "Отметь то, что хочешь удалить."
 
 #: templates/lessons/cleanup.html
 msgid "Tick a book, course or channel to include all its lessons. A ticked lesson includes its key points, retellings and photos. You’ll review the list before deleting anything."
-msgstr "Если отметишь книгу, курс или канал, в список попадут все уроки. Вместе с уроком удалятся его ключевые мысли, пересказы и фото. Перед удалением ты сможешь проверить список."
+msgstr "Если отметишь книгу, курс или канал, в список попадут все уроки из этого источника. Вместе с уроком удалятся его ключевые мысли, пересказы и фото. Перед удалением ты сможешь проверить список."
 
 #: templates/lessons/cleanup.html
 #, python-format
@@ -410,8 +452,8 @@ msgstr[2] "%(number)s уроков"
 msgstr[3] "%(number)s урока"
 
 #: templates/lessons/cleanup.html
-msgid "Items selected inside"
-msgstr "Внутри есть отметки"
+msgid "Contains selected items"
+msgstr "Есть выбранные элементы"
 
 #: templates/lessons/cleanup.html templates/lessons/cleanup_confirm.html
 #: templates/lessons/lesson_form.html templates/lessons/pages.html
@@ -472,7 +514,7 @@ msgid "Next step"
 msgstr "Следующий шаг"
 
 #: templates/lessons/goal.html
-msgid "This retelling is waiting for its check."
+msgid "This retelling is waiting to be checked."
 msgstr "Этот пересказ ждёт проверки."
 
 #: templates/lessons/goal.html
@@ -480,8 +522,8 @@ msgid "Check the retelling"
 msgstr "Проверить пересказ"
 
 #: templates/lessons/goal.html
-msgid "The AI needs a link or photos of notes to check this retelling."
-msgstr "Для проверки пересказа ИИ нужна ссылка или фото конспекта."
+msgid "To check this retelling, the AI needs a video link or photos of your notes."
+msgstr "Чтобы ИИ мог проверить пересказ, добавь ссылку на видео или фото конспекта."
 
 #: templates/lessons/goal.html
 msgid "Add material"
@@ -494,7 +536,7 @@ msgstr "Твой прошлый результат — <strong>%(percent)s%%</st
 
 #: templates/lessons/goal.html
 msgid "Review what you missed, then try again."
-msgstr "Разбери, что упущено, и попробуй ещё раз."
+msgstr "Повтори то, что пропущено, и попробуй ещё раз."
 
 #: templates/lessons/goal.html
 msgid "What do you remember now?"
@@ -525,21 +567,21 @@ msgid "Start"
 msgstr "Начать"
 
 #: templates/lessons/goal.html
-msgid "Nothing to repeat now"
-msgstr "Сейчас повторять не нужно"
+msgid "Nothing to review right now"
+msgstr "Сейчас ничего повторять не нужно"
 
 #: templates/lessons/goal.html
 #, python-format
 msgid "Next review on %(day)s at %(time)s"
-msgstr "Следующий повтор — %(day)s в %(time)s"
+msgstr "Следующее повторение — %(day)s в %(time)s"
 
 #: templates/lessons/goal.html templates/lessons/source.html
 msgid "Add a chapter"
 msgstr "Добавить главу"
 
 #: templates/lessons/gone.html
-msgid "Experience from deleted retellings no longer counts. Your level and things may change."
-msgstr "Опыт за удалённые пересказы больше не учитывается. Твой уровень и вещи могут измениться."
+msgid "XP from deleted retellings no longer counts. This may change your level and which things you have in your study."
+msgstr "Баллы опыта за удалённые пересказы больше не учитываются. Из-за этого могут измениться твой уровень и набор вещей в кабинете."
 
 #: templates/lessons/gone.html
 msgid "You can’t undo this in Living Ink."
@@ -575,15 +617,15 @@ msgstr "Для пересказа нужно от 3 до 12 ключевых м�
 
 #: templates/lessons/lesson_detail.html
 msgid "Enter key points by hand"
-msgstr "Вписать ключевые мысли вручную"
+msgstr "Ввести ключевые мысли вручную"
 
 #: templates/lessons/lesson_detail.html
 msgid "Retellings"
 msgstr "Пересказы"
 
 #: templates/lessons/lesson_detail.html
-msgid "No retellings yet. Explain the lesson from memory, then see what you missed."
-msgstr "Пересказов пока нет. Расскажи урок по памяти и узнай, что упущено."
+msgid "No retellings yet. Retell the lesson from memory, then see what you missed."
+msgstr "Пересказов пока нет. Перескажи урок по памяти и посмотри, что упущено."
 
 #: templates/lessons/lesson_detail.html
 msgid "View result"
@@ -591,7 +633,7 @@ msgstr "Результат"
 
 #: templates/lessons/lesson_detail.html
 msgid "Not finished · Continue labelling"
-msgstr "Не закончено · Продолжить оценку"
+msgstr "Не завершено · Поставить остальные оценки"
 
 #: templates/lessons/lesson_detail.html templates/lessons/told.html
 msgid "Not checked yet"
@@ -610,8 +652,8 @@ msgid "Add your notes"
 msgstr "Добавь конспект"
 
 #: templates/lessons/lesson_detail.html
-msgid "Write your notes by hand, on paper, while you read or watch. Then photograph each page and add it here."
-msgstr "Пиши конспект от руки, на бумаге, пока читаешь или смотришь. Потом сфотографируй каждую страницу и добавь сюда."
+msgid "Take notes by hand on paper as you read or watch. Then photograph each page and add it here."
+msgstr "Пока читаешь или смотришь видео, веди конспект от руки на бумаге. Потом сфотографируй каждую страницу и добавь фото сюда."
 
 #: templates/lessons/lesson_detail.html
 msgid "This lesson already has 10 pages. Remove a page before adding another."
@@ -635,7 +677,7 @@ msgstr "Новый урок"
 
 #: templates/lessons/lesson_form.html
 msgid "Review the suggested key points. Nothing has been saved yet."
-msgstr "Проверь предложенные мысли. Пока ничего не сохранено."
+msgstr "Проверь предложенные ключевые мысли. Пока ничего не сохранено."
 
 #: templates/lessons/lesson_form.html
 msgid "No new key points were added."
@@ -664,8 +706,8 @@ msgid "Book, course or video details"
 msgstr "Сведения о книге, курсе или видео"
 
 #: templates/lessons/lesson_form.html
-msgid "Enter the channel in the author field and the video title in the lesson field."
-msgstr "В поле для автора впиши название канала, а в поле для урока — название видео."
+msgid "Enter the channel name in the field for the author and title, and the video title in the field for the chapter or lesson."
+msgstr "В поле для автора и названия укажи название канала, а в поле для главы или урока — название видео."
 
 #: templates/lessons/lesson_form.html
 msgid "Save"
@@ -724,7 +766,7 @@ msgstr "Изменить оценку"
 
 #: templates/lessons/read_notes.html
 msgid "Read my notes with AI"
-msgstr "Прочитать конспект с ИИ"
+msgstr "Попросить ИИ прочитать конспект"
 
 #: templates/lessons/read_notes.html
 msgid "The AI is reading…"
@@ -746,7 +788,7 @@ msgstr "Ты на высшем уровне — «%(name)s»!"
 
 #: templates/lessons/reason.html
 msgid "You earned your first XP for a retelling!"
-msgstr "Это твой первый опыт за пересказ!"
+msgstr "Твои первые баллы опыта за пересказ!"
 
 #: templates/lessons/reason.html
 #, python-format
@@ -759,7 +801,7 @@ msgstr[3] "Даже спустя %(days)s дня ты хорошо помниш�
 
 #: templates/lessons/reason.html
 msgid "You beat your personal best for this chapter by at least 3 XP."
-msgstr "Твой новый рекорд по этой главе как минимум на 3 опыта выше прежнего."
+msgstr "За этот пересказ ты получаешь как минимум на 3 балла опыта больше, чем за лучший из предыдущих пересказов этой главы."
 
 #: templates/lessons/reason.html
 msgid "You recalled every key point without contradictions or corrections."
@@ -767,23 +809,23 @@ msgstr "В этом пересказе все ключевые мысли пер
 
 #: templates/lessons/reason.html
 msgid "You earned a bonus for reviewing after a break of at least 30 days."
-msgstr "Ты получаешь бонус за повтор после перерыва в 30 дней или больше."
+msgstr "Ты получаешь бонус за повторение после перерыва в 30 дней или больше."
 
 #: templates/lessons/reason.html
 msgid "You’ve mastered three chapters from the same source."
 msgstr "У тебя уже три освоенные главы из одного источника."
 
 #: templates/lessons/reason.html
-msgid "You’ve mastered a chapter from each of three sources — a book, a course and a video."
-msgstr "Теперь у тебя есть освоенные главы из книги, курса и видео."
+msgid "You’ve mastered a book chapter, a course lesson and a video."
+msgstr "Теперь у тебя освоен материал из трёх источников — книги, курса и видео."
 
 #: templates/lessons/retell.html
 msgid "Retell"
 msgstr "Пересказ"
 
 #: templates/lessons/retell.html
-msgid "Explain the lesson from memory. You can type or dictate."
-msgstr "Объясни урок по памяти. Можно печатать или диктовать."
+msgid "Explain what you remember from the lesson in your own words. You can type or dictate."
+msgstr "Расскажи своими словами, что помнишь из урока. Можешь набрать текст или надиктовать его."
 
 #: templates/lessons/retell.html
 msgid "How to dictate"
@@ -791,7 +833,7 @@ msgstr "Как диктовать"
 
 #: templates/lessons/retell.html
 msgid "On a phone, tap the text box, then the microphone on your keyboard."
-msgstr "На телефоне нажми на поле для текста, потом на микрофон на клавиатуре."
+msgstr "На телефоне коснись поля для текста, а затем значка микрофона на клавиатуре."
 
 #: templates/lessons/retell.html
 msgid "On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac."
@@ -814,8 +856,8 @@ msgid "Saving…"
 msgstr "Сохраняю…"
 
 #: templates/lessons/retell.html
-msgid "We couldn’t confirm that your retelling was saved. Keep this page open. In another tab, sign in and check your lesson before trying again."
-msgstr "Не удалось убедиться, что пересказ сохранён. Не закрывай эту страницу. В другой вкладке войди и проверь урок, а потом пробуй ещё раз."
+msgid "We couldn’t confirm that your retelling was saved. Keep this page open. Sign in and check the lesson in another tab. Submit again only if the retelling is missing."
+msgstr "Не удалось подтвердить, что пересказ сохранён. Не закрывай эту страницу. В другой вкладке войди в аккаунт и проверь, есть ли пересказ в уроке. Отправь его ещё раз, только если его там нет."
 
 #: templates/lessons/retell.html
 msgid "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling."
@@ -831,8 +873,8 @@ msgstr "Пересказ"
 
 #: templates/lessons/retelling.html
 #, python-format
-msgid "%(percent)s%% recall coverage"
-msgstr "Вспомнено %(percent)s%%"
+msgid "Recall score: %(percent)s%%"
+msgstr "Результат пересказа — %(percent)s%%"
 
 #: templates/lessons/retelling.html
 msgid "First retelling"
@@ -849,7 +891,7 @@ msgstr "Что осталось в памяти"
 #: templates/lessons/retelling.html
 #, python-format
 msgid "%(number)s recalled"
-msgstr "вспомнено: %(number)s"
+msgstr "полностью: %(number)s"
 
 #: templates/lessons/retelling.html
 #, python-format
@@ -891,16 +933,20 @@ msgstr "За первый пересказ"
 #: templates/lessons/retelling.html
 #, python-format
 msgid "For improving from %(before)s%% to %(now)s%%"
-msgstr "За рост с %(before)s%% до %(now)s%%"
+msgstr "За улучшение с %(before)s%% до %(now)s%%"
 
 #: templates/lessons/retelling.html
 msgid "For a new XP record"
-msgstr "За новый рекорд по опыту"
+msgstr "За рекордное количество баллов опыта"
 
 #: templates/lessons/retelling.html
 #, python-format
-msgid "For retelling after %(days)s days"
-msgstr "За повтор через %(days)s дн."
+msgid "For retelling after %(days)s day"
+msgid_plural "For retelling after %(days)s days"
+msgstr[0] "За повторение через %(days)s день"
+msgstr[1] "За повторение через %(days)s дня"
+msgstr[2] "За повторение через %(days)s дней"
+msgstr[3] "За повторение через %(days)s дня"
 
 #: templates/lessons/retelling.html
 #, python-format
@@ -913,15 +959,15 @@ msgstr "Опыта не прибавилось."
 
 #: templates/lessons/retelling.html
 msgid "If you contradict a key point or the AI suggests a correction, you can earn at most 7 XP for this retelling."
-msgstr "Если в пересказе есть противоречие или ИИ предложил исправление, за пересказ можно получить не больше 7 опыта."
+msgstr "Если пересказ противоречит ключевой мысли или ИИ предлагает исправление, за этот пересказ можно получить не больше 7 баллов опыта."
 
 #: templates/lessons/retelling.html
-msgid "The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct."
-msgstr "Процент учитывает только ключевые мысли, сохранённые вместе с этим пересказом. По нему нельзя судить, насколько хорошо ты помнишь всю главу и верны ли сами мысли."
+msgid "Your score is based only on the key points saved with this retelling. It doesn’t tell you how much of the whole chapter you remember or whether the key points are correct."
+msgstr "При подсчёте учитываются только ключевые мысли, сохранённые вместе с этим пересказом. Результат не показывает, насколько хорошо ты помнишь всю главу и верны ли сами мысли."
 
 #: templates/lessons/retelling.html
 msgid "You recalled all your key points."
-msgstr "Все ключевые мысли на месте."
+msgstr "Ты помнишь все ключевые мысли."
 
 #: templates/lessons/retelling.html
 msgid "Try explaining the main idea with your own example."
@@ -966,7 +1012,7 @@ msgstr "ИИ недостаточно хорошо знает эту часть,
 
 #: templates/lessons/retelling.html
 msgid "If it’s on YouTube, add the video link. Otherwise, check the author, exact title and chapter or lesson. Save your changes, then reopen this retelling and try again."
-msgstr "Если видео есть на YouTube, добавь ссылку. Иначе уточни автора, название и главу или урок. Сохрани изменения, снова открой этот пересказ и повтори проверку."
+msgstr "Если видео есть на YouTube, добавь ссылку. В остальных случаях проверь имя автора, точное название источника и название главы или урока. Сохрани изменения, снова открой этот пересказ и повтори проверку."
 
 #: templates/lessons/retelling.html
 msgid "Living Ink couldn’t get subtitles from YouTube."
@@ -974,11 +1020,11 @@ msgstr "Не удалось получить субтитры с YouTube."
 
 #: templates/lessons/retelling.html
 msgid "Check the link, channel name and video title, or try again later."
-msgstr "Проверь ссылку, канал и название видео или попробуй ещё раз позже."
+msgstr "Проверь ссылку, название канала и название видео или попробуй ещё раз позже."
 
 #: templates/lessons/retelling.html
 msgid "The subtitles don’t give the AI enough information to judge your understanding. Check that the link opens the right video."
-msgstr "По этим субтитрам ИИ не может оценить, насколько верно ты понимаешь автора. Проверь, то ли видео открывается по ссылке."
+msgstr "По этим субтитрам ИИ не может оценить, насколько хорошо ты понимаешь автора. Проверь, ведёт ли ссылка на нужное видео."
 
 #: templates/lessons/retelling.html
 msgid "You can also add photos of your notes to the lesson and let the AI read them."
@@ -994,11 +1040,11 @@ msgstr "Пусть ИИ проверит пересказ"
 
 #: templates/lessons/retelling.html
 msgid "The AI first writes and saves key points without seeing your retelling. Then it checks your retelling against them and assesses your understanding of the author. It can make mistakes."
-msgstr "Сначала ИИ составит и сохранит ключевые мысли, не видя твой пересказ. Затем сравнит с ними пересказ и проверит, как ты понимаешь автора. Возможны ошибки."
+msgstr "Сначала ИИ сформулирует и сохранит ключевые мысли, не видя твоего пересказа. Затем сравнит с ними пересказ и проверит, как ты понимаешь автора. ИИ может ошибаться."
 
 #: templates/lessons/retelling.html
 msgid "Check with AI"
-msgstr "Проверить с ИИ"
+msgstr "Проверить с помощью ИИ"
 
 #: templates/lessons/retelling.html
 msgid "The AI is checking…"
@@ -1009,19 +1055,19 @@ msgid "Sends the source type, the author’s name, the source title, the chapter
 msgstr "Living Ink отправит тип источника, имя автора, название источника, название главы или урока и весь пересказ."
 
 #: templates/lessons/retelling.html
-msgid "The AI checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen."
-msgstr "ИИ проверит, как ты понимаешь автора, и сравнит пересказ с ключевыми мыслями. Он поставит только недостающие оценки."
+msgid "The AI checks how well you understood the author and compares your retelling with the saved key points. It adds only the missing labels and keeps the ones you’ve chosen."
+msgstr "ИИ проверит, как ты понимаешь автора, и сравнит пересказ с сохранёнными ключевыми мыслями. Твои оценки останутся без изменений. ИИ поставит только те, которых не хватает."
 
 #: templates/lessons/retelling.html
 msgid "Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points."
 msgstr "Living Ink отправит тип источника, имя автора, название источника, название главы или урока, весь пересказ и все сохранённые ключевые мысли."
 
 #: templates/lessons/retelling.html
-msgid "The AI receives each point’s number and a list of the numbers that still need a label."
-msgstr "ИИ также получит номера всех мыслей и отдельный список номеров тех, что ещё не оценены."
+msgid "The AI also receives each key point’s number and a separate list of the numbers for points that still need a label."
+msgstr "ИИ также получит номера всех ключевых мыслей и отдельно — номера мыслей без оценки."
 
 #: templates/lessons/retelling.html
-msgid "Or compare by hand"
+msgid "Or compare them yourself"
 msgstr "Или сравнить самостоятельно"
 
 #: templates/lessons/retelling.html
@@ -1030,7 +1076,7 @@ msgstr "Твои ключевые мысли"
 
 #: templates/lessons/retelling.html
 msgid "Finish labelling your key points"
-msgstr "Оцени оставшиеся ключевые мысли"
+msgstr "Оцени, насколько полно переданы остальные ключевые мысли"
 
 #: templates/lessons/retelling.html
 msgid "Compare with your key points"
@@ -1042,19 +1088,19 @@ msgstr "Сначала идут мысли без оценки. Сравни к�
 
 #: templates/lessons/retelling.html
 msgid "Choose one label for each point based on what you said in your retelling."
-msgstr "Выбери для каждой мысли одну оценку по тому, что прозвучало в пересказе."
+msgstr "Сравни каждую ключевую мысль с пересказом и выбери для неё одну оценку."
 
 #: templates/lessons/retelling.html
 msgid "Not finished. The score appears when every key point has a label."
-msgstr "Не закончено. Процент появится, когда у каждой мысли будет оценка."
+msgstr "Проверка не завершена. Результат появится, когда у каждой ключевой мысли будет оценка."
 
 #: templates/lessons/retelling.html
 msgid "What the labels mean"
 msgstr "Что значат оценки"
 
 #: templates/lessons/retelling.html
-msgid "Each label tells you how much of a saved point you recalled. A partial point counts half."
-msgstr "Оценка показывает, насколько полно в пересказе передана ключевая мысль. За «Частично» засчитывается полбалла."
+msgid "Each label shows how fully you recalled a saved key point. A point marked “Partial” counts half as much as one marked “Recalled”."
+msgstr "Оценка показывает, насколько полно в пересказе передана ключевая мысль. При подсчёте результата мысль с оценкой «Частично» учитывается наполовину."
 
 #: templates/lessons/retelling.html
 msgid "You got the main idea right, even if you used different words."
@@ -1070,15 +1116,15 @@ msgstr "Этой мысли в пересказе нет."
 
 #: templates/lessons/retelling.html
 msgid "You said something that conflicts with the point. Choose this even if part was right, unless you clearly corrected yourself."
-msgstr "Сказанное противоречит мысли. Выбирай это, даже если часть верна. Исключение: ошибка явно исправлена в самом пересказе."
+msgstr "Сказанное противоречит ключевой мысли. Выбери эту оценку, даже если часть мысли передана верно. Если в самом пересказе ошибка явно исправлена, это не противоречие."
 
 #: templates/lessons/retelling.html
 msgid "Your retelling and a saved key point disagree. Check the source to see which is right."
-msgstr "Пересказ и ключевая мысль расходятся. Посмотри в источнике, что верно."
+msgstr "Пересказ расходится с сохранённой ключевой мыслью. Сверь оба варианта с источником, чтобы понять, где ошибка."
 
 #: templates/lessons/retelling.html
-msgid "Study again"
-msgstr "Повторить"
+msgid "What to review"
+msgstr "Что повторить"
 
 #: templates/lessons/retelling.html
 msgid "Back to videos"
@@ -1106,7 +1152,7 @@ msgstr "Удалить этот пересказ?"
 
 #: templates/lessons/retelling_confirm_delete.html
 msgid "The retelling and its labels will be deleted. The lesson stays."
-msgstr "Пересказ и оценки к нему удалятся. Урок останется."
+msgstr "Пересказ будет удалён вместе с оценками. Урок останется."
 
 #: templates/lessons/source.html
 msgid "My videos"
@@ -1125,7 +1171,7 @@ msgid "Add a video"
 msgstr "Добавить видео"
 
 #: templates/lessons/source.html
-msgid "Add a part"
+msgid "Add a lesson"
 msgstr "Добавить урок"
 
 #: templates/lessons/source.html
@@ -1139,7 +1185,7 @@ msgstr "Есть пересказ"
 #: templates/lessons/source.html
 #, python-format
 msgid "Earlier lesson: %(title)s"
-msgstr "Прежний урок: %(title)s"
+msgstr "Предыдущий урок: %(title)s"
 
 #: templates/lessons/source.html
 msgid "Delete videos from the library"
@@ -1197,7 +1243,7 @@ msgstr "Как ты понимаешь автора"
 
 #: templates/lessons/understanding.html
 msgid "The AI knows the source but is unsure exactly what this part covers."
-msgstr "ИИ знает источник, но не уверен, что именно входит в эту часть."
+msgstr "ИИ знаком с источником, но не уверен, о чём именно говорится в этой части."
 
 #: templates/lessons/understanding.html
 msgid "What to reconsider"
@@ -1217,11 +1263,11 @@ msgstr "Эту часть источника ИИ знает хорошо."
 
 #: templates/lessons/understanding.html
 msgid "The AI based this judgement on the video’s subtitles, which can contain errors. This judgement doesn’t affect your recall score."
-msgstr "ИИ опирается на субтитры к видео. В них могут быть ошибки. Этот разбор не влияет на процент."
+msgstr "ИИ опирался на субтитры к видео. В них могут быть ошибки. Этот разбор не влияет на результат пересказа."
 
 #: templates/lessons/understanding.html
 msgid "The AI answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score."
-msgstr "ИИ отвечает по памяти и может ошибаться, особенно в том, в какой главе встречается та или иная мысль. Этот разбор не влияет на процент."
+msgstr "ИИ отвечает по памяти и может ошибаться, особенно когда указывает, из какой главы взята та или иная мысль. Этот разбор не влияет на результат пересказа."
 
 #: templates/lessons/understanding.html
 #, python-format

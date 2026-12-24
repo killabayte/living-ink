@@ -8,7 +8,7 @@
 {% if not library.sources %}
 <section class="card reward empty">
   {% include "lessons/levels/seeker.svg" %}
-  <p>{% translate "Your first book, course or video will stand here." %}</p>
+  <p>{% translate "Your first book, course or video will appear here." %}</p>
   <a class="button primary" href="{% url 'lesson-new' %}">{% translate "Add to the library" %}</a>
 </section>
 {% else %}
@@ -48,7 +48,7 @@
     {% endwith %}
     <span class="as-list">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      {% translate "As a list" %}
+      {% translate "List view" %}
     </span>
   </summary>
   <ul class="list">

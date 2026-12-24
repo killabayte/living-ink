@@ -136,8 +136,7 @@ class LessonCreate(CreateView):
             form.add_error(
                 None,
                 _(
-                    "This form has already saved a lesson. Nothing was changed. "
-                    "Open the saved lesson from the home page and choose Edit."
+                    "A lesson has already been saved using this form. Nothing was changed. Open the saved lesson in the library and select Edit."
                 ),
             )
             return self.form_invalid(form)

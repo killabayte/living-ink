@@ -31,7 +31,7 @@ The owner uses it for two weeks with real lessons. It earns more work if they re
 | Application | One Django 6.1 application on Python 3.13. Pages rendered on the server, ordinary forms, minimal CSS. Plain JavaScript prepares photos, displays them when opened, and keeps a retelling on the page until it is saved. No JavaScript build. | A screen that readers need cannot work as a form |
 | Accounts | Django's standard user model. The operator creates accounts by hand. No public sign-up. | Creating accounts by hand becomes a burden |
 | Database | SQLite in WAL mode in `~/Library/Application Support/Living Ink/`, with short write transactions. The data survives a change of checkout. | Measured write contention or a second application host |
-| Language | Russian, whatever the language of the browser. A reader can choose English at the foot of a page, and a cookie remembers it on that device. Django's translation with one compiled catalogue in the repository. The AI writes key points in the language of the page and answers in the language of the notes or the retelling. | A reader needs Ukrainian or another language |
+| Language | English, Ukrainian and Russian, in that order. Readers can choose a language at the bottom of a page. A cookie saves that choice on the device. Without a saved choice, the application uses the first supported language in the browser's preferences and falls back to English. Messages from `./start` follow the Mac's language. The repository includes compiled Django catalogues for Ukrainian and Russian. The AI writes key points in the language of the page and answers in the language of the notes or the retelling. | A reader needs another language |
 | Hosting | The owner's Mac. One Gunicorn worker with two threads. Only the Mac can connect by default. The owner can enable access from a phone on trusted home Wi-Fi while the Mac is awake. | The owner needs access away from home, greater availability or another reader |
 | Deployment | Run `./start` from a checkout that passed the checks. The launcher uses the locked dependencies, backs up existing data when due, applies migrations and starts Gunicorn. `./start phone` also enables Wi-Fi access and prevents idle system sleep while running. | Starting or updating the application by hand becomes a burden |
 | Checks | One GitHub Actions workflow runs Ruff and pytest, builds the production image and smoke-tests the container. Dependencies are locked with uv. The owner checks photo capture and keyboard dictation on a real phone before first use. | |
@@ -80,7 +80,7 @@ The application does not accept the text of a commercial chapter or slides.
 
 A link to a YouTube video is enough for a new lesson. The code takes only the video's id out of it and stores the plain address, so the server never opens an address that a reader typed. The channel and the title come from YouTube's oEmbed address and fill only the fields the reader left empty.
 
-The subtitles are fetched when the reader asks for a check. Those written by people come before recognised speech, then English, Russian and Ukrainian before other languages. More than 150,000 characters, about three hours, are not used. The text goes to the AI and is never stored, shown or logged. Without subtitles the lesson works like one without a link, and the page says so.
+The subtitles are fetched when the reader asks for a check. Prefer human-written subtitles to automatically generated ones. Within each group, prefer English, then Ukrainian, then Russian, then other languages. More than 150,000 characters, about three hours, are not used. The text goes to the AI and is never stored, shown or logged. Without subtitles the lesson works like one without a link, and the page says so.
 
 ## Retelling
 
@@ -100,13 +100,13 @@ Until every point has a label there is no score. An unfinished labelling can be 
 | Missing | 0 | The retelling says nothing about it. |
 | Contradicted | 0 | The reader says something materially incompatible. This wins over partial, unless the reader clearly corrects themselves. |
 
-Recall coverage is `100 × (recalled + 0.5 × partial) / points`, rounded to a whole percent, halves up. Show the weighted score and the actual counts separately, for example “67% recall coverage · 3 recalled, 2 partial, 1 missing, 0 contradicted”. A contradiction means that the retelling conflicts with a saved key point. Check the source to establish which is right.
+The recall score is `100 × (recalled + 0.5 × partial) / points`, rounded to a whole percent, halves up. Show the weighted score and the actual counts separately, for example “67% · 3 recalled, 2 partial, 1 missing, 0 contradicted”. A contradiction means that the retelling conflicts with a saved key point. Check the source to establish which is right.
 
-A donut shows the number of points in each of the four labels, with the coverage in the middle. The counts beside it say the same without colour.
+A donut chart shows how many key points received each of the four labels, with the recall score in the middle. The counts beside it give the same information without relying on colour.
 
-Below 60% the page first says “Go through the whole lesson again, then retell it.” This limit is a product rule to try out and has no proven educational value. A higher score gets no advice of its own, because even a high score can hide a contradiction.
+Below 60% the page first says “Go through the whole lesson again, then retell it.” This limit is a product rule to try out and has no proven educational value. At 60% or above, if a key point is contradicted, the page says “Check the source where the key points and your retelling disagree.” Otherwise, if any points are missing or only partly recalled, it says “Review the points you missed or only partly recalled, then try again.” Even a high score can hide a contradiction.
 
-At every score, show the partial and missing points under “Study again” and the contradicted points under “Check against the source”. Omit empty groups. If every point was recalled, say “You recalled all your key points.”
+At every score, show the partial and missing points under “What to review” and the contradicted points under “Check against the source”. Omit empty groups. If every point was recalled, say “You recalled all your key points.”
 
 Two scores of one lesson can be compared only when the key points were the same. The list marks where they changed.
 

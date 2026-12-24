@@ -11,25 +11,67 @@ mkdir -p "$folder/backups"
 chmod 700 "$folder"
 [ -s "$folder/secret-key" ] || openssl rand -hex 32 >"$folder/secret-key"
 
+# Use the first supported language in the Mac's preference list.
+language=en
+for one in $(defaults read -g AppleLanguages 2>/dev/null |
+    tr -cs 'a-zA-Z0-9_-' '\n'); do
+    code=${one%%[-_]*}
+    case "$code" in
+        en | uk | ru)
+            language=$code
+            break
+            ;;
+    esac
+done
+case "$language" in
+uk)
+    on_mac="На цьому Mac:"
+    on_phone="На телефоні: "
+    open="З’єднання не зашифровано. Користуйся ним лише у своїй домашній мережі Wi-Fi."
+    stop="Щоб зупинити Living Ink, натисни Ctrl+C."
+    no_wifi="Не вдалося визначити IP-адресу цього Mac у мережі Wi-Fi. Під’єднай його до домашньої мережі Wi-Fi і спробуй ще раз."
+    usage="Запусти ./start або ./start phone"
+    ;;
+ru)
+    on_mac="На этом Mac:"
+    on_phone="На телефоне:"
+    open="Соединение не зашифровано. Пользуйся им только в своей домашней сети Wi-Fi."
+    stop="Чтобы остановить Living Ink, нажми Ctrl+C."
+    no_wifi="Не удалось определить IP-адрес этого Mac в сети Wi-Fi. Подключи его к домашней сети Wi-Fi и попробуй ещё раз."
+    usage="Запусти ./start или ./start phone"
+    ;;
+*)
+    on_mac="On this Mac: "
+    on_phone="On the phone:"
+    open="The connection is not encrypted. Use it only on your home Wi-Fi network."
+    stop="Press Ctrl+C to stop Living Ink."
+    no_wifi="Couldn’t determine this Mac’s IP address on the Wi-Fi network. Connect it to your home Wi-Fi and try again."
+    usage="Run ./start or ./start phone"
+    ;;
+esac
+
 address=
 case "${1:-}" in
 "" | manage) ;;
 phone)
-    wifi=$(networksetup -listallhardwareports | sed -n '/Wi-Fi/{n;s/^Device: //p;}')
-    address=$(ipconfig getifaddr "$wifi") || {
-        echo "This Mac has no Wi-Fi address. Connect it to your home Wi-Fi first." >&2
+    wifi=$(networksetup -listallhardwareports |
+        sed -n '/Wi-Fi/{n;s/^Device: //p;}')
+    if [ -z "$wifi" ] ||
+        ! address=$(ipconfig getifaddr "$wifi" 2>/dev/null) ||
+        [ -z "$address" ]; then
+        echo "$no_wifi" >&2
         exit 1
-    }
+    fi
     ;;
 *)
-    echo "Use ./start or ./start phone." >&2
+    echo "$usage" >&2
     exit 1
     ;;
 esac
 
 unset LIVING_INK_DEBUG
 LIVING_INK_SECRET_KEY=$(cat "$folder/secret-key")
-export LIVING_INK_SECRET_KEY LIVING_INK_HOME=1
+export LIVING_INK_SECRET_KEY LIVING_INK_HOME=1 LIVING_INK_CLI_LANGUAGE="$language"
 export LIVING_INK_DATABASE="$folder/living-ink.sqlite3"
 LIVING_INK_TIME_ZONE=$(readlink /etc/localtime | sed 's|.*/zoneinfo/||')
 export LIVING_INK_TIME_ZONE
@@ -41,12 +83,12 @@ if [ "${1:-}" = manage ]; then
 fi
 uv run --locked python manage.py prepare
 
-echo "On this Mac:  http://localhost:8000"
+echo "$on_mac http://localhost:8000"
 if [ -n "$address" ]; then
-    echo "On the phone: http://$address:8000"
-    echo "The connection is not encrypted. Use it only in your home Wi-Fi."
+    echo "$on_phone http://$address:8000"
+    echo "$open"
     caffeinate -i -w $$ & # the Mac stays awake until the server ends
 fi
-echo "Press Ctrl+C to stop."
+echo "$stop"
 exec uv run --locked gunicorn config.wsgi --workers 1 --threads 2 \
     --log-level warning --bind 127.0.0.1:8000 ${address:+--bind "$address:8000"}

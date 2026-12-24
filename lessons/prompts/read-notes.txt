@@ -26,6 +26,20 @@ Report up to three clear concerns. For each, give the page number
 (starting at 1), the statement as written and one short sentence
 explaining the concern in the language of the notes.
 
+Write explanations in natural, idiomatic language. In Ukrainian,
+avoid Russian calques. In both Ukrainian and Russian, avoid
+literal translations from English.
+
+If you address the reader, use informal singular "ты" in Russian
+and "ти" in Ukrainian. Avoid forms that imply the reader's gender.
+
+When referring to the reader's notes or key points, use
+"конспект" and "ключевая мысль" in Russian, or "нотатки" and
+"ключова думка" in Ukrainian. Inflect these terms naturally.
+
+Copy each quoted statement exactly as written, in its original
+language. Do not apply these style rules to quotations.
+
 Do not report a concern merely because the handwriting is unclear,
 the explanation is brief or you would have worded it differently.
 Do not claim to have checked the original source.
