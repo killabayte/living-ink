@@ -1,4 +1,4 @@
-<svg class="landscape" viewBox="{% if wide %}-136 -12 316 162{% else %}0 0 180 150{% endif %}" aria-hidden="true">
+<svg class="landscape" viewBox="{% if wide %}-136 -12 316 162{% else %}0 0 180 180{% endif %}" aria-hidden="true">
   <use href="#ink-valley"/>
   {% if source.pattern == "waves" %}
   <use href="#ink-sail"/>
@@ -7,5 +7,11 @@
   {% else %}
   <use href="#ink-stars" transform="translate(92 46) scale(2.3)" color="#532f43"/>
   {% endif %}
+  {% if wide %}
   <use href="#ink-shore"/>
+  {% else %}
+  <path fill="#0c303e" d="M0 149h180v31H0z"/>
+  <use href="#ink-fern" transform="translate(35 129) rotate(-35) scale(.85)" color="#edc877"/>
+  <use href="#ink-fern" transform="translate(157 129) scale(-.85 .85) rotate(-35)" color="#edc877"/>
+  {% endif %}
 </svg>

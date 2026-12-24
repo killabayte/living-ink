@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n l10n %}
+{% load i18n %}
 {% block content %}
 <div class="heading library-head">
   <h1>{% translate "Library" %}</h1>
@@ -16,15 +16,24 @@
 {% with count=library.sources|length %}
 <div class="shelf{% if count <= 2 %} covers{% endif %}">
   {% for source in library.sources %}
-  <a class="{% if forloop.first or count == 2 %}cover{% else %}spine{% endif %} {{ source.pattern }} {{ source.colours }}" style="--filled: {{ source.filled|unlocalize }}%" href="{% url 'source' source.lesson.pk %}">
-    {% if forloop.first or count == 2 %}{% include "lessons/landscape.html" %}{% endif %}
-    <strong{% if source.lesson.source|length > 32 %} class="long"{% elif source.lesson.source|length > 18 %} class="medium"{% endif %}>{{ source.lesson.source }}</strong>
+  {% with mastered=source.mastered total=source.entries|length %}
+  <a class="{% if forloop.first or count == 2 %}cover{% else %}spine{% if total >= 100 %} wider{% elif total >= 10 %} wide{% endif %}{% endif %} {{ source.pattern }} {{ source.colours }}" href="{% url 'source' source.lesson.pk %}">
+    {% if forloop.first or count == 2 %}
+    {% include "lessons/landscape.html" %}
+    <span class="tally-label" aria-hidden="true">{% translate "Mastered" %}</span>
+    {% else %}
     <svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#ink-{{ source.pattern }}"/></svg>
-    {% if source.is_complete %}
-    <svg class="feather" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#ink-quill"/></svg>
-    <span class="sr-only">{% if source.lesson.kind == "video" %}{% translate "All added videos are mastered" %}{% elif source.lesson.kind == "course" %}{% translate "All added lessons are mastered" %}{% else %}{% translate "All added chapters are mastered" %}{% endif %}</span>
     {% endif %}
+    <strong{% if source.lesson.source|length > 32 %} class="long"{% elif source.lesson.source|length > 18 %} class="medium"{% endif %}>{{ source.lesson.source }}</strong>
+    <span class="tally" aria-hidden="true">
+      {% if source.is_complete %}
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 4 4 8-9"/></svg>
+      {% endif %}
+      {{ mastered }}<span>/</span>{{ total }}
+    </span>
+    <span class="sr-only">{% blocktranslate %}Mastered {{ mastered }} of {{ total }}{% endblocktranslate %}</span>
   </a>
+  {% endwith %}
   {% endfor %}
 </div>
 {% endwith %}
