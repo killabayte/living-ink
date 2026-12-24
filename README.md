@@ -1,8 +1,8 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. On the owner's Mac, an AI model writes the key points, checks the retelling and judges how well the author was understood. Books stand on a shelf and fill with colour as their chapters are remembered.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. When the reader requests an AI check, Living Ink sends the lesson details, key points, retelling and any available video subtitles to Anthropic or OpenAI, depending on the selected model. The model can write the key points, check the retelling and assess how well the reader understood the author. Books stand on a shelf and fill with colour as their chapters are remembered.
 
-**Write it down, retell it, see what you missed.**
+**Write it down, retell it, see what you missed.** [Website](https://killabayte.github.io/living-ink/en/) · [Guide](https://killabayte.github.io/living-ink/en/guide.html) · [На русском](https://killabayte.github.io/living-ink/)
 
 Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader names a chapter or pastes a link to a video, and can photograph handwritten notes. Then they retell it from memory, by voice or by typing, and see which key points came back, which are missing and which they got wrong. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
 
@@ -33,19 +33,15 @@ The exercises are original examples. The project is independent of the named aut
 
 ## Run it on your Mac
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/). It fetches Python 3.13 if you do not have it. Then, in this folder:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and, for the AI, sign in to the [`claude` command](https://code.claude.com/docs/en/setup). Then:
 
 ```bash
+git clone https://github.com/killabayte/living-ink.git ~/living-ink
+cd ~/living-ink
 ./start
 ```
 
-The first start asks for a name and a password and prints the address. `Ctrl+C` stops the application. To update, run `git pull` and start again.
-
-**On your phone.** `./start phone` also opens the application to the Wi-Fi the Mac is in, prints the address for the phone, and keeps the Mac awake while it runs. Closing the lid can still put it to sleep. The connection is not encrypted, so use this only in your trusted home Wi-Fi and stop it before you change networks. Use a password that you use nowhere else and a private browser tab, and sign out when you are done.
-
-**AI.** Sign in to the [`claude` command](https://code.claude.com/docs/en/setup), and Opus 5.6 checks your retellings through your Claude subscription. Paste a YouTube link or name a book and its chapters, retell it, and press "Check with AI". For the first retelling of a lesson the AI also writes the key points. It uses the subtitles of the video. Without them it relies on its memory, so name the author and the chapters exactly. It labels each point, explains the label, and suggests up to three things to reconsider. It can be wrong. You can change every label. "Read my notes with AI" takes key points from photos of your notes and points out statements that look wrong. The page says what is sent and to which company. Without the command there are no AI buttons, and you type the key points yourself.
-
-To try another model, name it at the start: `LIVING_INK_MODEL=sonnet ./start`. The others are `astra`, `terra` and `luna`, which use the [`codex` command](https://learn.chatgpt.com/docs/codex/cli) and your Codex allowance.
+`./start phone` makes Living Ink accessible over your Mac’s Wi-Fi network. The connection is not encrypted. Use this mode only on a trusted home network, use a password you don’t use anywhere else, and press `Ctrl+C` to stop Living Ink before changing networks. Sign out when you’re done. The [guide](https://killabayte.github.io/living-ink/en/guide.html) goes through the first lesson step by step, on a phone and on a computer. It also covers notes, dictation, labels, deleting, other models and what to do when something doesn't work.
 
 **Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
 
@@ -73,8 +69,6 @@ To try another model, name it at the start: `LIVING_INK_MODEL=sonnet ./start`. T
 
 Run `./start` only after you see `Restore complete.` Check your lessons, photos and retellings. The new key signs out every browser. Everything written after the backup is missing, records you deleted since then are back and have to be deleted again, and an older password may apply. When all is well, delete the folder `before-restore`.
 
-**Forgotten password.** `./start manage changepassword NAME`
-
 ## Develop
 
 ```bash
@@ -101,6 +95,8 @@ The texts in the code are English. The Russian ones are in `config/locale/ru/LC_
 uv run python manage.py makemessages --locale ru --no-obsolete --no-wrap --add-location file --ignore .venv --ignore tests
 uv run python manage.py compilemessages --locale ru --ignore .venv
 ```
+
+The website is the folder `site/`: plain pages in Russian and, under `en/`, in English. Change both together. After the merge, `make publish-site` puts them online.
 
 Without `LIVING_INK_DEBUG=1` the application does not start until these are set. `./start` sets them for you.
 

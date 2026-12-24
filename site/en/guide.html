@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Living Ink — setup and your first lesson</title>
+  <meta name="description" content="How to install Living Ink on a Mac, open it on a phone, add a chapter, retell it from memory and read the result. Step by step, with examples.">
+  <meta name="theme-color" content="#fbf7ed">
+  <link rel="canonical" href="https://killabayte.github.io/living-ink/en/guide.html">
+  <link rel="alternate" hreflang="ru" href="https://killabayte.github.io/living-ink/guide.html">
+  <link rel="alternate" hreflang="en" href="https://killabayte.github.io/living-ink/en/guide.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Living Ink">
+  <meta property="og:url" content="https://killabayte.github.io/living-ink/en/guide.html">
+  <meta property="og:title" content="How to use Living Ink">
+  <meta property="og:description" content="Set up Living Ink on your Mac and check your first retelling with step-by-step instructions, screenshots and troubleshooting tips.">
+  <meta property="og:image" content="https://killabayte.github.io/living-ink/screens/en/add-computer.webp">
+  <meta property="og:image:alt" content="Adding a first lesson about Michael Faraday’s candle in Living Ink">
+  <meta property="og:image:width" content="1720">
+  <meta property="og:image:height" content="1374">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="manual">
+  <a class="skip" href="#first">Skip to the first lesson</a>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="../icon.svg" width="48" height="48" alt="">Living Ink</a>
+    <nav aria-label="Main menu">
+      <a href="./">Home</a>
+      <a class="extra" href="#help">Help</a>
+      <a href="../guide.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>How to use <em>Living Ink</em></h1>
+      <p class="lead">Living Ink runs on your Mac. To use it from a phone or another computer, leave the app running on your Mac and connect both devices to the same Wi-Fi network.</p>
+    </div>
+
+    <div class="chapters">
+      <nav class="toc" id="contents" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol role="list">
+          <li><a href="#first">Your first lesson</a></li>
+          <li><a href="#start">Use Living Ink on a Mac or phone</a></li>
+          <li><a href="#add">Add a book, a course or a video</a></li>
+          <li><a href="#notes">Handwritten notes</a></li>
+          <li><a href="#voice">Dictate your retelling</a></li>
+          <li><a href="#result">Understand your score</a></li>
+          <li><a href="#shelf">Shelf, drops and awards</a></li>
+          <li><a href="#delete">Delete what you don’t need</a></li>
+          <li>
+            <a href="#data">Where your data goes</a>
+            <ul role="list">
+              <li><a href="#model">Choose a model</a></li>
+              <li><a href="#backup">Backups</a></li>
+            </ul>
+          </li>
+          <li><a href="#help">If something doesn’t work</a></li>
+        </ol>
+      </nav>
+
+      <nav class="ribbon" aria-label="Quick links">
+        <a href="#contents">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/>
+          </svg>
+          Contents
+        </a>
+        <a href="#help">Help</a>
+      </nav>
+
+      <article>
+        <section id="first">
+          <h2>Your first lesson</h2>
+          <p>You only need to install Living Ink once. For your first lesson, choose a chapter you know well. We’ll use the first lecture from Michael Faraday’s “The Chemical History of a Candle”.</p>
+
+          <h3>1. Install Living Ink on a Mac</h3>
+          <p>You’ll need macOS 13 or later. This walkthrough uses Claude to check your retelling, which requires Claude Pro or higher. You can also <a href="#model">choose another model</a> or work without AI by writing the key points and scoring your retelling yourself.</p>
+          <p class="callout"><strong>How to enter commands.</strong> Press <kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>Space</kbd>, type “Terminal” and press <kbd>Return</kbd>. Each dark box contains one command, even if it wraps onto several lines. Copy the whole command, paste it into Terminal with <kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>V</kbd> and press <kbd>Return</kbd>. Wait for instructions or for the prompt to return. It usually ends in <code>%</code> or <code>$</code>.</p>
+
+          <ol>
+            <li>
+              <p>Install <strong>uv</strong>. It fetches the right version of Python.</p>
+              <pre><code tabindex="0">curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+            </li>
+            <li>
+              <p>To check your retelling with Claude, install <strong>Claude Code</strong>. If you aren’t using Claude, skip this command.</p>
+              <pre><code tabindex="0">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+            </li>
+            <li>
+              <p>In Terminal, press <kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>N</kbd> to open a new window. If you aren’t using Claude, go to step 4. Otherwise, enter the following command to sign in.</p>
+              <pre><code tabindex="0">claude</code></pre>
+              <p>Follow the prompts to sign in. Then return to Terminal and enter the following command at the Claude prompt to exit.</p>
+              <pre><code tabindex="0">/exit</code></pre>
+            </li>
+            <li>
+              <p>Download Living Ink. This creates a folder called <code>living-ink</code> in your home folder.</p>
+              <pre><code tabindex="0">git clone https://github.com/killabayte/living-ink.git ~/living-ink</code></pre>
+              <p>If macOS offers to install the command line tools, accept. Wait until they are installed and repeat the command above.</p>
+            </li>
+            <li>
+              <p>Open the app folder in Terminal.</p>
+              <pre><code tabindex="0">cd ~/living-ink</code></pre>
+              <p>Start Living Ink.</p>
+              <pre><code tabindex="0">./start</code></pre>
+              <p>The first time you start Living Ink, choose a username and a password of at least 12 characters. You’ll use them to sign in. Keep this Terminal window open while you use Living Ink.</p>
+            </li>
+            <li>
+              <p>On this Mac, open <a href="http://localhost:8000">http://localhost:8000</a> in your browser and sign in with your new username and password. The app opens in Russian. Select “English” at the bottom of the page. On a phone, use <a href="#start">a different address</a>.</p>
+            </li>
+          </ol>
+
+          <h3>2. Add a chapter</h3>
+          <p>In the library, select <strong>“Add”</strong>. Expand “Book, course or video details” and choose “Book” under “Kind”.</p>
+          <p>Enter “Michael Faraday, The Chemical History of a Candle” as the author and title. Under “Chapter or lesson”, enter “Lecture 1. The candle and its flame”. Select <strong>“Save”</strong>. Precise titles help the AI identify the right source.</p>
+          <figure class="on-computer">
+            <a href="../screens/en/add-computer.webp">
+              <img src="../screens/en/add-computer.webp" width="1720" height="1374" loading="lazy" alt="The form “New lesson” on a Mac. “Book” is chosen, and the author, the title and the chapter about the candle are filled in. The field for a YouTube link is empty.">
+              A new lesson on a computer
+            </a>
+          </figure>
+          <figure class="phone on-phone">
+            <a href="../screens/en/add-phone.webp">
+              <img src="../screens/en/add-phone.webp" width="780" height="1444" loading="lazy" alt="The form “New lesson” on a phone. “Book” is chosen, and the author, the title and the chapter about the candle are filled in. The field for a YouTube link is empty.">
+              A new lesson on a phone
+            </a>
+          </figure>
+
+          <div class="pair">
+            <div>
+              <h3>3. Retell it from memory</h3>
+              <p>Close the book and select <strong>“Retell from memory”</strong>. Type in the “Your retelling” field or <a href="#voice">turn on dictation</a>. Explain the chapter as you would to a friend.</p>
+              <p>Read the text through and press <strong>“Submit retelling”</strong>. You can’t change the text afterwards. Drafts aren’t saved.</p>
+              <figure class="phone">
+                <a href="../screens/en/retell-phone.webp">
+                  <img src="../screens/en/retell-phone.webp" width="780" height="1688" loading="lazy" alt="On a phone, the box “Your retelling” already has text in it. Below are “How to dictate” and the button “Submit retelling”.">
+                  A retelling before it is submitted
+                </a>
+              </figure>
+            </div>
+            <div>
+              <h3>4. See what you remember</h3>
+              <p>Select <strong>“Check with AI”</strong>. You’ll usually get your results in under a minute. You’ll see which points you recalled, which you missed and where you made a mistake.</p>
+              <p>Check anything you’re unsure about against the book. See <a href="#result">“Understand your score”</a> to learn how to correct an AI mistake. Try retelling the chapter again after a break.</p>
+              <figure class="phone">
+                <a href="../screens/en/result-phone.webp">
+                  <img src="../screens/en/result-phone.webp" width="780" height="1492" loading="lazy" alt="A personal best of 92%. 11 of 12 points are recalled. Six drops for the better result and the pause.">
+                  The result of the check
+                </a>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="start">
+          <h2>Use Living Ink on a Mac or phone</h2>
+          <p>If Living Ink is already running, press <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd> in its Terminal window to stop it. Open a new Terminal window <strong>on the Mac</strong> and follow the instructions for the device you want to use.</p>
+          <div class="pair">
+            <div>
+              <h3>On the Mac</h3>
+              <p>Open the app folder and start Living Ink.</p>
+              <pre><code tabindex="0">cd ~/living-ink</code></pre>
+              <pre><code tabindex="0">./start</code></pre>
+              <p>On this Mac, open <a href="http://localhost:8000">http://localhost:8000</a> in a browser.</p>
+            </div>
+            <div>
+              <h3>On a phone</h3>
+              <p>To connect a phone, tablet or another computer, include <code>phone</code> when you start the app.</p>
+              <pre><code tabindex="0">cd ~/living-ink</code></pre>
+              <pre><code tabindex="0">./start phone</code></pre>
+              <p>Terminal shows an address such as <code>http://192.168.1.20:8000</code>. Enter the exact address you see in Terminal in your phone’s browser, including <code>http://</code>. Keep both devices on the same Wi-Fi network and leave your Mac’s lid open.</p>
+            </div>
+          </div>
+          <p class="callout"><strong>The connection to the phone is not encrypted.</strong> Use this mode only on a trusted home network. Choose a password you don’t use anywhere else. Sign out when you’re done. Before changing networks, stop Living Ink by pressing <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd> in Terminal.</p>
+          <p><strong>To stop the application,</strong> press <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd> in Terminal. To update it, enter the command below in the same window, then start the application again.</p>
+          <pre><code tabindex="0">git pull</code></pre>
+          <p>Switch between Russian and English at the bottom of any page in Living Ink.</p>
+        </section>
+
+        <section id="add">
+          <h2>Add a book, a course or a video</h2>
+          <h3>A book or a course</h3>
+          <p>Add one chapter or lesson at a time. In the library, select “Add”, choose a book or course, fill in the details and select “Save”. For the next chapter, open the book on the shelf and select <strong>“Add a chapter”</strong>. Living Ink fills in the author and title for you.</p>
+          <figure class="phone">
+            <a href="../screens/en/book-phone.webp">
+              <img src="../screens/en/book-phone.webp" width="780" height="1592" loading="lazy" alt="The page of the book “The Chemical History of a Candle”. Lecture 1 has 92%, lecture 2 has 80%, lecture 3 says “Start”. On the right there is a link “Add a chapter”.">
+              A book and its chapters on a phone
+            </a>
+          </figure>
+          <h3>A YouTube video</h3>
+          <p>In the library, select “Add”. Paste the link into “YouTube link” and select <strong>“Save”</strong>. Living Ink fills in the channel name and video title. If the video has subtitles, the AI uses them to check your retelling.</p>
+          <h3>Key points</h3>
+          <p>If you use AI, you don’t have to write the key points yourself. If the lesson has no key points yet, the AI will identify them during the first check, save them in the lesson and compare your retelling with them. Your retelling is sent to the AI for this check too.</p>
+        </section>
+
+        <section id="notes">
+          <h2>Handwritten notes</h2>
+          <p>Take one photo per page. You can add up to 10 photos per lesson, each up to 10 MB. Use even lighting and take the photo from directly above so the page fills the frame.</p>
+          <div class="pair">
+            <div>
+              <h3>On a phone</h3>
+              <p>Open the lesson and tap <strong>“Photo of a page”</strong>. Take a photo or choose one from your phone. Then tap “Add the page”.</p>
+            </div>
+            <div>
+              <h3>On a computer</h3>
+              <p>Transfer the photo to your computer. Open the lesson, choose the file under <strong>“Photo of a page”</strong> and select “Add the page”.</p>
+            </div>
+          </div>
+          <p>Once you’ve added all the pages, select <strong>“Read my notes with AI”</strong>. The AI suggests key points and flags possible mistakes. Compare the suggestions with your notes, make any corrections and save the key points.</p>
+          <figure class="phone">
+            <a href="../screens/en/notes-phone.webp">
+              <img src="../screens/en/notes-phone.webp" width="780" height="1480" loading="lazy" alt="The section “Notes” on a phone. Under the button “Read my notes with AI” there is a photo of a page about the candle, with a drawing.">
+              Notes in a lesson on a phone
+            </a>
+          </figure>
+        </section>
+
+        <section id="voice">
+          <h2>Dictate your retelling</h2>
+          <p>Select the “Your retelling” field and turn on dictation. Describe what you remember in your own words, in any order.</p>
+          <dl>
+            <dt>iPhone and iPad</dt>
+            <dd>Tap the microphone on the keyboard. If you don’t see it, go to Settings → General → Keyboard and enable dictation. After 30 seconds of silence, dictation stops. Tap the microphone again to continue.</dd>
+            <dt>Android</dt>
+            <dd>Tap the microphone on the keyboard. If it’s missing, enable voice typing in your keyboard settings.</dd>
+            <dt>Mac</dt>
+            <dd>In your browser’s menu bar, choose Edit → Start Dictation. If dictation is off, go to System Settings → Keyboard → Dictation and turn it on.</dd>
+            <dt>Windows</dt>
+            <dd>Press <kbd>Windows</kbd>&nbsp;+&nbsp;<kbd>H</kbd>.</dd>
+          </dl>
+          <p>Your device or its manufacturer’s dictation service converts your speech to text. Living Ink receives only the text.</p>
+          <p class="callout"><strong>Keep the page open until you submit.</strong> Living Ink doesn’t save drafts. Read through the text and correct any dictation errors before submitting.</p>
+        </section>
+
+        <section id="result">
+          <h2>Understand your score</h2>
+          <p>Living Ink gives each key point one of four labels.</p>
+          <dl>
+            <dt>Recalled</dt>
+            <dd>You captured the main idea, even if you used different words.</dd>
+            <dt>Partial</dt>
+            <dd>You got part of the idea right but left out something important. You get half credit.</dd>
+            <dt>Missing</dt>
+            <dd>The point is not in your retelling.</dd>
+            <dt>Contradicted</dt>
+            <dd>What you said disagrees with the key point. Check the source.</dd>
+          </dl>
+          <p>The percentage shows how many of the key points you captured. For example, 11 out of 12 gives you 92%. The score covers only those points. Below it, the AI comments on your interpretation of the author’s ideas, suggests what to reread and asks a question to think about.</p>
+          <p class="callout"><strong>The AI can be wrong.</strong> If a label looks wrong, press “See quote or change label”. Choose another label and press “Save labels”. The AI won’t change your choice.</p>
+          <figure class="on-computer">
+            <a href="../screens/en/label-computer.webp">
+              <img src="../screens/en/label-computer.webp" width="1720" height="704" loading="lazy" alt="Next to the quote about the liquid wax the four labels are open. “Contradicted” is chosen.">
+              Changing a label on a computer
+            </a>
+          </figure>
+          <figure class="phone on-phone">
+            <a href="../screens/en/label-phone.webp">
+              <img src="../screens/en/label-phone.webp" width="780" height="944" loading="lazy" alt="Next to the quote about the liquid wax the four labels are open. “Contradicted” is chosen.">
+              Changing a label on a phone
+            </a>
+          </figure>
+        </section>
+
+        <section id="shelf">
+          <h2>Shelf, drops and awards</h2>
+          <p>Each chapter you master adds colour to the book on your shelf. You master a chapter when your best retelling earns at least 8 drops.</p>
+          <figure class="on-computer">
+            <a href="../screens/en/library-computer.webp">
+              <img src="../screens/en/library-computer.webp" width="1720" height="1844" loading="lazy" alt="The library on a computer. Six spines stand on the shelf. Below them are the level “Seeker” and a card “Time to review”.">
+              The library on a computer
+            </a>
+          </figure>
+          <figure class="phone on-phone">
+            <a href="../screens/en/library-phone.webp">
+              <img src="../screens/en/library-phone.webp" width="780" height="1712" loading="lazy" alt="The library on a phone. Six spines stand on the shelf. Below them are the level “Seeker” and a card “Time to review”.">
+              The library on a phone
+            </a>
+          </figure>
+          <h3>When to review a chapter</h3>
+          <p>Look below the shelf for your next step. You might see a prompt to check a retelling, review a chapter or start a new one. Once your latest retelling has been scored, the review interval is counted from when you submitted it. If it earned fewer than 5 drops, the chapter returns after 1 day. For 5 drops or more, the interval depends on your review bonus. With no bonus yet, it’s 7 days. With 3 bonus drops, it’s 30 days. Once you’ve earned all 5 bonus drops, the chapter returns after 1 day if you earned fewer than 8 drops, and there are no further reminders if you earned 8 or more.</p>
+          <h3>Drops of ink</h3>
+          <p>You earn one drop for every full 10% of your retelling score, up to 10 drops. If any point is labelled “Contradicted” or the assessment of your understanding includes corrections, that retelling can earn at most 7 drops. Your best result counts towards the chapter, and review bonuses can add up to 5 more drops.</p>
+          <p>When you beat your previous best, you earn the difference. In the <a href="../screens/en/result-phone.webp">first lesson screenshot</a>, the score rose from 67% to 92%. That’s an improvement from 6 to 9 drops, so the new record earned 3 drops.</p>
+          <p>The other 3 drops in the screenshot are a bonus for reviewing after 8 days. You earn it when at least 7 days have passed since your last retelling, that retelling was worth at least 5 drops and the new one is worth at least 8. After a break of 30 days, the total bonus rises to 5 under the same conditions. If you already earned 3, you get 2 more.</p>
+          <h3>Levels</h3>
+          <dl>
+            <dt>Reader</dt>
+            <dd>Starting level</dd>
+            <dt>Learner</dt>
+            <dd>10 drops</dd>
+            <dt>Seeker</dt>
+            <dd>35 drops</dd>
+            <dt>Scholar</dt>
+            <dd>80 drops</dd>
+            <dt>Master of the Pen</dt>
+            <dd>150 drops</dd>
+            <dt>Keeper</dt>
+            <dd>300 drops</dd>
+          </dl>
+          <h3>Awards</h3>
+          <dl>
+            <dt>First drop</dt>
+            <dd>Earn your first drop of ink</dd>
+            <dt>No gaps</dt>
+            <dd>Earn 10 drops for a single retelling, excluding bonuses</dd>
+            <dt>Leap</dt>
+            <dd>Beat your best score for a chapter by at least 3 drops</dd>
+            <dt>A week later</dt>
+            <dd>Earn a review bonus after at least 7 days</dd>
+            <dt>Long memory</dt>
+            <dd>Earn a review bonus after at least 30 days</dd>
+            <dt>Triptych</dt>
+            <dd>Master three chapters from the same source</dd>
+            <dt>Wide horizon</dt>
+            <dd>Master a book chapter, a course lesson and a video</dd>
+          </dl>
+        </section>
+
+        <section id="delete">
+          <h2>Delete what you don’t need</h2>
+          <p>At the bottom of the library, select <strong>“Delete items”</strong>. Select a title to see what’s inside. Tick the books, courses, lessons, individual retellings or photos you want to delete.</p>
+          <p>Select <strong>“Review selection”</strong>. Check the list before confirming. You can still change your mind. Once you delete a retelling, its drops no longer count. Earlier backups may still contain it.</p>
+          <figure class="on-computer">
+            <a href="../screens/en/delete-computer.webp">
+              <img src="../screens/en/delete-computer.webp" width="1720" height="2756" loading="lazy" alt="The page “Delete items”. The book about the candle is open, and one old retelling in it is ticked. Below, the lesson about the Moon is ticked.">
+              A selection on a computer
+            </a>
+          </figure>
+          <figure class="phone on-phone">
+            <a href="../screens/en/delete-phone.webp">
+              <img src="../screens/en/delete-phone.webp" width="780" height="1938" loading="lazy" alt="The page “Delete items” on a phone. The book about the candle is open, and one old retelling in it is ticked.">
+              A selection on a phone
+            </a>
+          </figure>
+          <p>You can also open a lesson, retelling or photo and delete it from its own page.</p>
+          <h3>Remove the app and all its data</h3>
+          <p class="callout"><strong>This also removes your Living Ink account and the backups in the app’s data folder.</strong> Copies on other drives will remain.</p>
+          <ol>
+            <li>Stop Living Ink by pressing <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd> in the Terminal window where it’s running. To keep all your records, including the latest changes, copy the entire <code>~/Library/Application Support/Living Ink</code> folder to an encrypted external drive and verify the copy before continuing.</li>
+            <li>In Finder, press <kbd>⇧</kbd>&nbsp;+&nbsp;<kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>G</kbd>, paste <code>~/Library/Application Support</code> and press <kbd>Return</kbd>. Move only the <code>Living Ink</code> folder to the Trash.</li>
+            <li>Use the same shortcut, enter <code>~/</code> and press <kbd>Return</kbd> to open your home folder. Move the app folder, <code>living-ink</code>, to the Trash.</li>
+            <li>If you’re sure you no longer need the files, open the Trash and permanently delete just those two folders. You won’t be able to undo this.</li>
+          </ol>
+        </section>
+
+        <section id="data">
+          <h2>Where your data goes</h2>
+          <p>Lessons, photos and retellings are on your Mac, in the folder <code>~/Library/Application Support/Living Ink</code>. Living Ink has no server of its own.</p>
+          <p>Living Ink sends data to your chosen AI provider only when you press an AI button. By default, that provider is Anthropic, through your Claude account. Requests to YouTube are separate.</p>
+          <dl>
+            <dt>Check with AI</dt>
+            <dd>The source type and title, chapter title, your retelling, the key points and any available video subtitles.</dd>
+            <dt>Read my notes with AI</dt>
+            <dd>The photos of the pages and the saved key points.</dd>
+            <dt>YouTube link</dt>
+            <dd>When you save a link, Living Ink asks YouTube for the channel name and video title. When you check with AI, it asks for the subtitles.</dd>
+          </dl>
+          <h3 id="model">Choose a model</h3>
+          <p>Living Ink uses Opus 5.6 by default. To switch to Sonnet, stop Living Ink and run the following command from the app folder. Both models use your Claude account.</p>
+          <pre><code tabindex="0">LIVING_INK_MODEL=sonnet ./start</code></pre>
+          <p>To use Codex, replace <code>sonnet</code> with <code>astra</code>, <code>terra</code> or <code>luna</code>. You’ll need the <code>codex</code> command and an OpenAI account. With these models, pressing an AI button sends the data to OpenAI.</p>
+          <h3 id="backup">Backups</h3>
+          <p>There’s no backup on the very first start. On subsequent starts, Living Ink backs up the database if there’s no backup for today or if the database structure needs updating. It keeps the five most recent backups in <code>~/Library/Application Support/Living Ink/backups</code> on the same drive as your records. A backup doesn’t include changes made after it was created. To protect against drive failure, regularly copy the newest backup to an encrypted external drive.</p>
+          <p>For step-by-step instructions, see <a href="https://github.com/killabayte/living-ink#run-it-on-your-mac">how to restore a backup</a> in the GitHub README.</p>
+        </section>
+
+        <section id="help">
+          <h2>If something doesn’t work</h2>
+          <details>
+            <summary>The page won’t open on my phone</summary>
+            <p>Make sure you started Living Ink with <code>./start phone</code> on your Mac and both devices are on the same Wi-Fi network. Guest networks often block connections between devices.</p>
+            <p>Check the address in Terminal. It can change. Enter the full address, including <code>http://</code>. If macOS asks whether Python can accept incoming connections, allow it on your trusted home network.</p>
+          </details>
+          <details>
+            <summary>There are no AI buttons</summary>
+            <p>If you selected <code>astra</code>, <code>terra</code> or <code>luna</code>, check that the <code>codex</code> command is installed and restart Living Ink with the selected model. For the default model or <code>sonnet</code>, check whether Claude Code is installed in a new Terminal window.</p>
+            <pre><code tabindex="0">claude --version</code></pre>
+            <p>If the command is not found, <a href="#first">install Claude Code</a> again. Then restart Living Ink.</p>
+          </details>
+          <details>
+            <summary>“Sign in to Claude”</summary>
+            <p>Start Claude in a new Terminal window.</p>
+            <pre><code tabindex="0">claude</code></pre>
+            <p>Sign in to your account and try again.</p>
+          </details>
+          <details>
+            <summary>“You’ve reached your usage limit”</summary>
+            <p>You’ve reached the usage limit for the selected AI service. The retelling is saved, and you can check it later.</p>
+          </details>
+          <details>
+            <summary>The AI doesn’t know the source</summary>
+            <p>Check the author, the title and the chapter. Add a link to a video with subtitles or save the key points from your notes. If you have photos of your notes, select “Read my notes with AI”, review the suggested key points and save them. Then try checking your retelling again.</p>
+          </details>
+          <details>
+            <summary>You can’t sign in to Living Ink</summary>
+            <p>After five failed attempts, sign-in is blocked for up to 15 minutes. If you need a new password, open a new Terminal window and go to the app folder.</p>
+            <pre><code tabindex="0">cd ~/living-ink</code></pre>
+            <p>In the next line, replace <code>NAME</code> with your name in Living Ink, then press <kbd>Return</kbd>.</p>
+            <pre><code tabindex="0">./start manage changepassword NAME</code></pre>
+          </details>
+          <p>If this didn’t help, <a href="https://github.com/killabayte/living-ink/issues">write on GitHub</a>. That page is public. Don’t attach private notes.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="./"><img src="../icon.svg" width="48" height="48" loading="lazy" alt="">Living Ink</a>
+    <nav aria-label="Footer links">
+      <a href="https://github.com/killabayte/living-ink">GitHub</a>
+      <a href="../guide.html" lang="ru" hreflang="ru">Русский</a>
+    </nav>
+  </footer>
+
+  <script>
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const en = document.documentElement.lang.startsWith("en");
+      for (const code of document.querySelectorAll("pre > code")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-live", "polite");
+        const label = en ? "Copy" : "Скопировать";
+        button.textContent = label;
+        button.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = en ? "Copied" : "Скопировано";
+          } catch {
+            button.textContent = en ? "Select and copy the text" : "Выдели и скопируй текст";
+          }
+          setTimeout(() => { button.textContent = label; }, 2500);
+        };
+        code.after(button);
+      }
+    }
+  </script>
+</body>
+</html>
