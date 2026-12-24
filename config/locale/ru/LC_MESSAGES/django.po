@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 21:33+0000\n"
+"POT-Creation-Date: 2026-12-24 10:31+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -51,6 +51,86 @@ msgstr "ИИ не смог прочитать конспект. Попробуй
 #: lessons/ai.py
 msgid "The AI could not check your retelling. Your own labels are saved. Try again or label by hand."
 msgstr "ИИ не смог проверить пересказ. Твои оценки сохранены. Попробуй ещё раз или оцени вручную."
+
+#: lessons/experience.py
+msgid "Reader"
+msgstr "Читатель"
+
+#: lessons/experience.py
+msgid "Learner"
+msgstr "Ученик"
+
+#: lessons/experience.py
+msgid "Seeker"
+msgstr "Искатель"
+
+#: lessons/experience.py
+msgid "Scholar"
+msgstr "Знаток"
+
+#: lessons/experience.py
+msgid "Master of the Pen"
+msgstr "Мастер пера"
+
+#: lessons/experience.py
+msgid "Keeper"
+msgstr "Хранитель"
+
+#: lessons/experience.py
+msgid "First step"
+msgstr "Первый шаг"
+
+#: lessons/experience.py
+msgid "Earn experience for a retelling"
+msgstr "Получи опыт за пересказ"
+
+#: lessons/experience.py
+msgid "No gaps"
+msgstr "Без пробелов"
+
+#: lessons/experience.py
+msgid "Earn 10 XP for a single retelling, excluding bonuses"
+msgstr "Набери 10 опыта за один пересказ без учёта бонуса"
+
+#: lessons/experience.py
+msgid "Leap"
+msgstr "Рывок"
+
+#: lessons/experience.py
+msgid "Beat your personal best for a chapter by at least 3 XP"
+msgstr "Улучши свой рекорд по главе хотя бы на 3 опыта"
+
+#: lessons/experience.py
+msgid "A week later"
+msgstr "Неделю спустя"
+
+#: lessons/experience.py
+msgid "Remember a chapter after 7 days"
+msgstr "Бонус за повтор через 7 дней или позже"
+
+#: lessons/experience.py
+msgid "Long memory"
+msgstr "Долгая память"
+
+#: lessons/experience.py
+msgid "Remember a chapter after 30 days"
+msgstr "Бонус за повтор через 30 дней или позже"
+
+#: lessons/experience.py
+msgid "Triptych"
+msgstr "Триптих"
+
+#: lessons/experience.py
+msgid "Master three chapters of one source"
+msgstr "Три освоенные главы из одного источника"
+
+#: lessons/experience.py
+msgid "Wide horizon"
+msgstr "Кругозор"
+
+#: lessons/experience.py
+msgid "Master a book, a course and a video chapter"
+msgstr "Освоены глава книги, урок курса и видео"
 
 #: lessons/forms.py
 msgid "YouTube link (optional)"
@@ -114,86 +194,6 @@ msgstr "Пересказ может быть не длиннее 20 000 знак
 #: lessons/forms.py
 msgid "Your retelling hasn’t been saved. This lesson needs 3 to 12 key points. Keep this page open while you add them in another tab."
 msgstr "Пересказ не сохранён. Для этого урока нужно от 3 до 12 ключевых мыслей. Не закрывай эту страницу и добавь их в другой вкладке."
-
-#: lessons/ink.py
-msgid "Reader"
-msgstr "Читатель"
-
-#: lessons/ink.py
-msgid "Learner"
-msgstr "Ученик"
-
-#: lessons/ink.py
-msgid "Seeker"
-msgstr "Искатель"
-
-#: lessons/ink.py
-msgid "Scholar"
-msgstr "Знаток"
-
-#: lessons/ink.py
-msgid "Master of the Pen"
-msgstr "Мастер пера"
-
-#: lessons/ink.py
-msgid "Keeper"
-msgstr "Хранитель"
-
-#: lessons/ink.py
-msgid "First drop"
-msgstr "Первая капля"
-
-#: lessons/ink.py
-msgid "Earn a drop of ink"
-msgstr "Хотя бы одна капля чернил"
-
-#: lessons/ink.py
-msgid "No gaps"
-msgstr "Без пробелов"
-
-#: lessons/ink.py
-msgid "Earn 10 drops for one result"
-msgstr "10 капель за один пересказ без учёта бонуса"
-
-#: lessons/ink.py
-msgid "Leap"
-msgstr "Рывок"
-
-#: lessons/ink.py
-msgid "Beat your best result for a chapter by 3 drops"
-msgstr "Рост рекорда главы минимум на 3 капли"
-
-#: lessons/ink.py
-msgid "A week later"
-msgstr "Неделю спустя"
-
-#: lessons/ink.py
-msgid "Remember a chapter after 7 days"
-msgstr "Бонус за повтор через 7 дней или позже"
-
-#: lessons/ink.py
-msgid "Long memory"
-msgstr "Долгая память"
-
-#: lessons/ink.py
-msgid "Remember a chapter after 30 days"
-msgstr "Бонус за повтор через 30 дней или позже"
-
-#: lessons/ink.py
-msgid "Triptych"
-msgstr "Триптих"
-
-#: lessons/ink.py
-msgid "Master three chapters of one source"
-msgstr "Три освоенные главы из одного источника"
-
-#: lessons/ink.py
-msgid "Wide horizon"
-msgstr "Кругозор"
-
-#: lessons/ink.py
-msgid "Master a book, a course and a video chapter"
-msgstr "Освоены глава книги, урок курса и видео"
 
 #: lessons/models.py
 msgid "Book"
@@ -446,14 +446,6 @@ msgstr "Оставить"
 msgid "Delete"
 msgstr "Удалить"
 
-#: templates/lessons/drops.html
-msgid "Total drops:"
-msgstr "Всего капель:"
-
-#: templates/lessons/drops.html
-msgid "Drops:"
-msgstr "Капли:"
-
 #: templates/lessons/goal.html
 msgid "Time to review"
 msgstr "Время повторить"
@@ -529,8 +521,8 @@ msgid "Add a chapter"
 msgstr "Добавить главу"
 
 #: templates/lessons/gone.html
-msgid "Drops from deleted retellings no longer count. Your level and awards may change."
-msgstr "Капли за удалённые пересказы больше не учитываются. Твой уровень и награды могут измениться."
+msgid "Experience from deleted retellings no longer counts. Your level and awards may change."
+msgstr "Опыт за удалённые пересказы больше не учитывается. Твой уровень и награды могут измениться."
 
 #: templates/lessons/gone.html
 msgid "You can’t undo this in Living Ink."
@@ -829,8 +821,8 @@ msgid "For improving from %(before)s%% to %(now)s%%"
 msgstr "За рост с %(before)s%% до %(now)s%%"
 
 #: templates/lessons/retelling.html
-msgid "For a better result in drops"
-msgstr "За лучший результат в каплях"
+msgid "For a new XP record"
+msgstr "За новый рекорд по опыту"
 
 #: templates/lessons/retelling.html
 #, python-format
@@ -839,16 +831,16 @@ msgstr "За повтор через %(days)s дн."
 
 #: templates/lessons/retelling.html
 #, python-format
-msgid "The first drop for this chapter takes %(percent)s%% before rounding."
-msgstr "Первая капля за эту главу — за %(percent)s%% до округления."
+msgid "To earn XP for this chapter, you need at least %(percent)s%% before rounding."
+msgstr "Чтобы получить опыт за главу, нужно набрать хотя бы %(percent)s%% до округления."
 
 #: templates/lessons/retelling.html
-msgid "Your drop total stays the same."
-msgstr "Количество капель не изменилось."
+msgid "Your XP total hasn’t changed."
+msgstr "Опыта не прибавилось."
 
 #: templates/lessons/retelling.html
-msgid "With a contradiction or a correction from the AI, the limit for this retelling is seven drops."
-msgstr "Если есть противоречие или поправка ИИ, за пересказ можно получить до семи капель."
+msgid "If you contradict a key point or the AI suggests a correction, you can earn at most 7 XP for this retelling."
+msgstr "Если в пересказе есть противоречие или ИИ предложил исправление, за пересказ можно получить не больше 7 опыта."
 
 #: templates/lessons/retelling.html
 msgid "The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct."
@@ -1153,6 +1145,18 @@ msgstr "ИИ отвечает по памяти и может ошибаться
 #, python-format
 msgid "Answered by %(model)s"
 msgstr "Ответила модель %(model)s"
+
+#: templates/lessons/xp.html
+msgid "Experience"
+msgstr "Опыт"
+
+#: templates/lessons/xp.html
+msgid "Total experience:"
+msgstr "Всего опыта:"
+
+#: templates/lessons/xp.html
+msgid "Experience:"
+msgstr "Опыт:"
 
 #: templates/registration/login.html
 msgid "Sign in"

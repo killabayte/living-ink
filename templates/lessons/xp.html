@@ -1,0 +1,10 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+<span class="xp">
+  {% if word %}{% translate "Experience" %}{% else %}<span class="sr-only">{% if overall %}{% translate "Total experience:" %}{% else %}{% translate "Experience:" %}{% endif %} </span>{% endif %}
+  {% if plus %}+{% endif %}{{ amount }}{% if LANGUAGE_CODE == "en" and not word and not overall %} XP{% endif %}
+  {% if not overall %}
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path d="M10 0Q11 6 16 7 11 8 10 14 9 8 4 7 9 6 10 0M1 9q6 1 9 8 3-7 9-8l-1 5q-5 1-8 5-3-4-8-5Z"/>
+  </svg>
+  {% endif %}
+</span>

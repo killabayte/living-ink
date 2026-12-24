@@ -9,17 +9,20 @@
     <h2>{{ reward.level.name }}</h2>
     <p class="balance">
       {% if reward.gained %}
-      {% include "lessons/drops.html" with amount=reward.gained plus=True %}
-      <span aria-hidden="true">·</span>
+      {% include "lessons/xp.html" with amount=reward.gained plus=True word=True %}
+      <span class="total">
+        <span aria-hidden="true">{% translate "Total" %}</span>
+        {% include "lessons/xp.html" with amount=reward.total overall=True %}
+      </span>
+      {% else %}
+      {% include "lessons/xp.html" with amount=reward.total word=True %}
       {% endif %}
-      <span aria-hidden="true">{% translate "Total" %}</span>
-      {% include "lessons/drops.html" with amount=reward.total overall=True %}
     </p>
     {% if reward.next and not reward.is_new_level %}
     <div class="progress" aria-hidden="true"><div style="width: {{ reward.progress|unlocalize }}%"></div></div>
     <p class="remaining">
       {% blocktranslate with name=reward.next.name %}To reach {{ name }}{% endblocktranslate %}
-      {% include "lessons/drops.html" with amount=reward.missing %}
+      {% include "lessons/xp.html" with amount=reward.missing %}
     </p>
     {% endif %}
   </div>

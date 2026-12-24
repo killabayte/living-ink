@@ -8,6 +8,6 @@
   {% if choice.retellings or choice.pages %}<p class="contents">{% include "lessons/amounts.html" with told=choice.retellings|length pages=choice.pages|length %}</p>{% endif %}
   <p>{% translate "The lesson will be deleted along with its key points, retellings and photos." %}</p>
 </section>
-{% include "lessons/gone.html" with drops=choice.retellings %}
+{% include "lessons/gone.html" with experience=choice.retellings %}
 {% endblock %}
 {% block back %}{{ lesson.get_absolute_url }}{% endblock %}

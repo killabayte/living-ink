@@ -2,8 +2,8 @@
 
 from django.db.models import Prefetch
 
+from lessons.experience import same_source
 from lessons.forms import fingerprint
-from lessons.ink import same_source
 from lessons.models import Lesson, NotePage, Retelling
 
 

@@ -35,7 +35,7 @@
     </ul>
   </section>
   {% endif %}{% endfor %}
-  {% include "lessons/gone.html" with drops=choice.retellings %}
+  {% include "lessons/gone.html" with experience=choice.retellings %}
   {% endblock %}
   {% block decision %}
   <form class="actions" method="post" action="{% url 'cleanup' %}">

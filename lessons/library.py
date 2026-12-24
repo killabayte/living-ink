@@ -8,15 +8,15 @@ from django.conf import settings
 from django.utils import timezone
 
 from lessons import ai
-from lessons.ink import (
+from lessons.experience import (
     MASTERED,
     PAUSES,
     STARTED,
     Chapter,
-    Ink,
-    drops,
+    Experience,
     same_chapter,
     same_source,
+    worth,
 )
 from lessons.models import Lesson, Retelling
 
@@ -64,7 +64,7 @@ class Entry:
         last = self.done.last
         if not last or last != self.newest:
             return None
-        now, weak = drops(last), 1
+        now, weak = worth(last), 1
         waits = [days for days, bonus in PAUSES if bonus > self.done.pause]
         if now < STARTED:
             days = weak
@@ -132,7 +132,7 @@ def full_minute(when: datetime) -> datetime:
 
 @dataclass
 class Library:
-    ink: Ink
+    experience: Experience
     sources: list[Source]
 
     @property
@@ -162,7 +162,7 @@ class Library:
         )
         if later and later[0].due <= timezone.now():
             entry = later[0]
-            action = "mistakes" if drops(entry.done.last) < STARTED else "repeat"
+            action = "mistakes" if worth(entry.done.last) < STARTED else "repeat"
             return Goal(action, entry, self.source_of(entry.lesson))
         new = [entry for entry in self.entries if not entry.newest]
         if new:
@@ -180,19 +180,19 @@ class Library:
 
 def library(user) -> Library:
     """Read the lessons and retellings of one reader, once each."""
-    ink, entries, sources = Ink(), {}, {}
+    experience, entries, sources = Experience(), {}, {}
     lessons = {lesson.pk: lesson for lesson in user.lessons.order_by("pk")}
     for lesson in lessons.values():
         key = same_chapter(lesson)
         if key in entries:
             entries[key].lessons.append(lesson)
             continue
-        entries[key] = Entry([lesson], ink.chapter(lesson))
+        entries[key] = Entry([lesson], experience.chapter(lesson))
         sources.setdefault(same_source(lesson), Source()).entries.append(entries[key])
     history = Retelling.objects.filter(lesson__in=lessons).defer("text")
     for one in history.order_by("submitted", "pk"):
         one.lesson = lessons[one.lesson_id]
         entries[same_chapter(one.lesson)].newest = one
         if one.score:
-            ink.add(one)
-    return Library(ink, list(reversed(sources.values())))
+            experience.add(one)
+    return Library(experience, list(reversed(sources.values())))

@@ -47,25 +47,25 @@
       {% elif reward.is_record %}
       {% blocktranslate with before=reward.before now=score.coverage %}For improving from {{ before }}% to {{ now }}%{% endblocktranslate %}
       {% else %}
-      {% translate "For a better result in drops" %}
+      {% translate "For a new XP record" %}
       {% endif %}
-      {% include "lessons/drops.html" with amount=reward.result plus=True %}
+      {% include "lessons/xp.html" with amount=reward.result plus=True %}
     </p>
     {% endif %}
     {% if reward.pause %}
     <p>
       {% blocktranslate with days=reward.days %}For retelling after {{ days }} days{% endblocktranslate %}
-      {% include "lessons/drops.html" with amount=reward.pause plus=True %}
+      {% include "lessons/xp.html" with amount=reward.pause plus=True %}
     </p>
     {% endif %}
     {% if reward.days == None and not reward.gained %}
-    <p>{% blocktranslate with percent=10 %}The first drop for this chapter takes {{ percent }}% before rounding.{% endblocktranslate %}</p>
+    <p>{% blocktranslate with percent=10 %}To earn XP for this chapter, you need at least {{ percent }}% before rounding.{% endblocktranslate %}</p>
     {% elif not reward.gained and reward.is_record %}
-    <p>{% translate "Your drop total stays the same." %}</p>
+    <p>{% translate "Your XP total hasn’t changed." %}</p>
     {% endif %}
     {% if score.tenths > 7 %}
     {% if score.contradicted or retelling.understanding.corrections %}
-    <p class="hint">{% translate "With a contradiction or a correction from the AI, the limit for this retelling is seven drops." %}</p>
+    <p class="hint">{% translate "If you contradict a key point or the AI suggests a correction, you can earn at most 7 XP for this retelling." %}</p>
     {% endif %}
     {% endif %}
   </div>
