@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Living Ink</title>
+  <path fill="#103e4b" d="M7 39C9 22 17 7 44 2c-1 6-4 14-9 19l-7 1 4 2c-4 5-10 7-17 8l-5 5-5 9-3-1Z"/>
+  <path fill="#fbf7ed" d="M8 37C15 22 26 13 40 6 25 16 21 21 8 37Zm8-9 11-2-9 .1ZM25 19l9-2-7-.2Z"/>
+  <path fill="#b47b25" d="M9 3c.7 5.7 2 7.5 7 8-5 .6-6.3 2.3-7 8-.8-5.7-2-7.4-7-8 5-.5 6.2-2.3 7-8Z"/>
+  <path d="M14 42c8-4 20 1 24-3 2-2-2-3-5-2" stroke="#ad7625" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
