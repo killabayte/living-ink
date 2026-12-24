@@ -1,12 +1,22 @@
 # Живые чернила (Living Ink)
 
-> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold. The application so far saves lessons, takes photographed notes and compares a retelling with key points. When the reader requests an AI check, Living Ink sends the lesson details, key points, retelling and any available video subtitles to Anthropic or OpenAI, depending on the selected model. The model can write the key points, check the retelling and assess how well the reader understood the author. A brass plate on each book shows how many of the added chapters the reader has mastered.
+> **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold.
 
 **Write it down, retell it, see what you missed.** [Website](https://killabayte.github.io/living-ink/en/) · [Guide](https://killabayte.github.io/living-ink/en/guide.html) · [На русском](https://killabayte.github.io/living-ink/)
 
 Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader names a chapter or pastes a link to a video, and can photograph handwritten notes. Then they retell it from memory, by voice or by typing, and see which key points came back, which are missing and which they got wrong. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
 
 *A line to test with readers* — “Turn what you read into who you become.”
+
+## What works today
+
+- **Lessons.** The reader can save a book chapter, a course lesson or a video and add photos of handwritten notes.
+- **Retelling.** The reader types or dictates a retelling from memory and sees which key points they recalled, missed or got wrong. They can assess the retelling themselves or correct the AI’s assessment.
+- **AI, only on request.** The AI can write key points, check a retelling, assess how well the reader understood the author and read photographed notes. For a retelling check, Living Ink sends the lesson details, key points, retelling and any available video subtitles. To read notes, it sends the photos and any saved key points. The selected model determines whether the data goes to Anthropic or OpenAI.
+- **Library.** Books, courses and channels stand on a shelf. A brass plate on each shows how many of the added chapters the reader has mastered. Below the shelf, a card suggests what to do next.
+- **Experience.** The reader progresses through six levels. Each chapter contributes up to 10 experience points (XP) for the best retelling. A successful review after at least 7 days can earn a bonus of 3 XP. After at least 30 days, the total bonus for that chapter can rise to 5 XP.
+- **My study.** The reader can collect 12 things by retelling chapters and reaching new levels. Each one, from a quill to a typewriter or a globe, appears in an illustration of a reader at a desk. The study shows how to earn the rest.
+- **Deleting.** Lessons, retellings and photos can be deleted one by one or several at once.
 
 ## Earlier ideas for applying a book
 
@@ -19,7 +29,7 @@ A proposed [skill map](docs/CONCEPT.md#skill-map) brings examples from different
 
 ## First decision
 
-The first version has notes and retelling only, and the project owner is its only reader. They use it for two weeks with real lessons and then choose the next step. The quiz, the practice exercises and the pilot with other readers are on hold.
+The first version focuses on notes and retelling. The project owner is its only reader. They use it for two weeks with real lessons and then choose the next step. The quiz, the practice exercises and the pilot with other readers are on hold.
 
 | Document | What to review |
 | --- | --- |
@@ -47,27 +57,7 @@ cd ~/living-ink
 
 **Backups.** Initial setup makes no backup. After that, the first start of each day makes a checked copy. A start with pending migrations always makes a checked copy before applying them. One copy covers both cases. The last five copies are kept. Nothing is copied while the application keeps running, so the newest copy can be days old. The copies are on the same disk: if the Mac is lost or breaks, they are gone too. Now and then copy the newest file from `backups/` to an encrypted external disk. Do not copy the database itself while the application runs.
 
-**Restore a backup.** Stop the application, then put the present database and the key aside and copy the backup into its place:
-
-```bash
-(
-    set -e
-    cd "$HOME/Library/Application Support/Living Ink"
-    mkdir before-restore
-    cp backups/CHOSEN-FILE.sqlite3 before-restore/replacement
-    for file in living-ink.sqlite3 living-ink.sqlite3-wal \
-                living-ink.sqlite3-shm living-ink.sqlite3-journal secret-key
-    do
-        if [ -e "$file" ]; then
-            mv "$file" before-restore/
-        fi
-    done
-    mv before-restore/replacement living-ink.sqlite3
-    echo "Restore complete."
-)
-```
-
-Run `./start` only after you see `Restore complete.` Check your lessons, photos and retellings. The new key signs out every browser. Everything written after the backup is missing, records you deleted since then are back and have to be deleted again, and an older password may apply. When all is well, delete the folder `before-restore`.
+**Restore a backup.** The [guide](https://killabayte.github.io/living-ink/en/guide.html#restore) has the commands. They put the present database aside, so you can check the restored one first.
 
 ## Develop
 

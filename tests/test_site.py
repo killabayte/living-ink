@@ -1,6 +1,9 @@
 """The website is written by hand, so its links and the names of buttons are checked."""
 
+import html
+import os
 import re
+import subprocess
 from gettext import GNUTranslations
 
 import pytest
@@ -60,3 +63,45 @@ def test_the_guide_names_the_buttons_as_the_application_does(name):
     page = (SITE / name).read_text()
     named = re.findall(r"<strong>[«“]([^»”]+)[»”]</strong>", page)
     assert len(named) > 9 and not set(named) - set(known)
+
+
+@pytest.mark.parametrize("name", ["guide.html", "en/guide.html"])
+def test_the_commands_of_the_guide_restore_a_backup(name, tmp_path):
+    part = (SITE / name).read_text().split('id="restore"')[1].split("</section>")[0]
+    show, choose, restore, _ = map(
+        html.unescape, re.findall(r"<pre><code[^>]*>(.*?)</code></pre>", part, re.S)
+    )
+    folder = tmp_path / "Library/Application Support/Living Ink"
+    (folder / "backups").mkdir(parents=True)
+    (folder / "backups/old.sqlite3").write_text("backup")
+    (folder / "backups/empty.sqlite3").touch()
+    (folder / "backups/unfinished").write_text("half")
+    present = {"living-ink.sqlite3", "living-ink.sqlite3-wal", "secret-key"}
+    for file in present:
+        (folder / file).write_text("present")
+
+    def run(*lines):
+        return subprocess.run(
+            ["sh", "-c", "\n".join(lines)],
+            env={"HOME": str(tmp_path), "PATH": os.environ["PATH"]},
+            capture_output=True,
+            text=True,
+        )
+
+    assert choose.startswith("copy=")
+    assert run(show).stdout.split() == ["empty.sqlite3", "old.sqlite3"]
+    for wrong in ("", "old", "unfinished", "empty.sqlite3"):
+        assert run(f"copy={wrong}", restore).returncode == 1
+        assert {path.name for path in folder.iterdir()} == {"backups", *present}
+    assert run("copy=old.sqlite3", restore).returncode == 0
+    assert (folder / "living-ink.sqlite3").read_text() == "backup"
+    assert {path.name for path in folder.iterdir()} == {
+        "backups",
+        "before-restore",
+        "living-ink.sqlite3",
+    }
+    aside = folder / "before-restore"
+    assert {path.name: path.read_text() for path in aside.iterdir()} == dict.fromkeys(
+        present, "present"
+    )
+    assert (folder / "backups/old.sqlite3").exists()
