@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+{% block title %}{% translate "Delete items" %} · Living Ink{% endblock %}
+{# Choice is false until the first tick. Scope the styles to this flow, including single-item confirmations. #}
+{% block cleanup_styles %}{% with choice=True %}{{ block.super }}{% endwith %}{% endblock %}
+{% block content %}
+<a class="back to-shelf" href="{% url 'home' %}"><span aria-hidden="true">←</span> {% translate "Library" %}</a>
+<h1>{% translate "Delete items" %}</h1>
+{% if not choice.sources %}
+<p class="card">{% translate "There is nothing to delete." %}</p>
+{% else %}
+{% if nothing %}
+<p class="errorlist" role="alert">{% if changed %}{% translate "The selected items are no longer here. They were deleted, moved or renamed." %}{% else %}{% translate "Tick what you want to delete." %}{% endif %}</p>
+{% endif %}
+<p class="cleanup-guide">{% translate "Tick a book, course or channel to include all its lessons. A ticked lesson includes its key points, retellings and photos. You’ll review the list before deleting anything." %}</p>
+<form method="post" class="cleanup" action="{% url 'cleanup' %}">
+  {% csrf_token %}
+  {% for source in choice.sources %}
+  <section class="card volume {{ source.lesson.kind }}">
+    <label class="tick">
+      <input type="checkbox" name="source" value="{{ source.key }}"{% if source.ticked %} checked{% endif %} aria-labelledby="source-{{ source.key }}">
+    </label>
+    <details{% if source.is_touched and not source.ticked %} open{% endif %}>
+      <summary>
+        <span id="source-{{ source.key }}">
+          <strong>{{ source.lesson.source }}</strong>
+          <span class="contents">{{ source.lesson.get_kind_display }} · {% blocktranslate count number=source.lessons|length %}{{ number }} lesson{% plural %}{{ number }} lessons{% endblocktranslate %}</span>
+        </span>
+        <span class="picked">{% translate "Items selected inside" %}</span>
+      </summary>
+      <ul class="branches">
+        {% for lesson in source.lessons %}
+        {% with told=lesson.retellings.all pages=lesson.pages.all %}
+        <li class="branch">
+          <label class="tick">
+            <input type="checkbox" name="lesson" value="{{ lesson.pk|unlocalize }}"{% if lesson.ticked %} checked{% endif %} id="tick-{{ lesson.pk|unlocalize }}" aria-labelledby="lesson-{{ lesson.pk|unlocalize }}">
+          </label>
+          {% if told or pages %}
+          <details{% if lesson.parts_gone and not lesson.gone %} open{% endif %}>
+            <summary>
+              <span id="lesson-{{ lesson.pk|unlocalize }}">
+                <strong>{{ lesson.title }}</strong>
+                <span class="contents">{% include "lessons/amounts.html" with told=told|length pages=pages|length %}</span>
+              </span>
+              <span class="picked">{% translate "Items selected inside" %}</span>
+            </summary>
+            <div class="parts">
+              {% for one in told %}
+              <label class="part">
+                <input type="checkbox" name="retelling" value="{{ one.pk|unlocalize }}"{% if one.ticked %} checked{% endif %}>
+                {% include "lessons/told.html" %}
+              </label>
+              {% endfor %}
+              {% for page in pages %}
+              <label class="part">
+                <input type="checkbox" name="page" value="{{ page.pk|unlocalize }}"{% if page.ticked %} checked{% endif %}>
+                <img src="{{ page.get_absolute_url }}" alt="" loading="lazy" width="64" height="64">
+                <span>{% blocktranslate with number=forloop.counter %}Page {{ number }}{% endblocktranslate %}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </details>
+          {% else %}
+          <label class="leaf" id="lesson-{{ lesson.pk|unlocalize }}" for="tick-{{ lesson.pk|unlocalize }}">{{ lesson.title }}</label>
+          {% endif %}
+        </li>
+        {% endwith %}
+        {% endfor %}
+      </ul>
+    </details>
+  </section>
+  {% endfor %}
+  <div class="review">
+    <button class="primary">{% translate "Review selection" %}<span aria-hidden="true"> →</span></button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

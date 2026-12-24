@@ -1,15 +1,19 @@
-{% extends "base.html" %}
+{% extends "lessons/cleanup_confirm.html" %}
 {% load i18n %}
-{% block title %}{% translate "Remove the page" %} · Living Ink{% endblock %}
-{% block content %}
-<section class="card">
-  <h1>{% translate "Remove this page?" %}</h1>
-  <p>{% blocktranslate with title=notepage.lesson.title %}From “{{ title }}”. This cannot be undone here.{% endblocktranslate %}</p>
-  <img src="{{ notepage.get_absolute_url }}" alt="{% translate "The page to remove" %}">
-  <form class="actions" method="post">
-    {% csrf_token %}
-    <a class="button primary" href="{{ notepage.lesson.get_absolute_url }}">{% translate "Keep it" %}</a>
-    <button class="danger">{% translate "Remove" %}</button>
-  </form>
+{% block title %}{% translate "Delete this photo?" %} · Living Ink{% endblock %}
+{% block question %}{% translate "Delete this photo?" %}{% endblock %}
+{% block items %}
+<section class="card volume {{ notepage.lesson.kind }}">
+  <h2><small>{{ notepage.lesson.source }}</small>{{ notepage.lesson.title }}</h2>
+  <img class="preview" src="{{ notepage.get_absolute_url }}" alt="{% translate "The page to remove" %}">
+  <p>{% translate "Only this photo will be deleted. The lesson stays." %}</p>
 </section>
+{% include "lessons/gone.html" %}
+{% endblock %}
+{% block decision %}
+<form class="actions" method="post">
+  {% csrf_token %}
+  <a class="button primary" href="{{ notepage.lesson.get_absolute_url }}">{% translate "Keep" %}</a>
+  <button class="danger">{% translate "Delete" %}</button>
+</form>
 {% endblock %}

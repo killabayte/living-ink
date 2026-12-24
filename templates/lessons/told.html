@@ -1,0 +1,6 @@
+{% load i18n %}
+<span class="attempt">
+  <span>{% translate "Retelling" %}</span>
+  <time datetime="{{ one.submitted|date:'c' }}">{{ one.submitted|date:"j E Y" }} · {{ one.submitted|time:"H:i" }}</time>
+  {% with score=one.score %}{% if score %}<strong>{{ score.coverage }}%</strong>{% else %}<small>{% translate "Not checked yet" %}</small>{% endif %}{% endwith %}
+</span>

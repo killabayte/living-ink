@@ -1,10 +1,12 @@
 from itertools import pairwise
 
 from django.conf import settings
-from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
+from django.db import transaction
+from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
+from django.utils.datastructures import MultiValueDict
 from django.utils.translation import gettext as _
+from django.views import View
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -14,6 +16,7 @@ from django.views.generic import (
 )
 
 from lessons import ai
+from lessons.cleanup import Choice, source_key
 from lessons.forms import (
     Changed,
     EditLessonForm,
@@ -53,7 +56,8 @@ def source(request, pk):
     """All chapters of the book, course or channel that this lesson belongs to."""
     lesson = get_object_or_404(Lesson, pk=pk, owner=request.user)
     found = library(request.user).source_of(lesson)
-    return render(request, "lessons/source.html", {"source": found})
+    context = {"source": found, "key": source_key(lesson)}
+    return render(request, "lessons/source.html", context)
 
 
 class LessonDetail(OwnLessons, DetailView):
@@ -156,8 +160,16 @@ class LessonUpdate(OwnLessons, UpdateView):
             return self.form_invalid(form)
 
 
-class LessonDelete(OwnLessons, DeleteView):
-    success_url = reverse_lazy("home")
+class LessonDelete(View):
+    """Asks like the page for several things, which then deletes the lesson."""
+
+    def get(self, request, pk):
+        choice = Choice(request.user, MultiValueDict({"lesson": [str(pk)]}))
+        if not choice:
+            raise Http404
+        # The page shows the lesson that the mark was made from, not a second reading.
+        context = {"choice": choice, "lesson": choice.lessons[0]}
+        return render(request, "lessons/lesson_confirm_delete.html", context)
 
 
 def page_image(request, pk):
@@ -235,3 +247,19 @@ class RetellingDelete(DeleteView):
 
     def get_success_url(self):
         return self.object.lesson.get_absolute_url()
+
+
+def cleanup(request):
+    """Tick what is not needed, see all of it once more, then delete it."""
+    if request.method != "POST":
+        choice = Choice(request.user, request.GET)
+        return render(request, "lessons/cleanup.html", {"choice": choice})
+    mark = request.POST.get("confirm")
+    with transaction.atomic():
+        choice = Choice(request.user, request.POST)
+        if choice and mark == choice.mark:
+            choice.delete()
+            return redirect("home")
+    context = {"choice": choice, "nothing": not choice, "changed": mark is not None}
+    page = "lessons/cleanup_confirm.html" if choice else "lessons/cleanup.html"
+    return render(request, page, context)

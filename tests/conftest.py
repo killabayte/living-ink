@@ -59,3 +59,13 @@ def seen(client, url):
     """What the form on this page remembers of the record it was made from."""
     found = re.search(r'name="seen"(?: value="([^"]+)")?', client.get(url).text)
     return found[1] or ""
+
+
+def hidden(page):
+    """The hidden fields of a confirmation, as a browser would send them."""
+    found = re.findall(r'type="hidden" name="(\w+)" value="([^"]*)"', page.text)
+    data = {}
+    for name, value in found:
+        if name not in ("csrfmiddlewaretoken", "next"):
+            data.setdefault(name, []).append(value)
+    return data

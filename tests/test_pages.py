@@ -10,6 +10,7 @@ from PIL import Image
 
 from lessons.models import MAX_PAGES, Lesson, NotePage
 from lessons.photos import MAX_BYTES, REFUSED
+from tests.conftest import hidden
 
 pytestmark = pytest.mark.django_db
 FULL = "This lesson already has 10 pages."
@@ -125,7 +126,7 @@ def test_lesson_shows_its_pages_in_order_and_holds_ten(client, lesson):
     assert lesson.pages.count() == MAX_PAGES
 
     remove = reverse("page-delete", args=[keys[0]])
-    assert "Remove this page?" in client.get(remove).text
+    assert "Delete this photo?" in client.get(remove).text
     assert lesson.pages.count() == MAX_PAGES
     page = client.post(remove, follow=True)
     assert page.redirect_chain == [(lesson.get_absolute_url(), 302)]
@@ -142,7 +143,8 @@ def test_opening_a_lesson_does_not_read_its_photos(client, lesson):
 
 def test_deleting_the_lesson_deletes_its_photos(client, lesson):
     add(client, lesson, picture())
-    client.post(reverse("lesson-delete", args=[lesson.pk]))
+    page = client.get(reverse("lesson-delete", args=[lesson.pk]))
+    client.post(reverse("cleanup"), hidden(page))
     assert not NotePage.objects.exists()
 
 

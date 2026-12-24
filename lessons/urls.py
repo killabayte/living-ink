@@ -18,6 +18,7 @@ urlpatterns = [
         views.RetellingDelete.as_view(),
         name="retelling-delete",
     ),
+    path("delete/", views.cleanup, name="cleanup"),
     path("pages/<int:pk>/", views.page_image, name="page"),
     path("pages/<int:pk>/delete/", views.PageDelete.as_view(), name="page-delete"),
 ]
