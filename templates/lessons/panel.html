@@ -1,0 +1,10 @@
+{% load i18n %}
+{% include "lessons/things.svg" %}
+<a class="reward rank panel" href="{% url 'study' %}">
+  {% include "lessons/study.svg" %}
+  {% include "lessons/standing.html" %}
+  <p class="more">
+    <strong>{% translate "My study" %} <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></strong>
+    <small>{% if reward.wanted %}{% blocktranslate with count=reward.things|length %}{{ count }} of 12 things{% endblocktranslate %}{% else %}{% translate "All 12 things" %}{% endif %}</small>
+  </p>
+</a>

@@ -124,10 +124,6 @@ class Reward(Standing):
     def gained(self) -> int:
         return self.result + self.pause
 
-    @property
-    def is_new_level(self) -> bool:
-        return self.level != level(self.total - self.gained)
-
 
 def level(total: int) -> Level:
     return [level for level in LEVELS if level.start <= total][-1]
@@ -199,9 +195,14 @@ class Experience(Standing):
             for thing in self.wanted
             if (thing.level in LEVELS[: self.level.number] or earned.get(thing.key))
         ]
+        new.sort(key=lambda thing: thing.level is None)  # a new level first
         self.things += new
         record = days is None or better
         return Reward(added, bonus, days, before, record, self.total, tuple(new))
+
+    @property
+    def keys(self) -> set[str]:
+        return {thing.key for thing in self.things}
 
     @property
     def wanted(self) -> list[Thing]:

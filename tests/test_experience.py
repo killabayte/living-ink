@@ -105,23 +105,23 @@ def test_an_old_result_keeps_what_it_gave(tell):
 
 
 @pytest.mark.parametrize(
-    ("total", "gained", "key", "new", "missing", "progress"),
+    ("total", "gained", "key", "missing", "progress"),
     [
-        (0, 0, "reader", False, 10, 0),
-        (9, 9, "reader", False, 1, 90),
-        (10, 1, "learner", True, 25, 0),
-        (34, 10, "learner", False, 1, 96),
-        (35, 1, "seeker", True, 45, 0),
-        (82, 6, "scholar", True, 68, 2),
-        (150, 15, "master", True, 150, 0),
-        (299, 0, "master", False, 1, 99),
-        (300, 15, "keeper", True, 0, 100),
-        (900, 15, "keeper", False, 0, 100),
+        (0, 0, "reader", 10, 0),
+        (9, 9, "reader", 1, 90),
+        (10, 1, "learner", 25, 0),
+        (34, 10, "learner", 1, 96),
+        (35, 1, "seeker", 45, 0),
+        (82, 6, "scholar", 68, 2),
+        (150, 15, "master", 150, 0),
+        (299, 0, "master", 1, 99),
+        (300, 15, "keeper", 0, 100),
+        (900, 15, "keeper", 0, 100),
     ],
 )
-def test_levels(total, gained, key, new, missing, progress):
+def test_levels(total, gained, key, missing, progress):
     found = experience.Reward(gained, 0, None, None, True, total)
-    assert (found.level.key, found.is_new_level) == (key, new)
+    assert found.level.key == key
     assert (found.missing, found.progress) == (missing, progress)
     assert (found.next is None) == (key == "keeper")
 
@@ -132,8 +132,7 @@ def test_every_level_has_its_picture(level, gained):
     found = experience.Reward(gained, 0, None, None, True, max(level.start, gained))
     page = render_to_string("lessons/reward.html", {"reward": found})
     assert "<svg" in page and str(level.name) in page
-    assert ("New level" in page) == bool(gained and level.start)
-    assert ("Highest level" in page) == (level.key == "keeper" and not gained)
+    assert ("Highest level" in page) == (level.key == "keeper")
 
 
 def test_the_result_page_shows_the_reward(client, tell):
@@ -141,11 +140,14 @@ def test_the_result_page_shows_the_reward(client, tell):
     told[1].points[1]["text"] = "Fish & <chips>"
     told[1].save()
     first, worse, best = (client.get(one.get_absolute_url()).text for one in told)
-    assert "For your first retelling" in first and "New level" not in first
+    assert "For your first retelling" in first and "New thing<" in first
+    assert "You earned your first XP for a retelling!" in first
     assert "First retelling with these key points." in worse
     assert "Your best at the time" not in worse
     assert "Start with “Fish &amp; &lt;chips&gt;”" in worse
-    assert "For improving from 70% to 100%" in best and "New level" in best
+    assert "For improving from 70% to 100%" in best and "New things<" in best
+    assert "You reached Level 2 — Learner." in best
+    assert "· Level 2" in best
     told[0].points[0]["label"] = ""
     told[0].save()
     assert 'class="xp"' not in client.get(told[0].get_absolute_url()).text
@@ -214,13 +216,9 @@ def test_five_things_come_with_the_levels(tell):
 def test_deleting_a_retelling_takes_its_things_back(reader, tell):
     tell("rrm")
     best = tell("rrr", title="Two")
-    assert [thing.key for thing in library(reader).experience.things] == [
-        "quill",
-        "book",
-        "machine",
-    ]
+    assert library(reader).experience.keys == {"quill", "book", "machine"}
     best.delete()
-    assert [thing.key for thing in library(reader).experience.things] == ["quill"]
+    assert library(reader).experience.keys == {"quill"}
 
 
 @pytest.mark.parametrize("thing", experience.THINGS, ids=lambda thing: thing.key)
@@ -229,8 +227,46 @@ def test_every_thing_has_its_picture_and_its_outline(thing):
     assert f'id="line-{thing.key}"' in render_to_string("lessons/outlines.svg")
 
 
-def test_the_pictures_find_all_their_parts():
-    drawing = render_to_string("lessons/things.svg")
-    parts = re.findall(r' id="([^"]+)"', drawing)
-    assert len(parts) == len(set(parts))
-    assert set(re.findall(r'(?:href="|url\()#([\w-]+)', drawing)) <= set(parts)
+def parts(drawing):
+    """The names of the parts in a drawing, and those that it uses."""
+    names = re.findall(r' id="([^"]+)"', drawing)
+    assert len(names) == len(set(names))
+    return set(names), set(re.findall(r'(?:href="|url\()#([\w-]+)', drawing))
+
+
+def test_the_study_shows_only_the_things_of_the_reader(client, tell):
+    empty = client.get("/study/").text
+    assert (
+        "A reader at a desk with a blank sheet of paper." in empty
+        and "0 of 12" in empty
+    )
+    names, used = parts(empty)
+    assert used <= names and "study-flourish" in used
+    scene = empty.split('class="scene"')[1].split("</svg>")[0]
+    assert 'href="#study-quill"' not in scene and 'href="#study-shelf"' not in scene
+    tell("rrr")
+    page = client.get("/study/").text
+    scene = page.split('class="scene"')[1].split("</svg>")[0]
+    assert "In the study: notebook, quill, typewriter." in page and "3 of 12" in page
+    for key in ("quill", "book", "machine"):
+        assert f'href="#study-{key}"' in scene
+    assert 'href="#study-lamp"' not in scene and "study-flourish" not in scene
+    assert parts(page)[1] <= parts(page)[0]
+
+
+def test_the_full_study_and_all_reasons_are_drawn():
+    every = experience.Experience()
+    every.total, every.things = 300, list(experience.THINGS)
+    page = render_to_string("lessons/panel.html", {"reward": every})
+    names, used = parts(page)
+    assert used <= names and "All 12 things" in page
+    for thing in experience.THINGS:
+        total = thing.level.start if thing.level else 20
+        found = experience.Reward(5, 3, 8, 50, True, total, (thing,))
+        page = render_to_string("lessons/win.html", {"reward": found})
+        names, used = parts(page)
+        assert used <= names and f'href="#thing-{thing.key}"' in page
+        reason = render_to_string(
+            "lessons/reason.html", {"reward": found, "thing": thing}
+        ).strip()
+        assert reason and reason in page, thing.key

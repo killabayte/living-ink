@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if thing.level and reward.next %}{% blocktranslate with number=thing.level.number name=thing.level.name %}You reached Level {{ number }} — {{ name }}.{% endblocktranslate %}
+{% elif thing.level %}{% blocktranslate with name=thing.level.name %}You reached the highest level — {{ name }}!{% endblocktranslate %}
+{% elif thing.key == "quill" %}{% translate "You earned your first XP for a retelling!" %}
+{% elif thing.key == "lamp" %}{% blocktranslate count days=reward.days %}Even after {{ days }} day, you remember the key points well.{% plural %}Even after {{ days }} days, you remember the key points well.{% endblocktranslate %}
+{% elif thing.key == "cup" %}{% translate "You beat your personal best for this chapter by at least 3 XP." %}
+{% elif thing.key == "machine" %}{% translate "You recalled every key point without contradictions or corrections." %}
+{% elif thing.key == "clock" %}{% translate "You earned a bonus for reviewing after a break of at least 30 days." %}
+{% elif thing.key == "books" %}{% translate "You’ve mastered three chapters from the same source." %}
+{% elif thing.key == "globe" %}{% translate "You’ve mastered a chapter from each of three sources — a book, a course and a video." %}
+{% endif %}

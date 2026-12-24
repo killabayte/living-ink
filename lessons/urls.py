@@ -4,6 +4,7 @@ from lessons import views
 
 urlpatterns = [
     path("", views.Home.as_view(), name="home"),
+    path("study/", views.study, name="study"),
     path("lessons/new/", views.LessonCreate.as_view(), name="lesson-new"),
     path("sources/<int:pk>/", views.source, name="source"),
     path("lessons/<int:pk>/", views.LessonDetail.as_view(), name="lesson"),

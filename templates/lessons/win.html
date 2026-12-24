@@ -1,0 +1,31 @@
+{% load i18n %}
+{% include "lessons/things.svg" %}
+<section class="reward win">
+  <p class="level">{% if reward.things|length == 1 %}{% translate "New thing" %}{% else %}{% translate "New things" %}{% endif %}</p>
+  {% for thing in reward.things %}
+  <div class="thing">
+    {% if reward.things|length == 1 %}
+    <svg class="wreath" viewBox="0 0 178 206" aria-hidden="true">
+      <circle cx="87" cy="99" r="73" fill="url(#study-sun)" opacity=".72"/>
+      <circle cx="87" cy="99" r="73" fill="url(#study-dots)" opacity=".21"/>
+      <circle cx="87" cy="99" r="80" stroke="#a06922" stroke-dasharray=".1 6" stroke-width="2" fill="none"/>
+      <use href="#study-laurel" transform="translate(43 169) rotate(-52) scale(.5)" color="#57877c"/>
+      <use href="#study-laurel" transform="translate(118 177) rotate(10) scale(.5)" color="#45847b"/>
+      <use href="#thing-{{ thing.key }}" x="9" y="10" width="160" height="180"/>
+      <use href="#study-glint" x="19" y="46" color="#b87b2c"/>
+      <use href="#study-glint" transform="translate(154 19) scale(.81)" color="#b87b2c"/>
+      <use href="#study-glint" transform="translate(113 112) scale(.65)" color="#fffae2"/>
+      <use href="#study-glint" transform="translate(148 125) scale(.7)" color="#ad7027"/>
+    </svg>
+    {% else %}
+    <svg aria-hidden="true"><use href="#thing-{{ thing.key }}"/></svg>
+    {% endif %}
+    <div>
+      <h2>{{ thing.name }}</h2>
+      <p>{% include "lessons/reason.html" %}</p>
+    </div>
+  </div>
+  {% endfor %}
+  <a href="{% url 'study' %}">{% translate "To my study" %} <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg></a>
+  <p class="balance">{% include "lessons/gain.html" %}</p>
+</section>

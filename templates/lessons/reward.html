@@ -1,29 +1,4 @@
-{% load i18n l10n %}
-<section class="reward {% if reward.is_new_level %}celebration{% else %}rank{% endif %}">
+<section class="reward rank">
   {% include "lessons/levels/"|add:reward.level.key|add:".svg" %}
-  <div>
-    <p class="level">
-      {% if reward.is_new_level %}{% translate "New level" %}{% elif reward.next %}{% translate "Level" %}{% else %}{% translate "Highest level" %}{% endif %}
-      · {{ reward.level.number }}
-    </p>
-    <h2>{{ reward.level.name }}</h2>
-    <p class="balance">
-      {% if reward.gained %}
-      {% include "lessons/xp.html" with amount=reward.gained plus=True word=True %}
-      <span class="total">
-        <span aria-hidden="true">{% translate "Total" %}</span>
-        {% include "lessons/xp.html" with amount=reward.total overall=True %}
-      </span>
-      {% else %}
-      {% include "lessons/xp.html" with amount=reward.total word=True %}
-      {% endif %}
-    </p>
-    {% if reward.next and not reward.is_new_level %}
-    <div class="progress" aria-hidden="true"><div style="width: {{ reward.progress|unlocalize }}%"></div></div>
-    <p class="remaining">
-      {% blocktranslate with name=reward.next.name %}To reach {{ name }}{% endblocktranslate %}
-      {% include "lessons/xp.html" with amount=reward.missing %}
-    </p>
-    {% endif %}
-  </div>
+  {% include "lessons/standing.html" %}
 </section>

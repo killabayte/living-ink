@@ -141,7 +141,7 @@ The home page suggests one thing. The first rule that fits wins.
 
 ### Things
 
-The reader can collect twelve things for the planned study. Each comes once, with the first finished retelling that meets its condition, and adds no experience. The library shows the things the reader has under “My things”. A folded list shows the outlines and conditions of the things still to collect.
+The library panel links to “My study”. Both show a reader at a desk, the reader’s level and experience, and the number of things collected. The server puts only the things the reader has earned into the scene. The study lists these things and explains how to get the rest. There are twelve things. Each is awarded once, for the first finished retelling that meets its condition, and adds no experience. Above the score, the result page shows the things earned for that retelling and explains why. If one of them marks a new level, it comes first.
 
 - Levels 2 to 6 bring a notebook, round glasses, ivy, a bow tie and a mountain view, respectively.
 - The first experience earned for a retelling brings a quill.

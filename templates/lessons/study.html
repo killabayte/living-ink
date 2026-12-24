@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "My study" %} · Living Ink{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'home' %}">← {% translate "Library" %}</a>
+<h1>{% translate "My study" %}</h1>
+{% include "lessons/things.svg" %}
+<div class="study">
+  <section class="reward">
+    <div role="img" aria-label="{% if reward.things %}{% translate "A reader at a desk. In the study:" %} {% for thing in reward.things %}{{ thing.name|lower }}{% if not forloop.last %}, {% endif %}{% endfor %}.{% else %}{% translate "A reader at a desk with a blank sheet of paper." %}{% endif %}">
+      {% include "lessons/study.svg" %}
+    </div>
+    {% include "lessons/standing.html" %}
+  </section>
+  {% include "lessons/things.html" with wanted=reward.wanted %}
+</div>
+{% endblock %}

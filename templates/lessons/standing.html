@@ -1,0 +1,19 @@
+{% load i18n l10n %}
+<div class="standing">
+  <p class="level">{% if reward.next %}{% translate "Level" %}{% else %}{% translate "Highest level" %}{% endif %} · {{ reward.level.number }}</p>
+  <h2>{{ reward.level.name }}</h2>
+  <p class="balance">
+    {% if reward.gained %}
+    {% include "lessons/gain.html" %}
+    {% else %}
+    {% include "lessons/xp.html" with amount=reward.total word=True %}
+    {% endif %}
+  </p>
+  {% if reward.next %}
+  <div class="progress" aria-hidden="true"><div style="width: {{ reward.progress|unlocalize }}%"></div></div>
+  <p class="remaining">
+    {% blocktranslate with name=reward.next.name %}To reach {{ name }}{% endblocktranslate %}
+    {% include "lessons/xp.html" with amount=reward.missing %}
+  </p>
+  {% endif %}
+</div>
