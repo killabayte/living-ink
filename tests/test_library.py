@@ -1,5 +1,6 @@
 """The shelf, the page of a source and the one goal."""
 
+import re
 from datetime import timedelta
 
 import pytest
@@ -234,8 +235,8 @@ def test_home_shows_the_goal(client, tell, settings, labels, day, words):
     page = client.get("/").text
     assert words in page and "A &lt;b&gt;book&lt;/b&gt;" in page
     assert f'href="/sources/{lesson.pk}/"' in page and "1 book" in page
-    assert "Mastered" in page and "Awards to earn" in page
-    assert ("First step" in page.split("Awards to earn")[0]) == (labels != "")
+    assert "Mastered" in page and "How to get" in page
+    assert ("#thing-quill" in page) == (labels != "")
 
 
 def test_the_page_of_a_source(client, add, tell):
@@ -273,11 +274,34 @@ def test_foreign_lessons_are_not_on_the_shelf(client, foreign, tell):
     assert "Private" not in page.text and not page.context["library"].sources
 
 
-def test_the_result_page_shows_new_awards_and_thanks_for_practice(client, tell):
+def test_the_result_page_shows_new_things_and_thanks_for_practice(client, tell):
     first, again = tell("rrr"), tell("rmm", day=1)
     page = client.get(first.get_absolute_url()).text
-    assert (
-        "First step" in page and "No gaps" in page and "Retelling complete!" not in page
-    )
+    assert "New things" in page and "Retelling complete!" not in page
+    assert re.findall(r'href="#thing-(\w+)"', page) == ["quill", "book", "machine"]
     page = client.get(again.get_absolute_url()).text
-    assert "Retelling complete!" in page and "First step" not in page
+    assert "Retelling complete!" in page and "New things" not in page
+
+
+def test_the_library_shows_the_things_and_how_to_get_the_others(client, tell):
+    tell("mmm")
+    page = client.get("/").text
+    assert "How to get things" in page and "My things" not in page
+    assert len(re.findall(r'href="#line-\w+"', page)) == 12
+    tell("rmm", day=1)
+    page = client.get("/").text
+    assert "1 of 12" in page and "How to get the others" in page
+    assert re.findall(r'href="#thing-(\w+)"', page) == ["quill"]
+    assert len(re.findall(r'href="#line-\w+"', page)) == 11
+    assert "Level 6 · 300 XP" in page
+
+
+def test_all_things_leave_nothing_to_get(client, tell):
+    for day in range(30):
+        tell("rrr", title=str(day), day=day)
+    tell("rrr", kind="course", day=30)
+    tell("rmm", kind="video", day=30)
+    tell("rrr", kind="video", day=31)
+    tell("rrr", kind="video", day=61)
+    page = client.get("/").text
+    assert "All 12 in place" in page and "How to get" not in page

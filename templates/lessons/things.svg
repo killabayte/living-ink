@@ -1,0 +1,196 @@
+<svg width="0" height="0" aria-hidden="true" class="engravings" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="study-gold" x2=".87" y2=".43"><stop stop-color="#a36129"/><stop offset=".23" stop-color="#ffdc84"/><stop offset=".54" stop-color="#d59335"/><stop offset=".83" stop-color="#ffe19b"/><stop offset="1" stop-color="#b97527"/></linearGradient>
+<linearGradient id="study-sea" x2=".78" y2=".84"><stop stop-color="#43978e"/><stop offset=".43" stop-color="#156675"/><stop offset="1" stop-color="#0b3346"/></linearGradient>
+<linearGradient id="study-wine" x2=".86" y2=".35"><stop stop-color="#a13e2d"/><stop offset=".38" stop-color="#d26540"/><stop offset="1" stop-color="#843326"/></linearGradient>
+<linearGradient id="study-page" x2=".32" y2="1"><stop stop-color="#fff9df"/><stop offset=".7" stop-color="#ffebba"/><stop offset="1" stop-color="#dab379"/></linearGradient>
+<pattern id="study-dots" width="6" height="6" patternUnits="userSpaceOnUse"><path stroke="#673817" stroke-linecap="round" stroke-width="1.55" d="M1 1h.1M4 4h.1"/></pattern>
+<pattern id="study-twill" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#ffe0a2" d="M0 5 5 0" opacity=".23"/></pattern>
+<path id="study-glint" fill="currentColor" d="M0-15Q1-1 11 0 1 1 0 15-1 1-11 0-1-1 0-15"/>
+<pattern id="study-grain" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+ <path d="M1 0h.2M3 5h.3M7 2h.2M11 8h.6M9 10h.2M.5 9h.4M10 4h.3M6 7h.1" stroke-width="1.1" stroke="#432e22" opacity=".47" stroke-linecap="round"/>
+ <path d="M3 2h.2M4 8h.4M9 6h.4M11 1h.1M6 4h.3M1 6h.2" stroke="#fffacc" stroke-width=".92" opacity=".8" stroke-linecap="round"/>
+</pattern>
+<g id="study-bow">
+ <path fill="#702b22" d="M282 254q-16-18-27-15-7 11 1 31 12 1 25-8 18 15 30 12 5-15 2-31-9-5-31 11Z"/>
+ <path fill="url(#study-wine)" d="M280 253q-15-16-25-13-3 15 3 26l21-7 26 10q8-11 7-26-8-2-29 11Z"/>
+ <path fill="#742b26" d="m275 254-15-4 17 9 10 1 17-8-16 3Z"/>
+ <rect x="275" y="249" width="13" height="16" rx="4" fill="url(#study-wine)"/>
+ <path stroke="#ffb365" stroke-width="2" fill="none" d="m258 244 9 3m11 5h6m12-2 12-4"/>
+</g>
+<g id="study-specs">
+ <g fill="none" stroke="#092c39" stroke-width="4.6">
+ <ellipse cx="237" cy="151" rx="21.5" ry="22"/>
+ <ellipse cx="293" cy="151" rx="24.5" ry="23.5"/>
+ <path d="M257 146q6-5 12 0m47-3 30-6m-131 6-5-1"/>
+ </g>
+ <path fill="#fff7ce" opacity=".52" d="M220 149q1-12 13-15Zm55-4q4-10 17-12Zm26 23 10-13q-2 10-10 13Z"/>
+ <path d="M219 139q6-11 23-9m32 7q11-13 30-6m-43 13q2-2 6 0m55-2 6-1" stroke="#f2bf6a" stroke-width="2.2" fill="none"/>
+ <circle cx="318" cy="145" r="2.6" fill="#ffd274"/><circle cx="214" cy="144" r="2" fill="#ffd274"/>
+</g>
+<g id="study-book">
+ <path fill="#742b21" d="m195 342 163-1 48 41-1 7-103 6-4 4h-18l-5-3-99-6v-8Z"/>
+ <path fill="#cb5635" d="m193 342 164-1 49 41-107 8-7 5h-10l-6-4-100-8Z"/>
+ <path fill="#d39a55" d="M186 377q47-14 97 4 58-19 108-7l5 8-102 5-5 4-10-4-96-4Z"/>
+ <path fill="#fff7d9" d="M206 338q45-7 73 4 32-13 82-6l32 40q-66-4-108 11-45-14-101-9Z"/>
+ <path fill="#ffebbc" d="m279 342 6 45q-43-14-101-9l22-40q51-5 73 4Z"/>
+ <path d="M279 343q-3 13 6 42l1-40 9-7Z" fill="#c49159" opacity=".7"/>
+ <g fill="none" stroke-linecap="round">
+ <path stroke="#b48b60" stroke-width="1.2" d="M222 345q27-2 45 3m-51 1q29-3 54 4m-48 1q27-2 47 4m-36 1q18 0 38 5m-61 0q25-4 58 5m-61 0q29-3 50 3m38-18 29-5m-29 12q26-9 68-7m-68 13q28-9 64-7m-63 13q26-8 73-7m-72 12 40-6"/>
+ <path stroke="#326374" stroke-width="2.6" d="M241 360q15 0 27 3m30 7 12-3m6-1 17-3"/>
+ <path stroke="#ffeec1" stroke-width="1.5" d="M191 380q46-1 77 5m29-1q40-8 91-5"/>
+ </g>
+ <path fill="#b13d29" d="M317 379q6-5 13-4 10 12 8 34l-7-5-7 7q3-25-7-32Z"/>
+ <path d="M324 379q7 12 6 20" fill="none" stroke="#f59a51" stroke-width="2.5"/>
+</g>
+<g id="study-quill">
+ <path fill="#122f43" d="M196 309q-23-4-36-22l12 5-21-19-3-9 13 7-22-21-5-17 10 7-13-20-5-28q32 16 48 42l-2 13 4-8q18 22 17 40l-5-2 7 9Z"/>
+ <path fill="url(#study-sea)" d="M127 193q32 16 47 41l-2 13 4-8q18 22 17 40l-5-2 7 9 1 23q-24-64-69-116Z"/>
+ <path fill="#479c8d" d="M128 195q32 19 45 39l-2 12q-19-31-43-51Z"/>
+ <path d="m137 221 10 8m-8 12 20 13m-11 0 17 10m-9 10 18 8m-11 5 17 7m-17-62 1 11m14 7 2 17m5-7 2 21" fill="none" stroke="#89c4ae" stroke-width="1.6"/>
+ <path fill="none" stroke="#f7c96d" stroke-width="4" d="M129 198q43 53 73 120l20 31"/>
+ <path stroke="#143443" stroke-width="7" d="m198 309 30 48"/>
+ <path fill="#ffce72" stroke="#6b391c" stroke-width="1.3" d="m217 349 9-5 1 4-8 5Zm6 7 7-4 6 6 2 11-10-5Z"/>
+ <path stroke="#582719" stroke-width="1.6" d="m232 361 6 8"/>
+</g>
+<linearGradient id="study-jade" x2="0" y2="1"><stop stop-color="#113f3d"/><stop offset=".23" stop-color="#3a9380"/><stop offset=".72" stop-color="#136054"/><stop offset="1" stop-color="#093c3b"/></linearGradient>
+<linearGradient id="study-beam" x2="0" y2="1"><stop stop-color="#ffd273" stop-opacity=".7"/><stop offset="1" stop-color="#f8c46b" stop-opacity=".03"/></linearGradient>
+<g id="study-lamp">
+ <path fill="url(#study-beam)" d="m25 226 116-6 34 121H12Z"/>
+ <ellipse cx="76" cy="351" rx="54" ry="8" fill="#6e3428" opacity=".58"/>
+ <path stroke="#6b4026" stroke-width="10" fill="none" d="M75 310v-44q0-12-14-12H38q-21 0-21-19v-22m58 53q0-13 13-13h37q19 0 19-25v-20"/>
+ <path stroke="url(#study-gold)" stroke-width="6" fill="none" d="M75 310v-44q0-12-14-12H38q-21 0-21-19v-22m58 53q0-13 13-13h37q19 0 19-25v-20"/>
+ <path stroke="#734628" stroke-width="2.5" fill="url(#study-gold)" d="M28 345q4-8 26-11l10-8 5-9v-29l-5-7 11-14 11 14-5 7v29l5 9 10 8q18 2 24 11v5q-44 11-92 0Z"/>
+ <path fill="#123d3a" d="M29 344q48 9 89 0l-2 6q-42 9-87 0Z"/>
+ <path stroke="#fff1ac" stroke-width="2.7" fill="none" d="M39 342q27 3 48 2m-30-9 12-9 2-9m1-24v16"/>
+ <path stroke="#7b4824" stroke-width="2.6" d="M65 285h20m-19 33h18m-23 10h28"/>
+ <path stroke="#be7b29" stroke-dasharray="1 3" stroke-width="2.5" d="M103 220v60"/>
+ <path fill="#cf8a2e" d="M103 275q12 15 0 16-11-2 0-16Z"/>
+ <g transform="rotate(-5 82 216)">
+  <path fill="url(#study-jade)" stroke="#0c3835" stroke-width="3" d="M23 221v-16q2-26 26-27h64q25 0 26 25v17Z"/>
+  <path fill="url(#study-twill)" d="M92 180h22q24 2 24 39h-32q0-30-14-39Z"/>
+  <path stroke="#bce6c1" stroke-width="3" fill="none" d="M34 201q1-14 21-15h25m-46 22v2"/>
+  <path fill="url(#study-gold)" d="M20 218q64-9 122 0v9q-63 13-122 0Z"/>
+  <ellipse cx="81" cy="224" rx="58" ry="7.5" fill="#ffda79"/>
+  <ellipse cx="81" cy="224" rx="43" ry="4.7" fill="#fff9cd"/>
+  <g stroke="#643a1d" stroke-width="2" fill="url(#study-gold)"><circle cx="18" cy="209" r="7"/><circle cx="143" cy="209" r="7"/></g>
+ </g>
+</g>
+<g id="study-cup">
+ <ellipse cx="125" cy="371" rx="51" ry="8" fill="#773627" opacity=".7"/>
+ <ellipse cx="126" cy="368" rx="47" ry="7" fill="#f1bc72" stroke="#984926" stroke-width="2"/>
+ <path d="M102 327q-26-10-19 11 4 14 26 14" stroke="#843c2c" stroke-width="10" fill="none"/>
+ <path d="M102 327q-26-10-19 11 4 14 26 14" stroke="#e09752" stroke-width="4" fill="none"/>
+ <path fill="url(#study-wine)" stroke="#763525" stroke-width="2" d="M94 318h63q-1 48-18 50h-26q-17-2-19-50Z"/>
+ <path d="M95 324q30 10 60 0m-48 38q17 4 36 0" fill="none" stroke="#ffcc78" stroke-width="3"/>
+ <ellipse cx="125.5" cy="318" rx="32" ry="7" fill="#ffdc8a"/>
+ <ellipse cx="126" cy="319" rx="27" ry="4" fill="#733421"/>
+ <use href="#study-glint" x="125" y="346" color="#ffdf91"/>
+ <path fill="none" stroke="#f6ca83" stroke-width="3" d="M104 334q0 12 4 16"/>
+ <path fill="none" stroke="#d09254" opacity=".76" stroke-width="3" d="M134 305q-10-10 0-20t0-17m9 31q-6-5 0-11"/>
+</g>
+<g id="study-keys" fill="#fff0bd" stroke="#062836" stroke-width="1.5">
+ <circle r="4.4"/><circle cx="11" r="4.4"/><circle cx="22" r="4.4"/><circle cx="33" r="4.4"/><circle cx="44" r="4.4"/><circle cx="55" r="4.4"/><circle cx="66" r="4.4"/><circle cx="77" r="4.4"/><circle cx="88" r="4.4"/><circle cx="99" r="4.4"/>
+</g>
+<g id="study-machine" stroke-linejoin="round">
+ <ellipse cx="496" cy="375" rx="92" ry="10" fill="#693222" opacity=".67"/>
+ <path fill="#0c2731" d="M426 364h140v15H426Z"/>
+ <path d="m444 292-13-56 103-2 12 55Z" fill="url(#study-page)" stroke="#aa7037" stroke-width="2"/>
+ <path d="M449 248h51m-48 7h66m-64 6h60m-58 6h25" stroke="#8b755c" stroke-width="2.3" opacity=".84"/>
+ <path d="M408 282h170m-152-4-18-15h-17" fill="none" stroke="#153b48" stroke-width="5"/>
+ <path fill="#102d3a" d="M418 271h143v21H418Zm-18 3h12v17h-12Zm171 0h12v17h-12Z"/>
+ <path stroke="#ffda86" stroke-width="3" d="M421 278h140"/>
+ <path d="M424 283h139v20l12 51v17q-2 5-7 5H423q-8 0-8-7v-15l11-48Z" stroke="#092639" stroke-width="3" fill="url(#study-sea)"/>
+ <path fill="#318680" d="M427 288h29q4 27 38 27t38-27h29v11H427Z"/>
+ <path d="M454 286h80q-6 32-41 32t-39-32Z" fill="#102939"/>
+ <path fill="none" stroke="#e0aa5a" stroke-width="3" d="M451 288q8 33 42 33t44-33"/>
+ <path d="m465 292 11 10m-3-10 10 13m-2-13 7 15m2-15 2 16m6-16-2 16m11-16-6 14m13-14-9 12m17-12-11 10" stroke="#779790" stroke-width="2"/>
+ <path d="m489 280 5 8 6-8v13h-11Z" fill="url(#study-gold)"/>
+ <use href="#study-glint" transform="translate(440 306) scale(.64)" color="#f4cb76"/>
+ <use href="#study-glint" transform="translate(547 306) scale(.64)" color="#f4cb76"/>
+ <path d="M433 326h122l9 35H424Z" fill="#0b2936"/>
+ <use href="#study-keys" x="444" y="331"/><use href="#study-keys" x="447" y="341"/><use href="#study-keys" x="441" y="351"/>
+ <path stroke="#e9b869" stroke-width="4" d="M461 359h68"/>
+ <path stroke="#6cafa2" stroke-width="3" fill="none" d="M421 351v15h146m-135-47 4-23"/>
+ <path stroke="#80c2ab" stroke-width="2" d="M430 290h13m98 0h15"/>
+ <path fill="url(#study-grain)" opacity=".38" d="M426 288h136l13 73v12H416v-19Z"/>
+</g>
+<g id="study-clock">
+ <circle r="42" fill="#6a3428"/>
+ <circle r="39" fill="url(#study-gold)"/>
+ <circle r="35.5" fill="#173c48"/>
+ <circle r="31.5" fill="url(#study-page)"/>
+ <circle r="27.8" fill="none" stroke="#985632" stroke-width="3.7" stroke-dasharray=".8 13.76"/>
+ <path stroke="#79412e" stroke-width="3" d="M0-29v5M29 0h-5M0 29v-5M-29 0h5"/>
+ <path fill="none" stroke="#143946" stroke-width="3.9" d="M-14-10 0 0 17-13"/>
+ <circle r="4" fill="#c75c38"/>
+ <path fill="none" stroke="#fff4c2" stroke-width="1.8" d="M-31-21q9-14 27-16"/>
+</g>
+<g id="study-plant">
+ <circle cx="64" cy="12" r="5" fill="#c3863c"/>
+ <path fill="none" stroke="#bd8650" stroke-width="2.5" d="M32 110 64 18l31 92M64 13v97"/>
+ <path fill="url(#study-wine)" stroke="#823425" stroke-width="2" d="m31 109 64 1q-2 38-31 42-28-3-33-43Z"/>
+ <path fill="none" stroke="#fac270" stroke-width="3" d="M36 124q28 10 54 0m-48 12q21 6 42 0"/>
+ <path fill="#f3a448" d="M29 106h68v9H29Z"/>
+ <g fill="#1f7771">
+ <path d="M59 111Q25 99 32 67q27 3 27 44ZM54 94Q36 61 57 43q18 24-3 51ZM68 98q-7-36 24-47 4 25-24 47Zm9 7q13-34 40-26-10 27-40 26Z"/>
+ <path d="M87 102q28-9 37 15-24 5-37-15Zm14 14q22 5 17 29-19-7-17-29Zm-7 12q-16 9-7 29 18-9 7-29Z"/>
+ </g>
+ <path fill="#174c51" d="M50 104Q18 110 6 82q28-7 44 22Zm9 3Q36 122 13 112q10-15 46-5Zm1 7Q41 127 48 147q22-7 12-33Zm9-5Q59 88 77 69q13 28-8 40ZM41 119q1 23-22 28 1-24 22-28Z"/>
+ <path fill="none" stroke="#215750" stroke-width="3" d="M67 112q28-18 33 11l-5 11m-35-24q-17 1-26 19"/>
+ <path fill="none" stroke="#8bb792" stroke-width="2" d="m43 100-20-10m33-10 1-23m21 24 6-14m5 30 14-9M51 99 39 80m32 23 4-21m-31 26-18 2"/>
+</g>
+<g id="study-volume">
+ <rect width="17" height="73" rx="3" fill="currentColor"/>
+ <path fill="#ffffff" opacity=".16" d="M2 3h3v68H2Z"/>
+ <path d="M2 6h13M2 11h13M2 62h13M2 67h13" stroke="#e8b866" stroke-width="2"/>
+ <use href="#study-glint" transform="translate(9 36) scale(.5 .7)" color="#ffdd8c"/>
+</g>
+<g id="study-books">
+ <use href="#study-volume" transform="translate(415 140) scale(1 .97)" color="#782d24"/>
+ <use href="#study-volume" transform="translate(433 127) scale(1.05 1.15)" color="#175965"/>
+ <use href="#study-volume" transform="translate(451 146) rotate(-12) scale(1 .91)" color="#ba7037"/>
+</g>
+<g id="study-globe">
+ <path d="M503 205q-1-6 10-7h6l6-12v-19h9v19l5 12q16 0 16 7v5h-52Z" fill="url(#study-gold)" stroke="#844722" stroke-width="2.6"/>
+ <path d="M502 208h54m-43-10h31" stroke="#783924" stroke-width="3"/>
+ <g transform="rotate(22 527 120)">
+  <path d="M527 57a63 63 0 0 1 0 126m0-128v132" stroke="#884e2b" stroke-width="6" fill="none"/>
+  <path d="M527 57a63 63 0 0 1 0 126m0-128v132" stroke="#f4bd5f" stroke-width="2.8" fill="none"/>
+  <circle cx="527" cy="120" r="52" stroke="#123b47" stroke-width="2.5" fill="url(#study-sea)"/>
+  <path fill="#edb65f" d="m482 100 8-11 13-9 12 3 6 9-8 6-5 10 4 10-14 1-8 6-2 12-8-7-2-13Zm29 22 17 5 13 10-2 9-9 7-4 12-10-10 1-12-9-6-4-10Zm14-47 6-3 11 4-10 13-7-1Zm17 23 9-11 9-3 10 12 5 14-11 3 5 10-19-4-8-8 8-3Zm11 27 22 3-2 11-9 10-4-2-1-8-8-5Z"/>
+  <circle cx="527" cy="120" r="50" fill="url(#study-dots)" opacity=".32"/>
+  <g stroke="#ffdf92" fill="none" opacity=".71" stroke-width="1.4">
+   <path d="M476 119q52 13 103 0m-88-35q34 15 71 0m-71 72q37-10 72 0"/>
+   <ellipse cx="527" cy="120" rx="29" ry="51"/><path d="M527 69v102"/>
+  </g>
+  <path d="M481 113q6-32 35-40" fill="none" stroke="#fff8c7" stroke-width="3"/>
+  <circle cx="527" cy="56" r="5" fill="url(#study-gold)"/>
+ </g>
+</g>
+<linearGradient id="study-evening" x2="0" y2="1">
+ <stop stop-color="#0d364d"/><stop offset=".34" stop-color="#2f7877"/><stop offset=".62" stop-color="#f8b86b"/><stop offset=".8" stop-color="#fdd788"/><stop offset="1" stop-color="#e38842"/>
+</linearGradient>
+<g id="study-mini-view">
+ <path fill="url(#study-evening)" stroke="url(#study-gold)" stroke-width="2.7" d="M3 33V16a15 15 0 0 1 30 0v17Z"/>
+ <circle cx="22" cy="13" r="5" fill="#ffdf91"/>
+ <path fill="#438481" d="m4 24 9-12 13 12 6-4v12H4Z"/>
+ <path fill="#fff2c7" d="m8 19 5-7 7 7-6-3-1 3-2-2Z"/>
+ <path fill="#0f455a" d="m4 22 12 6 16-10v14H4Z"/>
+ <path stroke="#b37c41" stroke-width="2.8" d="M1 34h34"/>
+ <path stroke="#ffdf8a" stroke-width="1.2" d="M13 29h11l-4 2"/>
+</g>
+<symbol id="thing-quill" viewBox="118 186 127 191"><use href="#study-quill"/></symbol>
+<symbol id="thing-book" viewBox="169 306 245 118"><use href="#study-book"/></symbol>
+<symbol id="thing-specs" viewBox="203 111 149 79"><g fill="#bee1db"><ellipse cx="237" cy="151" rx="21.5" ry="22"/><ellipse cx="293" cy="151" rx="24.5" ry="23.5"/></g><use href="#study-specs"/></symbol>
+<symbol id="thing-lamp" viewBox="-6 164 178 201"><use href="#study-lamp"/></symbol>
+<symbol id="thing-cup" viewBox="63 256 124 132"><use href="#study-cup"/></symbol>
+<symbol id="thing-machine" viewBox="383 223 211 172"><use href="#study-machine"/></symbol>
+<symbol id="thing-clock" viewBox="-50 -50 100 100"><use href="#study-clock"/></symbol>
+<symbol id="thing-books" viewBox="401 120 90 98"><use href="#study-books"/></symbol>
+<symbol id="thing-globe" viewBox="453 42 152 176"><use href="#study-globe"/></symbol>
+<symbol id="thing-plant" viewBox="-8 -3 146 168"><use href="#study-plant"/></symbol>
+<symbol id="thing-bow" viewBox="244 223 77 63"><use href="#study-bow"/></symbol>
+<symbol id="thing-view" viewBox="-3 -3 42 42"><use href="#study-mini-view"/></symbol>
+</defs>
+</svg>

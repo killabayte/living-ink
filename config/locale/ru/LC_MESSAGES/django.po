@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 10:32+0000\n"
+"POT-Creation-Date: 2026-12-24 10:44+0000\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -77,60 +77,85 @@ msgid "Keeper"
 msgstr "Хранитель"
 
 #: lessons/experience.py
-msgid "First step"
-msgstr "Первый шаг"
+#, python-format
+msgid "Level %(number)s · %(start)s XP"
+msgstr "Уровень %(number)s · %(start)s опыта"
 
 #: lessons/experience.py
-msgid "Earn experience for a retelling"
+msgid "Quill"
+msgstr "Перо"
+
+#: lessons/experience.py
+msgid "Earn XP for a retelling"
 msgstr "Получи опыт за пересказ"
 
 #: lessons/experience.py
-msgid "No gaps"
-msgstr "Без пробелов"
+msgid "Notebook"
+msgstr "Блокнот"
 
 #: lessons/experience.py
-msgid "Earn 10 XP for a single retelling, excluding bonuses"
-msgstr "Набери 10 опыта за один пересказ без учёта бонуса"
+msgid "Round glasses"
+msgstr "Круглые очки"
 
 #: lessons/experience.py
-msgid "Leap"
-msgstr "Рывок"
+msgid "Desk lamp"
+msgstr "Настольная лампа"
 
 #: lessons/experience.py
-msgid "Beat your personal best for a chapter by at least 3 XP"
-msgstr "Улучши свой рекорд по главе хотя бы на 3 опыта"
+msgid "Recall a chapter after 7 days"
+msgstr "Вспомни главу через 7 дней"
 
 #: lessons/experience.py
-msgid "A week later"
-msgstr "Неделю спустя"
+msgid "Teacup"
+msgstr "Чашка чая"
 
 #: lessons/experience.py
-msgid "Remember a chapter after 7 days"
-msgstr "Бонус за повтор через 7 дней или позже"
+msgid "Beat your chapter best by at least 3 XP"
+msgstr "Побей свой рекорд по главе хотя бы на 3 опыта"
 
 #: lessons/experience.py
-msgid "Long memory"
-msgstr "Долгая память"
+msgid "Typewriter"
+msgstr "Пишущая машинка"
 
 #: lessons/experience.py
-msgid "Remember a chapter after 30 days"
-msgstr "Бонус за повтор через 30 дней или позже"
+msgid "Earn 10 XP in one retelling before bonuses"
+msgstr "Набери 10 опыта за пересказ без учёта бонуса"
 
 #: lessons/experience.py
-msgid "Triptych"
-msgstr "Триптих"
+msgid "Wall clock"
+msgstr "Настенные часы"
 
 #: lessons/experience.py
-msgid "Master three chapters of one source"
-msgstr "Три освоенные главы из одного источника"
+msgid "Recall a chapter after 30 days"
+msgstr "Вспомни главу через 30 дней"
 
 #: lessons/experience.py
-msgid "Wide horizon"
-msgstr "Кругозор"
+msgid "Three-volume set"
+msgstr "Трёхтомник"
 
 #: lessons/experience.py
-msgid "Master a book, a course and a video chapter"
-msgstr "Освоены глава книги, урок курса и видео"
+msgid "Master three chapters from the same source"
+msgstr "Освой три главы из одного источника"
+
+#: lessons/experience.py
+msgid "Globe"
+msgstr "Глобус"
+
+#: lessons/experience.py
+msgid "Master a chapter each from a book, course and video"
+msgstr "Освой по главе из книги, курса и видео"
+
+#: lessons/experience.py
+msgid "Ivy"
+msgstr "Плющ"
+
+#: lessons/experience.py
+msgid "Bow tie"
+msgstr "Галстук-бабочка"
+
+#: lessons/experience.py
+msgid "Mountain view"
+msgstr "Вид на горы"
 
 #: lessons/forms.py
 msgid "YouTube link (optional)"
@@ -295,14 +320,6 @@ msgstr[3] "%(number)s видео"
 #: templates/home.html
 msgid "As a list"
 msgstr "Списком"
-
-#: templates/home.html
-msgid "Awards"
-msgstr "Награды"
-
-#: templates/home.html
-msgid "Awards to earn"
-msgstr "Как получить награды"
 
 #: templates/home.html templates/lessons/cleanup.html
 msgid "Delete items"
@@ -513,8 +530,8 @@ msgid "Add a chapter"
 msgstr "Добавить главу"
 
 #: templates/lessons/gone.html
-msgid "Experience from deleted retellings no longer counts. Your level and awards may change."
-msgstr "Опыт за удалённые пересказы больше не учитывается. Твой уровень и награды могут измениться."
+msgid "Experience from deleted retellings no longer counts. Your level and things may change."
+msgstr "Опыт за удалённые пересказы больше не учитывается. Твой уровень и вещи могут измениться."
 
 #: templates/lessons/gone.html
 msgid "You can’t undo this in Living Ink."
@@ -864,8 +881,8 @@ msgid "Start with “%(point)s”"
 msgstr "Начни с мысли «%(point)s»"
 
 #: templates/lessons/retelling.html
-msgid "Awards for this retelling"
-msgstr "Награды за этот пересказ"
+msgid "New things for this retelling"
+msgstr "Новые вещи за этот пересказ"
 
 #: templates/lessons/retelling.html
 msgid "Save labels"
@@ -1096,6 +1113,27 @@ msgstr "Удалить курс"
 #: templates/lessons/source.html
 msgid "Delete the book"
 msgstr "Удалить книгу"
+
+#: templates/lessons/things.html
+msgid "My things"
+msgstr "Мои вещи"
+
+#: templates/lessons/things.html
+#, python-format
+msgid "%(count)s of 12"
+msgstr "%(count)s из 12"
+
+#: templates/lessons/things.html
+msgid "All 12 in place"
+msgstr "Все 12 на месте"
+
+#: templates/lessons/things.html
+msgid "How to get the others"
+msgstr "Как получить остальные"
+
+#: templates/lessons/things.html
+msgid "How to get things"
+msgstr "Как получить вещи"
 
 #: templates/lessons/understanding.html
 msgid "How you understood the author"

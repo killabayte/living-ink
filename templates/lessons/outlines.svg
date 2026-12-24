@@ -1,0 +1,44 @@
+<svg width="0" height="0" aria-hidden="true" class="engravings" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="line-quill">
+ <path d="M23 24Q15 23 10 17l5 1-7-5Q5 8 4 2q8 2 13 7l1 5 1-3q5 6 4 13ZM9 8q9 9 18 20m-2 0 3-2 4 7-7-5Z"/>
+</g>
+<g id="line-book">
+ <path d="M18 10Q13 7 5 7L2 24q9 0 16 3 7-3 16-3L31 7q-8 0-13 3Zm0 0v17M2 24v3q9 0 16 3l5-2m5-1h6v-3M23 25v7l2.5-2 2.5 1v-7M8 12q4 0 7 1.5m6 0q3-1.5 7-1.5"/>
+</g>
+<g id="line-specs">
+ <circle cx="9.5" cy="20" r="6.5"/>
+ <circle cx="26.5" cy="20" r="6.5"/>
+ <path d="M16 19q2-3 4 0M3 18H1.5l5-7q1.5-2 4-1M33 18h1.5l-5-7q-1.5-2-4-1"/>
+</g>
+<g id="line-lamp">
+ <path d="M4 13V9a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v4ZM4 13q1 4 6 4h16q5 0 6-4M14 17l2 4v5l-6 4h16l-6-4v-5l2-4M16 21h4M10 30q-3 0-3 3h22q0-3-3-3M27 17v6"/>
+ <circle cx="27" cy="24.5" r="1.5"/>
+</g>
+<g id="line-plant">
+ <path d="M7 22h23l-2 9a5 5 0 0 1-4 3H13a5 5 0 0 1-4-3Zm11 0Q2 23 2 10q12-1 16 12Zm0 0Q11 10 18 2q8 6 0 20Zm2 0q1-13 14-14-1 12-14 14ZM10 27h17"/>
+</g>
+<g id="line-cup" transform="translate(36 0) scale(-1 1)">
+ <path d="M4 13h23q0 17-11 17T4 13Zm23 2q8-2 7 4 0 6-10 6M2 32h29M12 9q-3-2 0-6m7 6q-3-3 0-6"/>
+</g>
+<g id="line-machine">
+ <path d="M9 14 7 4h21l1 10M12 8h11M3 14h30M5 14 2 29v3h32v-3l-3-15m-21 1q8 11 16 0M6 23h24M4 29h28M11 26h.5m4 0h.5m4 0h.5m4 0h.5"/>
+</g>
+<g id="line-clock">
+ <circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="12"/><path d="M12 14l6 5 6-7M18 7v2m11 9h-2m-9 11v-2M7 18h2"/>
+</g>
+<g id="line-books">
+ <path d="M3 7h8v24H3Zm8-3h8v27h-8Zm9 5 7-2 6 22-7 2ZM4 11h6m2-3h6M4 27h14m8-1 5-1M22 13l5-1"/>
+</g>
+<g id="line-globe" transform="rotate(0 18 18)">
+ <circle cx="16" cy="14" r="10.5"/><path d="M22 1a14 14 0 1 1-12 26M16 29v4m-7 0h14M21 5q4 12-9 18Q6 10 21 5ZM6 10l20 8"/>
+</g>
+<g id="line-bow">
+ <path d="M15 15Q7 9 3 10 0 18 3 26q6-1 12-5M21 21q8 6 12 5 3-8 0-16-5 0-12 5M15 15h6v6h-6ZM9 17l5 1m13-1-5 1"/>
+</g>
+<g id="line-view">
+ <path d="M5 32V16a13 13 0 0 1 26 0v16ZM2 32h32M5 24l7-9 9 10 5-6 5 5M6 27h24"/>
+ <circle cx="21" cy="12" r="3.5"/>
+</g>
+</defs>
+</svg>

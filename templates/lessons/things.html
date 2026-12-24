@@ -1,0 +1,31 @@
+{% load i18n %}
+{% with things=experience.things wanted=experience.wanted %}
+<section class="things">
+  {% if things %}
+  {% include "lessons/things.svg" %}
+  <div class="heading">
+    <h2>{% translate "My things" %}</h2>
+    <span>{% if wanted %}{% blocktranslate with count=things|length %}{{ count }} of 12{% endblocktranslate %}{% else %}{% translate "All 12 in place" %}{% endif %}</span>
+  </div>
+  <ul class="owned">
+    {% for thing in things %}
+    <li><svg aria-hidden="true"><use href="#thing-{{ thing.key }}"/></svg>{{ thing.name }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if wanted %}
+  <details class="fold">
+    <summary>{% if things %}{% translate "How to get the others" %}{% else %}{% translate "How to get things" %}{% endif %}</summary>
+    {% include "lessons/outlines.svg" %}
+    <ul class="wanted">
+      {% for thing in wanted %}
+      <li>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#line-{{ thing.key }}"/></svg>
+        <div><strong>{{ thing.name }}</strong> <small>{{ thing.condition }}</small></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+{% endwith %}
