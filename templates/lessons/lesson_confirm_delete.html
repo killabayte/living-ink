@@ -1,14 +1,13 @@
-{% extends "base.html" %}
+{% extends "lessons/cleanup_confirm.html" %}
 {% load i18n %}
 {% block title %}{% translate "Delete the lesson" %} · Living Ink{% endblock %}
-{% block content %}
-<section class="card">
-  <h1>{% blocktranslate with title=lesson.title %}Delete “{{ title }}”?{% endblocktranslate %}</h1>
-  <p>{% translate "The lesson, its pages, key points and retellings will be gone. This cannot be undone here." %}</p>
-  <form class="actions" method="post">
-    {% csrf_token %}
-    <a class="button primary" href="{{ lesson.get_absolute_url }}">{% translate "Keep it" %}</a>
-    <button class="danger">{% translate "Delete" %}</button>
-  </form>
+{% block question %}{% translate "Delete this lesson?" %}{% endblock %}
+{% block items %}
+<section class="card volume {{ lesson.kind }}">
+  <h2><small>{{ lesson.source }}</small>{{ lesson.title }}</h2>
+  {% if choice.retellings or choice.pages %}<p class="contents">{% include "lessons/amounts.html" with told=choice.retellings|length pages=choice.pages|length %}</p>{% endif %}
+  <p>{% translate "The lesson will be deleted along with its key points, retellings and photos." %}</p>
 </section>
+{% include "lessons/gone.html" with drops=choice.retellings %}
 {% endblock %}
+{% block back %}{{ lesson.get_absolute_url }}{% endblock %}

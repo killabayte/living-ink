@@ -1,14 +1,19 @@
-{% extends "base.html" %}
+{% extends "lessons/cleanup_confirm.html" %}
 {% load i18n %}
 {% block title %}{% translate "Delete the retelling" %} · Living Ink{% endblock %}
-{% block content %}
-<section class="card">
-  <h1>{% translate "Delete this retelling?" %}</h1>
-  <p>{% blocktranslate with title=retelling.lesson.title date=retelling.submitted|date:"j E Y" %}“{{ title }}”, {{ date }}. The text and its labels will be gone. This cannot be undone here.{% endblocktranslate %}</p>
-  <form class="actions" method="post">
-    {% csrf_token %}
-    <a class="button primary" href="{{ retelling.get_absolute_url }}">{% translate "Cancel" %}</a>
-    <button class="danger">{% translate "Delete retelling" %}</button>
-  </form>
+{% block question %}{% translate "Delete this retelling?" %}{% endblock %}
+{% block items %}
+<section class="card volume {{ retelling.lesson.kind }}">
+  <h2><small>{{ retelling.lesson.source }}</small>{{ retelling.lesson.title }}</h2>
+  <div class="part">{% include "lessons/told.html" with one=retelling %}</div>
+  <p>{% translate "The retelling and its labels will be deleted. The lesson stays." %}</p>
 </section>
+{% include "lessons/gone.html" with drops=True %}
+{% endblock %}
+{% block decision %}
+<form class="actions" method="post">
+  {% csrf_token %}
+  <a class="button primary" href="{{ retelling.get_absolute_url }}">{% translate "Keep" %}</a>
+  <button class="danger">{% translate "Delete" %}</button>
+</form>
 {% endblock %}

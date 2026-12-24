@@ -471,6 +471,130 @@
       .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     {% endif %}
+    {% block cleanup_styles %}
+    {% if choice %}
+    /* A narrow cloth binding and two gold rules echo the library shelf. */
+    .volume {
+      --cloth: light-dark(#873627, #b96149);
+      position: relative; margin: .75rem 0; border-inline-start: .5rem solid var(--cloth);
+      font-size: 1rem; line-height: 1.4;
+    }
+    .volume.course { --cloth: light-dark(#0c4038, #477f73); }
+    .volume.video { --cloth: light-dark(#07394d, #457b90); }
+    .volume::before {
+      content: ""; position: absolute; inset: 1rem auto auto -.5rem;
+      width: .5rem; height: .1875rem; border-block: 1px solid #edcd88;
+    }
+    .branches, .parts { list-style: none; padding: 0; margin: 0; }
+    .branches > li, .part { margin: 0; border-top: 1px solid var(--line); }
+    .contents, .attempt time, .volume h2 small {
+      display: block; margin-top: .2rem; color: var(--soft); font-size: .9375rem;
+      font-weight: 400; letter-spacing: normal;
+    }
+    .contents span { display: inline-block; }
+    .part {
+      display: flex; align-items: center; gap: .75rem; min-height: 48px;
+      padding-block: .625rem; font-size: .9375rem; font-weight: 550;
+    }
+    .part img {
+      flex: none; width: 3rem; height: 3.5rem; object-fit: contain;
+      background: var(--paper); border: 1px solid var(--line); border-radius: .375rem;
+    }
+    .attempt {
+      display: flex; flex: 1; align-items: baseline; flex-wrap: wrap; gap: .125rem .5rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .attempt strong { color: var(--accent); }
+    .attempt time { order: 1; flex-basis: 100%; margin: 0; }
+
+    /* The tick and the disclosure are separate targets, even on a narrow phone. */
+    .to-shelf { gap: .45rem; margin-top: -.95rem; font-weight: 600; text-decoration: none; }
+    .to-shelf:hover { text-decoration: underline; }
+    .cleanup-guide { font-size: 1rem; margin: -.375rem 0 1rem; }
+    .cleanup { --indent: clamp(.875rem, 4vw, 1.5rem); --selected: light-dark(#fcf0ec, #382a2a); }
+    .cleanup .volume { padding: 0 .75rem 0 .25rem; }
+    .cleanup .branches, .cleanup .parts { margin-inline-start: var(--indent); }
+    .branch { position: relative; }
+    .cleanup label { cursor: pointer; margin: 0; }
+    .tick {
+      position: absolute; top: .5rem; left: 0; width: 44px; height: 44px;
+      display: grid; place-items: center;
+    }
+    .volume > .tick { top: .75rem; left: .25rem; }
+    .cleanup input[type=checkbox] {
+      flex: none; width: 1.375rem; height: 1.375rem; min-height: 0; padding: 0; margin: 0;
+      accent-color: var(--danger); cursor: pointer;
+    }
+    @media (forced-colors: none) {
+      .cleanup input[type=checkbox] {
+        appearance: none; display: grid; place-items: center;
+        border: 1.5px solid var(--soft); border-radius: .3125rem;
+      }
+      .cleanup input:checked { background: var(--danger); border-color: var(--danger); }
+      .cleanup input:checked::before {
+        content: ""; width: .625rem; height: .3125rem; transform: translateY(-.1rem) rotate(-45deg);
+        border: solid var(--on); border-width: 0 0 2.5px 2.5px;
+      }
+    }
+    .cleanup :is(input, summary) { scroll-margin-block: .5rem calc(6rem + env(safe-area-inset-bottom)); }
+    .cleanup summary, .leaf {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+      gap: .125rem .625rem; margin-inline-start: 44px; padding: .5rem .25rem .5rem 0; color: var(--ink);
+    }
+    .volume > details > summary { padding-block: .75rem; font-size: 1.0625rem; }
+    .cleanup .leaf { margin-inline-start: 44px; min-height: calc(44px + 1rem); }
+    .cleanup summary::-webkit-details-marker { display: none; }
+    .cleanup summary::after {
+      content: ""; grid-area: 1 / 2; width: .5rem; height: .5rem; color: var(--accent);
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg);
+    }
+    .cleanup details[open] > summary::after { transform: rotate(45deg); }
+    .cleanup summary:hover { text-decoration: none; }
+    .cleanup summary:hover strong, .cleanup .leaf:hover { text-decoration: underline; text-underline-offset: .18em; }
+    .cleanup .part { padding-inline: max(0px, 22px - .6875rem) .25rem; }
+    .picked { display: none; color: var(--danger); font-size: .875rem; font-weight: 600; }
+    .tick:not(:has(:checked)) + details:not([open]):has(:checked) > summary .picked { display: block; }
+    /* Tint the whole subtree without changing which boxes the reader ticked. */
+    .cleanup :is(.volume, .branch):has(> .tick :checked), .cleanup .part:has(:checked) {
+      background: var(--selected);
+    }
+    .tick:has(:checked) + details > summary strong, .tick:has(:checked) + .leaf,
+    .part:has(:checked) { color: var(--danger); }
+    .review {
+      position: sticky; bottom: 0; z-index: 1; padding: .75rem 0 max(.75rem, env(safe-area-inset-bottom));
+      background: var(--paper); border-top: 1px solid var(--line);
+    }
+    .review button { width: 100%; min-height: 48px; gap: .625rem; }
+
+    /* The last step lists only what will go. */
+    .confirmation .volume { padding: .875rem clamp(.875rem, 4vw, 1.25rem); }
+    .volume h2 { font-size: 1.1875rem; line-height: 1.35; }
+    .volume h2 small { margin: 0 0 .125rem; }
+    .confirmation .branches > li { padding-block: .75rem; }
+    .confirmation .branches > li:last-child, .confirmation .parts > li:last-child { padding-bottom: 0; }
+    .confirmation .parts { margin: .5rem 0 0 .75rem; }
+    .confirmation .parts .part:first-child { border: 0; padding-top: .125rem; }
+    .contents b { color: var(--danger); font-weight: 600; }
+    .contents .stays { color: var(--accent); }
+    .preview { max-height: min(36svh, 20rem); object-fit: contain; background: var(--paper); }
+    .consequences { margin-block: 1.25rem; font-size: .9375rem; color: var(--soft); }
+    .consequences p { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: .625rem; }
+    .consequences svg { margin-top: .125rem; color: var(--accent); }
+    .consequences p:last-child svg, .consequences strong { color: var(--danger); }
+    .confirmation .actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: .75rem; }
+    .confirmation .actions > * { min-height: 48px; line-height: 1.35; }
+    .confirmation .danger {
+      padding: .625rem .5rem; border: 1px solid var(--soft); background: var(--card);
+      text-decoration: none; font-size: 1rem; font-weight: 600;
+    }
+    @media (min-width: 34rem) {
+      .attempt time { order: 0; flex: 1; }
+      .review { text-align: right; }
+      .review button { width: auto; min-width: 14rem; }
+      .confirmation .actions { grid-template-columns: repeat(2, minmax(0, 12rem)); }
+    }
+    {% endif %}
+    {% endblock %}
     @media (max-width: 30rem) {
       main button:not(.danger), .button { width: 100%; }
       .list time { flex-basis: 100%; }

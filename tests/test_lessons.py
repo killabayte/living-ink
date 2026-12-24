@@ -4,7 +4,7 @@ import pytest
 from django.urls import reverse
 
 from lessons.models import Lesson
-from tests.conftest import seen
+from tests.conftest import hidden, seen
 
 pytestmark = pytest.mark.django_db
 PAGES = ["lesson", "lesson-edit", "lesson-delete"]
@@ -50,9 +50,10 @@ def test_reader_creates_opens_edits_and_deletes_a_lesson(client, reader):
     assert "Services" in page.text and all(point in page.text for point in POINTS)
 
     delete = reverse("lesson-delete", args=[lesson.pk])
-    assert "Services" in client.get(delete).text
+    page = client.get(delete)
+    assert "Services" in page.text and client.post(delete).status_code == 405
     assert Lesson.objects.exists()
-    page = client.post(delete, follow=True)
+    page = client.post(reverse("cleanup"), hidden(page), follow=True)
     assert page.redirect_chain == [(reverse("home"), 302)]
     assert not Lesson.objects.exists()
 
@@ -144,7 +145,9 @@ def test_a_foreign_lesson_looks_like_a_missing_one(client, foreign):
         missing = reverse(page, args=[foreign.pk + 1])
         for send in (client.get, client.post):
             answers = [send(url, values()) for url in (own, missing)]
-            assert [a.status_code for a in answers] == [404, 404]
+            # The page that asks before deleting takes no answer itself.
+            code = 405 if (page, send) == ("lesson-delete", client.post) else 404
+            assert [a.status_code for a in answers] == [code, code]
             assert answers[0].content == answers[1].content
     foreign.refresh_from_db()
     assert foreign.title == "Private title"

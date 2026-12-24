@@ -15,6 +15,7 @@ from django.utils.translation import gettext, override
 from config import settings as real
 from config.ai import MODELS
 from lessons import views
+from lessons.cleanup import source_key
 from lessons.forms import RetellingForm
 from lessons.library import Goal, Library, library
 from lessons.models import Lesson, NotePage
@@ -97,6 +98,7 @@ def test_every_page_is_russian(client, lesson, russian, settings):
     urls += [reverse("lesson-delete", args=[lesson.pk])]
     urls += [reverse("retelling-delete", args=[open_.pk])]
     urls += [reverse("page-delete", args=[page.pk])]
+    urls += [reverse("cleanup") + f"?lesson={lesson.pk}"]
     for model in (None, MODELS["opus"]):
         settings.AI = model
         for url in urls:
@@ -104,8 +106,15 @@ def test_every_page_is_russian(client, lesson, russian, settings):
             assert answer.status_code == 200 and '<html lang="ru">' in answer.text
             assert not latin(answer), url
 
+    clean = reverse("cleanup")
+    whole, parts = (
+        {"source": source_key(lesson)},
+        {"retelling": open_.pk, "page": page.pk},
+    )
+    for ticked in (whole, parts, parts | {"confirm": "old"}, {}, {"confirm": "old"}):
+        assert not latin(client.post(clean, ticked)), ticked
     Lesson.objects.all().delete()
-    assert not latin(client.get(reverse("home")))
+    assert not latin(client.get(reverse("home"))) and not latin(client.get(clean))
     client.logout()
     login = reverse("login")
     assert not latin(client.get(login))

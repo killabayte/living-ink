@@ -1,0 +1,1 @@
+{% load i18n %}{% if told %}<span>{% blocktranslate count number=told %}{{ number }} retelling{% plural %}{{ number }} retellings{% endblocktranslate %}</span>{% endif %}{% if told and pages %} · {% endif %}{% if pages %}<span>{% blocktranslate count number=pages %}{{ number }} photo{% plural %}{{ number }} photos{% endblocktranslate %}</span>{% endif %}

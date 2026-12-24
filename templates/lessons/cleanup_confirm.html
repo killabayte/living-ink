@@ -1,0 +1,50 @@
+{% extends "lessons/cleanup.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete these items?" %} · Living Ink{% endblock %}
+{% block content %}
+<div class="confirmation">
+  {% if changed %}<p class="errorlist" role="alert">{% translate "The list has changed. Nothing was deleted. Check the list again." %}</p>{% endif %}
+  <h1>{% block question %}{% translate "Delete these items?" %}{% endblock %}</h1>
+  {% block items %}
+  {% for source in choice.sources %}{% if source.is_touched %}
+  <section class="card volume {{ source.lesson.kind }}">
+    <h2><small>{{ source.lesson.get_kind_display }}</small>{{ source.lesson.source }}</h2>
+    <ul class="branches">
+      {% for lesson in source.lessons %}
+      {% if lesson.gone %}
+      <li>
+        <strong>{{ lesson.title }}</strong>
+        <div class="contents"><b>{% translate "The whole lesson" %}</b>{% if lesson.parts_gone %} · {% include "lessons/amounts.html" with told=lesson.retellings.all|length pages=lesson.pages.all|length %}{% endif %}</div>
+      </li>
+      {% elif lesson.parts_gone %}
+      <li>
+        <strong>{{ lesson.title }}</strong>
+        <div class="contents"><b class="stays">{% translate "The lesson stays." %}</b> {% translate "Only the items below will be deleted." %}</div>
+        <ul class="parts">
+          {% for one in lesson.retellings.all %}{% if one.gone %}<li class="part">{% include "lessons/told.html" %}</li>{% endif %}{% endfor %}
+          {% for page in lesson.pages.all %}{% if page.gone %}
+          <li class="part">
+            <img src="{{ page.get_absolute_url }}" alt="" loading="lazy" width="64" height="64">
+            <span>{% blocktranslate with number=forloop.counter %}Page {{ number }}{% endblocktranslate %}</span>
+          </li>
+          {% endif %}{% endfor %}
+        </ul>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}{% endfor %}
+  {% include "lessons/gone.html" with drops=choice.retellings %}
+  {% endblock %}
+  {% block decision %}
+  <form class="actions" method="post" action="{% url 'cleanup' %}">
+    {% csrf_token %}
+    <input type="hidden" name="confirm" value="{{ choice.mark }}">
+    {% for name, value in choice.ticks %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <a class="button primary" href="{% block back %}{% url 'home' %}{% endblock %}">{% translate "Keep" %}</a>
+    <button class="danger">{% translate "Delete" %}</button>
+  </form>
+  {% endblock %}
+</div>
+{% endblock %}
