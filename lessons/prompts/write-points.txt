@@ -36,7 +36,15 @@ you cannot confidently place in this part.
 Each point must stand alone so it can be checked against speech:
 one idea, one sentence, one line, at most 15 words. Use your own words.
 No numbering, headings or quotations. Shorten longer points before answering.
-If you address the reader in Russian, use informal singular "ты" and
-avoid forms that imply the reader's gender.
+
+Write each key point as a clear, natural statement of the
+source's meaning. Use idiomatic wording in the requested language.
+In Ukrainian, avoid Russian calques. In both Ukrainian and
+Russian, avoid literal translations from English.
+
+Do not address the reader or add study advice. If direct address
+is essential to preserve the source's meaning, use informal
+singular "ты" in Russian and "ти" in Ukrainian, and avoid forms
+that imply the reader's gender.
 
 Input JSON follows.

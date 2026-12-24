@@ -78,7 +78,7 @@ def test_key_points_are_cleaned(client, reader, typed, saved):
         ("one", "You have 1."),
         ("one\n\ntwo", "You have 2."),
         ("\n".join("abcdefghijklm"), "You have 13."),
-        ("one\ntwo\n ONE ", "This key point is there twice: ONE"),
+        ("one\ntwo\n ONE ", "This key point appears more than once: ONE"),
     ],
 )
 def test_unusable_key_points_are_refused_and_kept(client, reader, typed, message):

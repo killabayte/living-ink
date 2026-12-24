@@ -213,5 +213,5 @@ def test_every_confirmation_mentions_the_experience(client, tell, name):
     one = tell("rrr")
     pk = one.lesson.pk if name == "lesson-delete" else one.pk
     page = client.get(reverse(name, args=[pk])).text
-    assert "Experience from deleted retellings no longer counts" in page
+    assert "XP from deleted retellings no longer counts" in page
     assert "Earlier backups may still contain deleted data" in page

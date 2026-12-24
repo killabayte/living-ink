@@ -33,7 +33,7 @@
 
   // Turn the photo upright and make it small here, so that little is sent and stored.
   async function prepare(file) {
-    const tooLarge = new Refused("{% filter escapejs %}{% translate "Choose a photo up to 10 MB and 30 megapixels." %}{% endfilter %}");
+    const tooLarge = new Refused("{% filter escapejs %}{% translate "Choose a photo no larger than 10 MB and with a resolution of up to 30 megapixels." %}{% endfilter %}");
     if (file.size > 10e6) throw tooLarge;
     const photo = await open(file);
     const [width, height] = [photo.naturalWidth, photo.naturalHeight];

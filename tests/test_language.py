@@ -1,4 +1,4 @@
-"""Russian is the main language of the pages, English can be chosen."""
+"""The pages in Ukrainian and Russian. The texts in the code are English."""
 
 import ast
 import html
@@ -10,7 +10,7 @@ import pytest
 from django.conf import settings as project
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext, override
+from django.utils.translation import gettext, ngettext, override
 
 from config import settings as real
 from config.ai import MODELS
@@ -36,9 +36,10 @@ VIEW = {
 NAMES = "Living Ink Claude Anthropic Opus YouTube JavaScript JPEG Mac Windows H English anna"
 
 
-@pytest.fixture
-def russian(settings):
-    settings.LANGUAGE_CODE = real.LANGUAGE_CODE
+@pytest.fixture(params=["uk", "ru"])
+def language(settings, request):
+    settings.LANGUAGE_CODE = request.param
+    return request.param
 
 
 @pytest.fixture
@@ -76,7 +77,7 @@ def latin(page):
     return set(re.findall(r"[A-Za-z]+", text)) - set(NAMES.split())
 
 
-def test_every_page_is_russian(client, lesson, russian, settings):
+def test_every_page_is_translated(client, lesson, language, settings):
     empty = Lesson.objects.create(
         owner=lesson.owner, kind="video", source="Видео", title="Часть"
     )
@@ -103,7 +104,8 @@ def test_every_page_is_russian(client, lesson, russian, settings):
         settings.AI = model
         for url in urls:
             answer = client.get(url)
-            assert answer.status_code == 200 and '<html lang="ru">' in answer.text
+            assert answer.status_code == 200
+            assert f'<html lang="{language}">' in answer.text
             assert not latin(answer), url
 
     clean = reverse("cleanup")
@@ -123,7 +125,7 @@ def test_every_page_is_russian(client, lesson, russian, settings):
         assert not latin(answer) and "errorlist" in answer.text
 
 
-def test_every_message_is_russian(client, lesson, russian, monkeypatch, settings):
+def test_every_message_is_translated(client, lesson, language, monkeypatch, settings):
     new, edit = reverse("lesson-new"), reverse("lesson-edit", args=[lesson.pk])
     values = {"kind": "book", "source": "Книга", "title": "Глава"}
     token = RetellingForm().fields["token"].initial()
@@ -132,6 +134,7 @@ def test_every_message_is_russian(client, lesson, russian, monkeypatch, settings
     bare = Lesson.objects.create(owner=lesson.owner, kind="book", source="К", title="Г")
     answers = [
         client.post(new, {"token": token}),
+        client.post(new, values | {"token": token, "title": "а" * 201}),
         client.post(new, values | {"token": token, "key_points": "Одна"}),
         client.post(new, values | {"token": token, "key_points": "Да\nда\nНет"}),
         client.post(edit, values | {"seen": old, "key_points": ""}),
@@ -153,21 +156,25 @@ def test_every_message_is_russian(client, lesson, russian, monkeypatch, settings
     for thing in (lesson, retold(lesson, [""] * 4)):
         url = thing.get_absolute_url()
         answer = client.post(url, {"ai": "1", "seen": ",,,"})
-        assert "ИИ не смог" in answer.text and not latin(answer)
+        assert {"uk": "ШІ не зміг", "ru": "ИИ не смог"}[
+            language
+        ] in answer.text and not latin(answer)
     draft = [{"page": 1, "statement": "Сказано", "reason": "Причина"}]
     for additions, doubts in ((["Ещё мысль"], draft), ([], [])):
         monkeypatch.setattr(
             views.ai, "read_notes", lambda *_, a=additions, d=doubts: (a, d)
         )
         answer = client.post(lesson.get_absolute_url(), {"ai": "1"})
-        assert "Сверь" in answer.text or "не нашёл" in answer.text
+        words = {"uk": "Звір|не знайшов", "ru": "Сверь|не нашёл"}[language]
+        assert re.search(words, answer.text)
         assert not latin(answer)
 
 
-def test_every_marked_text_has_a_translation():
+@pytest.mark.parametrize("language", ["uk", "ru"])
+def test_every_marked_text_has_a_translation(language):
     text = r'"(?:[^"\\]|\\.)*"'
     marked = set()
-    for path in real.BASE_DIR.glob("[acl]*/*.py"):
+    for path in real.BASE_DIR.glob("[acl]*/**/*.py"):
         found = re.findall(
             rf"\b(?:_|gettext_lazy|gettext_noop)\(\s*((?:{text}\s*)+)\)",
             path.read_text(),
@@ -180,12 +187,13 @@ def test_every_marked_text_has_a_translation():
             block = block.split("{% plural %}")[0]
             marked.add(re.sub(r"{{ (\w+) }}", r"%(\1)s", block.replace("%", "%%")))
     assert len(marked) > 140
-    with override("ru"):
+    with override(language):
         assert not [one for one in marked if gettext(one) == one]
 
 
-def test_compiled_texts_are_current():
-    folder = real.BASE_DIR / "config" / "locale" / "ru" / "LC_MESSAGES"
+@pytest.mark.parametrize("language, foreign", [("uk", "[ыэъё]"), ("ru", "[іїєґ]")])
+def test_compiled_texts_are_current(language, foreign):
+    folder = real.BASE_DIR / "config" / "locale" / language / "LC_MESSAGES"
     entries = (folder / "django.po").read_text().split("\n\n")[1:]
     written = {}
     for entry in entries:
@@ -200,12 +208,13 @@ def test_compiled_texts_are_current():
     with (folder / "django.mo").open("rb") as file:
         compiled = {k: v for k, v in GNUTranslations(file)._catalog.items() if k}
     assert compiled == written
+    assert not re.findall(foreign, " ".join(written.values()), re.I)
 
 
 @pytest.mark.parametrize(
     "action", ["check", "material", "mistakes", "repeat", "start", "rest"]
 )
-def test_every_goal_is_russian(client, lesson, russian, monkeypatch, action):
+def test_every_goal_is_translated(client, lesson, language, monkeypatch, action):
     retold(lesson, LABELS)
     entry = None if action == "rest" else library(lesson.owner).entries[0]
     source = entry and library(lesson.owner).sources[0]
@@ -215,28 +224,54 @@ def test_every_goal_is_russian(client, lesson, russian, monkeypatch, action):
     assert page.context["library"].goal.action == action and not latin(page)
 
 
-def test_dates_are_russian(client, lesson, russian):
+def test_dates_are_translated(client, lesson, language):
+    months = {
+        "uk": "січ|лют|бере|квіт|трав|черв|лип|серп|верес|жовт|листоп|груд",
+        "ru": "янва|февра|марта|апре|мая|ию|авгу|сент|октя|нояб|дека",
+    }
     page = client.get(retold(lesson, LABELS).get_absolute_url()).text
-    assert re.search(
-        r"\d+ (янва|февра|марта|апре|мая|ию|авгу|сент|октя|нояб|дека)", page
-    )
+    assert re.search(rf"\d+ ({months[language]})", page)
 
 
-def test_the_reader_chooses_a_language(client, lesson, russian):
-    home, english = reverse("home"), {"HTTP_ACCEPT_LANGUAGE": "en"}
-    assert "Библиотека" in client.get(home, **english).text
+@pytest.mark.parametrize(
+    "language, one, few, many",
+    [("uk", "день", "дні", "днів"), ("ru", "день", "дня", "дней")],
+)
+def test_words_follow_their_number(language, one, few, many):
+    text = "For retelling after %(days)s day"
+    with override(language):
+        for word, numbers in (
+            (one, (1, 21)),
+            (few, (2, 22)),
+            (many, (0, 5, 11, 12, 14)),
+        ):
+            for days in numbers:
+                said = ngettext(text, text + "s", days) % {"days": days}
+                assert said.endswith(f"{days}\u00a0{word}")
+
+
+def test_the_page_follows_the_choice_then_the_browser(client, lesson):
+    home, choose = reverse("home"), reverse("set_language")
+
+    def language(accepted=""):
+        page = client.get(home, HTTP_ACCEPT_LANGUAGE=accepted)
+        assert f'<html lang="{page["Content-Language"]}">' in page.text
+        assert "Accept-Language" in page["Vary"] and "Cookie" in page["Vary"]
+        return page["Content-Language"]
+
+    assert language() == "en" and language("pl") == "en"
+    assert language("pl, uk-UA;q=0.9, ru;q=0.8") == "uk" and language("ru") == "ru"
     client.logout()
-    login, choose = reverse("login"), reverse("set_language")
-    page = client.post(choose, {"language": "en", "next": login}, follow=True)
-    assert page.redirect_chain == [(login, 302)] and "Sign in" in page.text
-    page = client.post(choose, {"language": "ru", "next": login}, follow=True)
-    assert "Войти" in page.text and page["Content-Language"] == "ru"
-    client.post(choose, {"language": "en", "next": login})
+    login = reverse("login")
+    for code, word in (("uk", "Увійти"), ("ru", "Войти"), ("en", "Sign in")):
+        page = client.post(choose, {"language": code, "next": login}, follow=True)
+        assert page.redirect_chain == [(login, 302)] and word in page.text
+        others = re.findall(r'<button name="language" value="(\w+)"', page.text)
+        assert others == [one for one in ("en", "uk", "ru") if one != code]
     assert client.cookies[project.LANGUAGE_COOKIE_NAME]["max-age"] > 300 * 24 * 3600
     client.force_login(lesson.owner)
-    assert "Library" in client.get(home).text
+    assert language("ru") == "en"
     page = client.post(choose, {"language": "ru", "next": "https://example.com/"})
-    assert page["Location"] == "/"
-    assert "Библиотека" in client.get(home, **english).text
+    assert page["Location"] == "/" and language("uk") == "ru"
     client.cookies[project.LANGUAGE_COOKIE_NAME] = "xx"
-    assert "Библиотека" in client.get(home).text
+    assert language("uk") == "uk"

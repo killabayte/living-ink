@@ -4,8 +4,8 @@
 <button id="ai-stop" type="button" hidden>{% translate "Stop waiting" %}</button>
 <p class="hint">
   {{ disclosure }}{% if also %} {{ also }}{% endif %}
-  {% if video_link %}{% translate "Living Ink requests subtitles from YouTube and sends them too if available." %}{% endif %}
-  {% blocktranslate with company=ai.company account=ai.account model=ai.name %}{{ company }} gets it through your {{ account }} account, and {{ model }} answers.{% endblocktranslate %}
+  {% if video_link %}{% translate "Living Ink requests subtitles from YouTube. If they’re available, it sends them along with the other data." %}{% endif %}
+  {% blocktranslate with company=ai.company account=ai.account model=ai.name %}{{ company }} receives the data through your {{ account }} account. {{ model }} responds.{% endblocktranslate %}
 </p>
 <script>
 {

@@ -11,7 +11,7 @@
 {% if reward.things %}{% include "lessons/win.html" %}{% elif reward %}{% include "lessons/reward.html" %}{% endif %}
 <section class="card result">
   <div class="score">
-    <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{% blocktranslate with percent=score.coverage %}{{ percent }}% recall coverage{% endblocktranslate %}">
+    <div class="donut" style="--slices: {{ score.donut }}" role="img" aria-label="{% blocktranslate with percent=score.coverage %}Recall score: {{ percent }}%{% endblocktranslate %}">
       <strong>{{ score.coverage }}%</strong>
     </div>
     <div>
@@ -52,7 +52,7 @@
     {% endif %}
     {% if reward.pause %}
     <p>
-      {% blocktranslate with days=reward.days %}For retelling after {{ days }} days{% endblocktranslate %}
+      {% blocktranslate count days=reward.days %}For retelling after {{ days }} day{% plural %}For retelling after {{ days }} days{% endblocktranslate %}
       {% include "lessons/xp.html" with amount=reward.pause plus=True %}
     </p>
     {% endif %}
@@ -68,7 +68,7 @@
     {% endif %}
   </div>
   {% endif %}
-  <p class="hint">{% translate "The score covers only the key points saved with this retelling. It doesn’t measure recall of the whole chapter or check whether the points are correct." %}</p>
+  <p class="hint">{% translate "Your score is based only on the key points saved with this retelling. It doesn’t tell you how much of the whole chapter you remember or whether the key points are correct." %}</p>
   <p class="next">
     <svg width="36" height="44" viewBox="0 0 36 44" fill="currentColor" aria-hidden="true">
       <path d="M5 41Q9 23 25 10M13 25 8 16M10 31 25 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -133,8 +133,8 @@
     {% if view.knowledge != "not" %}<p>{% translate "The AI first writes and saves key points without seeing your retelling. Then it checks your retelling against them and assesses your understanding of the author. It can make mistakes." %}</p>{% endif %}
     {% include "lessons/ask_ai.html" with action=_("Check with AI") waiting=_("The AI is checking…") disclosure=_("Sends the source type, the author’s name, the source title, the chapter or lesson title and your full retelling.") secondary=view video_link=lesson.link %}
     {% else %}
-    <p>{% translate "The AI checks how well you understood the author and labels the key points in your retelling. It keeps the labels you’ve already chosen." %}</p>
-    {% include "lessons/ask_ai.html" with action=_("Check with AI") waiting=_("The AI is checking…") disclosure=_("Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points.") also=_("The AI receives each point’s number and a list of the numbers that still need a label.") secondary=view video_link=lesson.link %}
+    <p>{% translate "The AI checks how well you understood the author and compares your retelling with the saved key points. It adds only the missing labels and keeps the ones you’ve chosen." %}</p>
+    {% include "lessons/ask_ai.html" with action=_("Check with AI") waiting=_("The AI is checking…") disclosure=_("Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points.") also=_("The AI also receives each key point’s number and a separate list of the numbers for points that still need a label.") secondary=view video_link=lesson.link %}
     {% endif %}
     {% endif %}
   {% if can_ask and view and view.knowledge != "not" %}</details>{% else %}</section>{% endif %}
@@ -149,7 +149,7 @@
   {% if retelling.points %}
   {% if not score and can_ask and not view %}
   <details class="fold"{% if form.errors %} open{% endif %}>
-    <summary>{% translate "Or compare by hand" %}</summary>
+    <summary>{% translate "Or compare them yourself" %}</summary>
   {% endif %}
   {% if score %}
   <h2>{% translate "Your key points" %}</h2>
@@ -164,7 +164,7 @@
   {% endif %}
   <details class="definitions">
     <summary>{% translate "What the labels mean" %}</summary>
-    <p>{% translate "Each label tells you how much of a saved point you recalled. A partial point counts half." %}</p>
+    <p>{% translate "Each label shows how fully you recalled a saved key point. A point marked “Partial” counts half as much as one marked “Recalled”." %}</p>
     <dl>
       <dt>{% translate "Recalled" %}</dt><dd>{% translate "You got the main idea right, even if you used different words." %}</dd>
       <dt>{% translate "Partial" %}</dt><dd>{% translate "You got part of it right but left out something important." %}</dd>
@@ -184,7 +184,7 @@
     </ol>
     {% endif %}
     {% if score.partial or score.missing %}
-    <h3>{% translate "Study again" %}</h3>
+    <h3>{% translate "What to review" %}</h3>
     <ol class="points">
       {% for row in rows %}
         {% if row.label == "partial" or row.label == "missing" %}{% include "lessons/point.html" %}{% endif %}

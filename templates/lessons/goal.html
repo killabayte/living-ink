@@ -17,10 +17,10 @@
     <h3>{{ lesson.title }}</h3>
     {% endif %}
     {% if goal.action == "check" %}
-    <p>{% translate "This retelling is waiting for its check." %}</p>
+    <p>{% translate "This retelling is waiting to be checked." %}</p>
     <a class="button primary" href="{{ entry.newest.get_absolute_url }}">{% translate "Check the retelling" %}</a>
     {% elif goal.action == "material" %}
-    <p>{% translate "The AI needs a link or photos of notes to check this retelling." %}</p>
+    <p>{% translate "To check this retelling, the AI needs a video link or photos of your notes." %}</p>
     <a class="button primary" href="{{ entry.newest.get_absolute_url }}">{% translate "Add material" %}</a>
     {% elif goal.action == "mistakes" or goal.action == "repeat" %}
     <p>
@@ -37,7 +37,7 @@
     <p>{% translate "After reading or watching, try retelling it from memory." %}</p>
     <a class="button primary" href="{{ lesson.get_absolute_url }}">{% translate "Start" %}</a>
     {% else %}
-    <h2>{% translate "Nothing to repeat now" %}</h2>
+    <h2>{% translate "Nothing to review right now" %}</h2>
     {% if goal.due %}<p>{% blocktranslate with day=goal.due|date:"j E" time=goal.due|time:"H:i" %}Next review on {{ day }} at {{ time }}{% endblocktranslate %}</p>{% endif %}
     <a class="button" href="{% url 'lesson-new' %}">{% translate "Add a chapter" %}</a>
     {% endif %}

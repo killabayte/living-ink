@@ -223,7 +223,7 @@ def test_home_without_lessons_invites_the_first(client, reader):
 @pytest.mark.parametrize(
     ("labels", "day", "words"),
     [
-        ("rrr", TODAY - 1, "Nothing to repeat now"),
+        ("rrr", TODAY - 1, "Nothing to review right now"),
         ("rmp", TODAY - 7, "Retell the chapter"),
         ("rmm", TODAY - 1, "Go through the mistakes"),
         ("", TODAY, "Check the retelling"),

@@ -1,0 +1,1303 @@
+# Ukrainian texts of Living Ink. How to change them: README.md, Develop.
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:47+0000\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: accounts/forms.py
+msgid "Too many failed attempts. Try again in 15 minutes."
+msgstr "Забагато невдалих спроб. Спробуй ще раз через 15 хвилин."
+
+#: accounts/management/commands/create_reader.py
+msgid "Password: "
+msgstr "Пароль: "
+
+#: accounts/management/commands/create_reader.py
+msgid "Confirm password: "
+msgstr "Повтори пароль: "
+
+#: accounts/management/commands/create_reader.py
+msgid "The passwords don’t match."
+msgstr "Паролі не збігаються."
+
+#: accounts/management/commands/create_reader.py
+#, python-format
+msgid "Account %(name)s created."
+msgstr "Обліковий запис %(name)s створено."
+
+#: config/language.py
+msgid "username"
+msgstr "ім’я користувача"
+
+#: config/language.py
+msgid "This field is required."
+msgstr "Обов’язкове поле."
+
+#: config/language.py
+msgid "- Select an option -"
+msgstr "Вибери варіант"
+
+#: config/language.py
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Ім’я користувача може містити лише літери, цифри та знаки «@», «.», «+», «-» і «_»."
+
+#: config/language.py
+#, python-format
+msgid "Please enter a correct %(username)s and password. Note that both fields may be case-sensitive."
+msgstr "Перевір %(username)s і пароль. Зверни увагу на великі й малі літери в обох полях."
+
+#: lessons/ai.py
+msgid "The lesson was changed while the AI was working. Your own labels are saved. Try again."
+msgstr "Поки ШІ працював, урок змінився. Твої позначки збережено. Спробуй ще раз."
+
+#: lessons/ai.py
+msgid "The AI is already working. Wait and try again."
+msgstr "ШІ вже працює. Зачекай і спробуй ще раз."
+
+#: lessons/ai.py
+#, python-format
+msgid "You’ve reached your %(account)s usage limit. Try again later."
+msgstr "Ліміт %(account)s вичерпано. Спробуй пізніше."
+
+#: lessons/ai.py
+#, python-format
+msgid "Sign in to %(account)s and try again."
+msgstr "Увійди в %(account)s і спробуй ще раз."
+
+#: lessons/ai.py
+msgid "The AI could not check your retelling. The retelling is saved. Try again."
+msgstr "ШІ не зміг перевірити переказ. Переказ збережено. Спробуй ще раз."
+
+#: lessons/ai.py
+msgid "The AI could not read your notes. Try again with clearer photos."
+msgstr "ШІ не зміг прочитати нотатки. Спробуй ще раз із чіткішими фото."
+
+#: lessons/ai.py
+msgid "The AI could not check your retelling. Your own labels are saved. Try again or label by hand."
+msgstr "ШІ не зміг перевірити переказ. Твої позначки збережено. Спробуй ще раз або постав позначки вручну."
+
+#: lessons/experience.py
+msgid "Reader"
+msgstr "Читаю"
+
+#: lessons/experience.py
+msgid "Learner"
+msgstr "Навчаюся"
+
+#: lessons/experience.py
+msgid "Seeker"
+msgstr "Шукаю"
+
+#: lessons/experience.py
+msgid "Scholar"
+msgstr "Досліджую"
+
+#: lessons/experience.py
+msgid "Master of the Pen"
+msgstr "Володію пером"
+
+#: lessons/experience.py
+msgid "Keeper"
+msgstr "Бережу знання"
+
+#: lessons/experience.py
+#, python-format
+msgid "Level %(number)s · %(start)s XP"
+msgstr "Рівень %(number)s · %(start)s балів досвіду"
+
+#: lessons/experience.py
+msgid "Quill"
+msgstr "Перо"
+
+#: lessons/experience.py
+msgid "Earn XP for a retelling"
+msgstr "Отримай бали досвіду за переказ"
+
+#: lessons/experience.py
+msgid "Notebook"
+msgstr "Записник"
+
+#: lessons/experience.py
+msgid "Round glasses"
+msgstr "Круглі окуляри"
+
+#: lessons/experience.py
+msgid "Desk lamp"
+msgstr "Настільна лампа"
+
+#: lessons/experience.py
+msgid "Retell a chapter from memory after at least 7 days"
+msgstr "Перекажи розділ із пам’яті через 7 днів або пізніше"
+
+#: lessons/experience.py
+msgid "Cup of tea"
+msgstr "Чашка чаю"
+
+#: lessons/experience.py
+msgid "Beat your personal best for a chapter by at least 3 XP"
+msgstr "Побий свій рекорд за переказ розділу щонайменше на 3 бали досвіду"
+
+#: lessons/experience.py
+msgid "Typewriter"
+msgstr "Друкарська машинка"
+
+#: lessons/experience.py
+msgid "Earn 10 XP in one retelling before bonuses"
+msgstr "Набери 10 балів досвіду за один переказ без урахування бонусів"
+
+#: lessons/experience.py
+msgid "Wall clock"
+msgstr "Настінний годинник"
+
+#: lessons/experience.py
+msgid "Retell a chapter from memory after at least 30 days"
+msgstr "Перекажи розділ із пам’яті через 30 днів або пізніше"
+
+#: lessons/experience.py
+msgid "Three-volume set"
+msgstr "Тритомник"
+
+#: lessons/experience.py
+msgid "Master three chapters from the same source"
+msgstr "Засвой три розділи з одного джерела"
+
+#: lessons/experience.py
+msgid "Globe"
+msgstr "Глобус"
+
+#: lessons/experience.py
+msgid "Master a book chapter, a course lesson and a video"
+msgstr "Засвой матеріал одного розділу книжки, одного уроку курсу й одного відео"
+
+#: lessons/experience.py
+msgid "Ivy"
+msgstr "Плющ"
+
+#: lessons/experience.py
+msgid "Bow tie"
+msgstr "Краватка-метелик"
+
+#: lessons/experience.py
+msgid "Mountain view"
+msgstr "Гірський краєвид"
+
+#: lessons/forms.py
+msgid "YouTube link (optional)"
+msgstr "Посилання на YouTube (необов’язково)"
+
+#: lessons/forms.py
+msgid "Paste the link and select Save. Living Ink can fill in the channel name and video title from YouTube."
+msgstr "Встав посилання й натисни «Зберегти». Living Ink може автоматично підставити назви каналу й відео з YouTube."
+
+#: lessons/forms.py
+msgid "Source type"
+msgstr "Тип джерела"
+
+#: lessons/forms.py
+msgid "Author and title of the book or course, or channel name"
+msgstr "Автор і назва книжки чи курсу або назва каналу"
+
+#: lessons/forms.py
+msgid "Chapter, lesson or video title"
+msgstr "Назва розділу, уроку або відео"
+
+#: lessons/forms.py templates/lessons/lesson_detail.html
+msgid "Key points"
+msgstr "Ключові думки"
+
+#: lessons/forms.py
+#, python-format
+msgid "Use at most %(limit_value)d characters. You have %(show_value)d."
+msgstr "Не більше ніж %(limit_value)d символів. Зараз їх %(show_value)d."
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "One point per line, {least} to {most} points. You can leave this empty."
+msgstr "Від {least} до {most} думок, кожна з нового рядка. Поле можна залишити порожнім."
+
+#: lessons/forms.py
+msgid "This is not a link to a YouTube video."
+msgstr "Потрібне посилання на відео з YouTube."
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "Write {least} to {most} key points, one per line, or none for now. You have {count}."
+msgstr "Запиши від {least} до {most} ключових думок, кожну з нового рядка, або поки залиш поле порожнім. Зараз їх {count}."
+
+#: lessons/forms.py
+#, python-brace-format
+msgid "This key point appears more than once: {point}"
+msgstr "Ця ключова думка повторюється: {point}"
+
+#: lessons/forms.py
+msgid "Choose only one photo at a time."
+msgstr "Вибирай по одному фото."
+
+#: lessons/forms.py templates/lessons/retelling.html
+msgid "Your retelling"
+msgstr "Твій переказ"
+
+#: lessons/forms.py
+msgid "Write or dictate your retelling first."
+msgstr "Спочатку напиши або надиктуй переказ."
+
+#: lessons/forms.py
+msgid "Write up to 20,000 characters. Your text is still here. Shorten it before submitting."
+msgstr "Переказ може містити до 20 000 символів. Текст на місці. Скороти його й надішли ще раз."
+
+#: lessons/forms.py
+msgid "Your retelling hasn’t been saved. This lesson needs 3 to 12 key points. Keep this page open while you add them in another tab."
+msgstr "Переказ не збережено. Для цього уроку потрібно від 3 до 12 ключових думок. Не закривай цю сторінку й додай їх в іншій вкладці."
+
+#: lessons/management/commands/prepare.py
+msgid "Create your account. The password needs at least 12 characters."
+msgstr "Створи обліковий запис. Пароль має містити щонайменше 12 символів."
+
+#: lessons/management/commands/prepare.py
+msgid "Username: "
+msgstr "Ім’я користувача: "
+
+#: lessons/models.py
+msgid "Book"
+msgstr "Книжка"
+
+#: lessons/models.py
+msgid "Course"
+msgstr "Курс"
+
+#: lessons/models.py
+msgid "Video"
+msgstr "Відео"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Recalled"
+msgstr "Відтворено"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Partial"
+msgstr "Частково"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Missing"
+msgstr "Пропущено"
+
+#: lessons/models.py templates/lessons/retelling.html
+msgid "Contradicted"
+msgstr "Суперечність"
+
+#: lessons/photos.py
+msgid "Could not save this photo. Choose another JPEG and try again."
+msgstr "Не вдалося зберегти це фото. Вибери інше фото у форматі JPEG і спробуй ще раз."
+
+#: lessons/views.py
+msgid "A lesson has already been saved using this form. Nothing was changed. Open the saved lesson in the library and select Edit."
+msgstr "Урок із цієї форми вже збережено. Нічого не змінено. Відкрий збережений урок у бібліотеці й натисни «Змінити»."
+
+#: lessons/views.py
+msgid "This lesson was changed after you opened this page. Nothing was saved. Your text is still here. Copy what you need, open the lesson in another tab and edit it there."
+msgstr "Урок змінився, поки ця сторінка була відкрита. Нічого не збережено. Текст на місці. Скопіюй потрібне, відкрий урок в іншій вкладці й зміни його там."
+
+#: templates/base.html
+msgid "Sign out"
+msgstr "Вийти"
+
+#: templates/home.html templates/lessons/cleanup.html
+#: templates/lessons/source.html templates/lessons/study.html
+msgid "Library"
+msgstr "Бібліотека"
+
+#: templates/home.html
+msgid "Add"
+msgstr "Додати"
+
+#: templates/home.html
+msgid "Your first book, course or video will appear here."
+msgstr "Тут з’явиться твоя перша книжка, курс або відео."
+
+#: templates/home.html
+msgid "Add to the library"
+msgstr "Додати до бібліотеки"
+
+#: templates/home.html templates/lessons/source.html
+msgid "Mastered"
+msgstr "Засвоєно"
+
+#: templates/home.html templates/lessons/source.html
+#, python-format
+msgid "Mastered %(mastered)s of %(total)s"
+msgstr "Засвоєно %(mastered)s із %(total)s"
+
+#: templates/home.html
+#, python-format
+msgid "%(number)s book"
+msgid_plural "%(number)s books"
+msgstr[0] "%(number)s книжка"
+msgstr[1] "%(number)s книжки"
+msgstr[2] "%(number)s книжок"
+msgstr[3] "%(number)s книжки"
+
+#: templates/home.html
+#, python-format
+msgid "%(number)s course"
+msgid_plural "%(number)s courses"
+msgstr[0] "%(number)s курс"
+msgstr[1] "%(number)s курси"
+msgstr[2] "%(number)s курсів"
+msgstr[3] "%(number)s курси"
+
+#: templates/home.html
+#, python-format
+msgid "%(number)s video"
+msgid_plural "%(number)s videos"
+msgstr[0] "%(number)s відео"
+msgstr[1] "%(number)s відео"
+msgstr[2] "%(number)s відео"
+msgstr[3] "%(number)s відео"
+
+#: templates/home.html
+msgid "List view"
+msgstr "Списком"
+
+#: templates/home.html templates/lessons/cleanup.html
+msgid "Delete items"
+msgstr "Видалити зайве"
+
+#: templates/lessons/add_page.html
+msgid "Adding photos requires JavaScript and a current browser. You can still read your notes and use the lesson."
+msgstr "Щоб додавати фото, потрібні JavaScript і сучасний браузер. Нотатки й урок доступні й без них."
+
+#: templates/lessons/add_page.html
+msgid "Photo of a page"
+msgstr "Фото сторінки"
+
+#: templates/lessons/add_page.html
+msgid "Add the page"
+msgstr "Додати сторінку"
+
+#: templates/lessons/add_page.html
+msgid "This browser cannot open the photo. Save it as a JPEG and try again."
+msgstr "Браузер не може відкрити це фото. Збережи його як JPEG і спробуй ще раз."
+
+#: templates/lessons/add_page.html
+msgid "Choose a photo no larger than 10 MB and with a resolution of up to 30 megapixels."
+msgstr "Вибери фото розміром до 10 МБ і з роздільною здатністю до 30 мегапікселів."
+
+#: templates/lessons/add_page.html
+msgid "Preparing photo…"
+msgstr "Готую фото…"
+
+#: templates/lessons/add_page.html
+msgid "Could not prepare this photo. Try a smaller photo or export it as a JPEG."
+msgstr "Не вдалося підготувати фото. Вибери фото меншого розміру або збережи це фото у форматі JPEG."
+
+#: templates/lessons/amounts.html
+#, python-format
+msgid "%(number)s retelling"
+msgid_plural "%(number)s retellings"
+msgstr[0] "%(number)s переказ"
+msgstr[1] "%(number)s перекази"
+msgstr[2] "%(number)s переказів"
+msgstr[3] "%(number)s перекази"
+
+#: templates/lessons/amounts.html
+#, python-format
+msgid "%(number)s photo"
+msgid_plural "%(number)s photos"
+msgstr[0] "%(number)s фото"
+msgstr[1] "%(number)s фото"
+msgstr[2] "%(number)s фото"
+msgstr[3] "%(number)s фото"
+
+#: templates/lessons/ask_ai.html
+msgid "Stop waiting"
+msgstr "Не чекати"
+
+#: templates/lessons/ask_ai.html
+msgid "Living Ink requests subtitles from YouTube. If they’re available, it sends them along with the other data."
+msgstr "Living Ink запитує субтитри в YouTube. Якщо вони доступні, то надсилає їх разом з іншими даними."
+
+#: templates/lessons/ask_ai.html
+#, python-format
+msgid "%(company)s receives the data through your %(account)s account. %(model)s responds."
+msgstr "%(company)s отримає дані через твій обліковий запис %(account)s. Відповість модель %(model)s."
+
+#: templates/lessons/cleanup.html
+msgid "There is nothing to delete."
+msgstr "У бібліотеці поки нічого видаляти."
+
+#: templates/lessons/cleanup.html
+msgid "The selected items are no longer here. They were deleted, moved or renamed."
+msgstr "Вибраних елементів тут більше немає. Їх видалено, переміщено або перейменовано."
+
+#: templates/lessons/cleanup.html
+msgid "Tick what you want to delete."
+msgstr "Познач те, що хочеш видалити."
+
+#: templates/lessons/cleanup.html
+msgid "Tick a book, course or channel to include all its lessons. A ticked lesson includes its key points, retellings and photos. You’ll review the list before deleting anything."
+msgstr "Якщо позначиш книжку, курс або канал, до списку потраплять усі уроки з цього джерела. Разом з уроком буде видалено його ключові думки, перекази й фото. Перед видаленням ти зможеш перевірити список."
+
+#: templates/lessons/cleanup.html
+#, python-format
+msgid "%(number)s lesson"
+msgid_plural "%(number)s lessons"
+msgstr[0] "%(number)s урок"
+msgstr[1] "%(number)s уроки"
+msgstr[2] "%(number)s уроків"
+msgstr[3] "%(number)s уроки"
+
+#: templates/lessons/cleanup.html
+msgid "Contains selected items"
+msgstr "Є вибрані елементи"
+
+#: templates/lessons/cleanup.html templates/lessons/cleanup_confirm.html
+#: templates/lessons/lesson_form.html templates/lessons/pages.html
+#, python-format
+msgid "Page %(number)s"
+msgstr "Сторінка %(number)s"
+
+#: templates/lessons/cleanup.html
+msgid "Review selection"
+msgstr "Перевірити вибір"
+
+#: templates/lessons/cleanup_confirm.html
+msgid "Delete these items?"
+msgstr "Видалити вибране?"
+
+#: templates/lessons/cleanup_confirm.html
+msgid "The list has changed. Nothing was deleted. Check the list again."
+msgstr "Список змінився. Нічого не видалено. Перевір список ще раз."
+
+#: templates/lessons/cleanup_confirm.html
+msgid "The whole lesson"
+msgstr "Урок повністю"
+
+#: templates/lessons/cleanup_confirm.html
+msgid "The lesson stays."
+msgstr "Урок залишиться."
+
+#: templates/lessons/cleanup_confirm.html
+msgid "Only the items below will be deleted."
+msgstr "Буде видалено лише те, що вказано нижче."
+
+#: templates/lessons/cleanup_confirm.html
+#: templates/lessons/notepage_confirm_delete.html
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Keep"
+msgstr "Залишити"
+
+#: templates/lessons/cleanup_confirm.html templates/lessons/lesson_detail.html
+#: templates/lessons/notepage_confirm_delete.html
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete"
+msgstr "Видалити"
+
+#: templates/lessons/gain.html
+msgid "Total"
+msgstr "Усього"
+
+#: templates/lessons/gain.html templates/lessons/standing.html
+msgid "Level"
+msgstr "Рівень"
+
+#: templates/lessons/goal.html
+msgid "Time to review"
+msgstr "Час повторити"
+
+#: templates/lessons/goal.html
+msgid "Next step"
+msgstr "Наступний крок"
+
+#: templates/lessons/goal.html
+msgid "This retelling is waiting to be checked."
+msgstr "Цей переказ чекає на перевірку."
+
+#: templates/lessons/goal.html
+msgid "Check the retelling"
+msgstr "Перевірити переказ"
+
+#: templates/lessons/goal.html
+msgid "To check this retelling, the AI needs a video link or photos of your notes."
+msgstr "Щоб ШІ міг перевірити переказ, додай посилання на відео або фото нотаток."
+
+#: templates/lessons/goal.html
+msgid "Add material"
+msgstr "Додати матеріали"
+
+#: templates/lessons/goal.html
+#, python-format
+msgid "Last time you scored <strong>%(percent)s%%</strong>."
+msgstr "Твій попередній результат — <strong>%(percent)s%%</strong>."
+
+#: templates/lessons/goal.html
+msgid "Review what you missed, then try again."
+msgstr "Повтори те, що пропущено, і спробуй ще раз."
+
+#: templates/lessons/goal.html
+msgid "What do you remember now?"
+msgstr "А що ти пам’ятаєш зараз?"
+
+#: templates/lessons/goal.html
+msgid "Go through the mistakes"
+msgstr "Розібрати помилки"
+
+#: templates/lessons/goal.html
+msgid "Retell the chapter"
+msgstr "Переказати розділ"
+
+#: templates/lessons/goal.html
+msgid "Retell the video"
+msgstr "Переказати відео"
+
+#: templates/lessons/goal.html
+msgid "Retell the lesson"
+msgstr "Переказати урок"
+
+#: templates/lessons/goal.html
+msgid "After reading or watching, try retelling it from memory."
+msgstr "Після читання або перегляду спробуй переказати все з пам’яті."
+
+#: templates/lessons/goal.html templates/lessons/source.html
+msgid "Start"
+msgstr "Почати"
+
+#: templates/lessons/goal.html
+msgid "Nothing to review right now"
+msgstr "Зараз нічого повторювати не потрібно"
+
+#: templates/lessons/goal.html
+#, python-format
+msgid "Next review on %(day)s at %(time)s"
+msgstr "Наступне повторення — %(day)s, %(time)s"
+
+#: templates/lessons/goal.html templates/lessons/source.html
+msgid "Add a chapter"
+msgstr "Додати розділ"
+
+#: templates/lessons/gone.html
+msgid "XP from deleted retellings no longer counts. This may change your level and which things you have in your study."
+msgstr "Бали досвіду за видалені перекази більше не враховуються. Через це можуть змінитися твій рівень і набір речей у кабінеті."
+
+#: templates/lessons/gone.html
+msgid "You can’t undo this in Living Ink."
+msgstr "У Living Ink не можна скасувати видалення."
+
+#: templates/lessons/gone.html
+msgid "Earlier backups may still contain deleted data. Copies kept separately may remain indefinitely."
+msgstr "Видалені дані можуть залишитися в старих резервних копіях. Окремо збережені копії можуть залишитися назавжди."
+
+#: templates/lessons/lesson_confirm_delete.html
+msgid "Delete the lesson"
+msgstr "Видалити урок"
+
+#: templates/lessons/lesson_confirm_delete.html
+msgid "Delete this lesson?"
+msgstr "Видалити цей урок?"
+
+#: templates/lessons/lesson_confirm_delete.html
+msgid "The lesson will be deleted along with its key points, retellings and photos."
+msgstr "Разом з уроком буде видалено його ключові думки, перекази й фото."
+
+#: templates/lessons/lesson_detail.html
+msgid "Watch on YouTube"
+msgstr "Дивитися на YouTube"
+
+#: templates/lessons/lesson_detail.html
+msgid "Retell from memory"
+msgstr "Переказати з пам’яті"
+
+#: templates/lessons/lesson_detail.html
+msgid "Add 3 to 12 key points to start a retelling."
+msgstr "Для переказу потрібно від 3 до 12 ключових думок."
+
+#: templates/lessons/lesson_detail.html
+msgid "Enter key points by hand"
+msgstr "Записати ключові думки вручну"
+
+#: templates/lessons/lesson_detail.html
+msgid "Retellings"
+msgstr "Перекази"
+
+#: templates/lessons/lesson_detail.html
+msgid "No retellings yet. Retell the lesson from memory, then see what you missed."
+msgstr "Переказів поки немає. Перекажи урок із пам’яті й подивися, що пропущено."
+
+#: templates/lessons/lesson_detail.html
+msgid "View result"
+msgstr "Результат"
+
+#: templates/lessons/lesson_detail.html
+msgid "Not finished · Continue labelling"
+msgstr "Не завершено · Поставити решту позначок"
+
+#: templates/lessons/lesson_detail.html templates/lessons/told.html
+msgid "Not checked yet"
+msgstr "Ще не перевірено"
+
+#: templates/lessons/lesson_detail.html
+msgid "Key points changed since the previous retelling"
+msgstr "Після минулого переказу ключові думки змінилися"
+
+#: templates/lessons/lesson_detail.html templates/lessons/retelling.html
+msgid "Notes"
+msgstr "Нотатки"
+
+#: templates/lessons/lesson_detail.html
+msgid "Add your notes"
+msgstr "Додай нотатки"
+
+#: templates/lessons/lesson_detail.html
+msgid "Take notes by hand on paper as you read or watch. Then photograph each page and add it here."
+msgstr "Поки читаєш або дивишся відео, роби нотатки від руки на папері. Потім сфотографуй кожну сторінку й додай фото сюди."
+
+#: templates/lessons/lesson_detail.html
+msgid "This lesson already has 10 pages. Remove a page before adding another."
+msgstr "В уроці вже 10 сторінок. Щоб додати нову, прибери одну з них."
+
+#: templates/lessons/lesson_detail.html
+msgid "Edit"
+msgstr "Змінити"
+
+#: templates/lessons/lesson_form.html
+msgid "Review key points"
+msgstr "Перевір ключові думки"
+
+#: templates/lessons/lesson_form.html templates/lessons/retelling.html
+msgid "Edit the lesson"
+msgstr "Змінити урок"
+
+#: templates/lessons/lesson_form.html
+msgid "New lesson"
+msgstr "Новий урок"
+
+#: templates/lessons/lesson_form.html
+msgid "Review the suggested key points. Nothing has been saved yet."
+msgstr "Перевір запропоновані ключові думки. Поки нічого не збережено."
+
+#: templates/lessons/lesson_form.html
+msgid "No new key points were added."
+msgstr "Нових ключових думок не додано."
+
+#: templates/lessons/lesson_form.html templates/lessons/retelling.html
+msgid "Check against the source"
+msgstr "Звір із джерелом"
+
+#: templates/lessons/lesson_form.html templates/lessons/point.html
+#: templates/lessons/understanding.html
+#, python-format
+msgid "“%(quote)s”"
+msgstr "«%(quote)s»"
+
+#: templates/lessons/lesson_form.html
+msgid "The AI found nothing in the notes that looks clearly wrong."
+msgstr "Явних помилок у нотатках ШІ не знайшов."
+
+#: templates/lessons/lesson_form.html
+msgid "Lesson details"
+msgstr "Про урок"
+
+#: templates/lessons/lesson_form.html
+msgid "Book, course or video details"
+msgstr "Відомості про книжку, курс або відео"
+
+#: templates/lessons/lesson_form.html
+msgid "Enter the channel name in the field for the author and title, and the video title in the field for the chapter or lesson."
+msgstr "У полі для автора й назви вкажи назву каналу, а в полі для розділу або уроку — назву відео."
+
+#: templates/lessons/lesson_form.html
+msgid "Save"
+msgstr "Зберегти"
+
+#: templates/lessons/lesson_form.html
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Delete this photo?"
+msgstr "Видалити це фото?"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "The page to remove"
+msgstr "Сторінка, яку ти прибираєш"
+
+#: templates/lessons/notepage_confirm_delete.html
+msgid "Only this photo will be deleted. The lesson stays."
+msgstr "Буде видалено лише це фото. Урок залишиться."
+
+#: templates/lessons/pages.html
+#, python-format
+msgid "Open page %(number)s of your notes"
+msgstr "Відкрити сторінку %(number)s нотаток"
+
+#: templates/lessons/pages.html
+#, python-format
+msgid "Remove page %(number)s"
+msgstr "Прибрати сторінку %(number)s"
+
+#: templates/lessons/panel.html templates/lessons/study.html
+msgid "My study"
+msgstr "Мій кабінет"
+
+#: templates/lessons/panel.html
+#, python-format
+msgid "%(count)s of 12 things"
+msgstr "%(count)s із 12 речей"
+
+#: templates/lessons/panel.html
+msgid "All 12 things"
+msgstr "Усі 12 речей"
+
+#: templates/lessons/point.html
+msgid "The AI’s evidence could not be verified. Choose a label."
+msgstr "Не вдалося перевірити, на чому ґрунтується позначка ШІ. Вибери позначку самостійно."
+
+#: templates/lessons/point.html
+msgid "See quote or change label"
+msgstr "Переглянути цитату або змінити позначку"
+
+#: templates/lessons/point.html
+msgid "Change label"
+msgstr "Змінити позначку"
+
+#: templates/lessons/read_notes.html
+msgid "Read my notes with AI"
+msgstr "Прочитати нотатки за допомогою ШІ"
+
+#: templates/lessons/read_notes.html
+msgid "The AI is reading…"
+msgstr "ШІ читає…"
+
+#: templates/lessons/read_notes.html
+msgid "Sends your photos and saved key points."
+msgstr "Living Ink надішле фото й збережені ключові думки."
+
+#: templates/lessons/reason.html
+#, python-format
+msgid "You reached Level %(number)s — %(name)s."
+msgstr "Тепер у тебе рівень %(number)s — «%(name)s»."
+
+#: templates/lessons/reason.html
+#, python-format
+msgid "You reached the highest level — %(name)s!"
+msgstr "У тебе найвищий рівень — «%(name)s»!"
+
+#: templates/lessons/reason.html
+msgid "You earned your first XP for a retelling!"
+msgstr "Твої перші бали досвіду за переказ!"
+
+#: templates/lessons/reason.html
+#, python-format
+msgid "Even after %(days)s day, you remember the key points well."
+msgid_plural "Even after %(days)s days, you remember the key points well."
+msgstr[0] "Навіть через %(days)s день ти добре пам’ятаєш ключові думки."
+msgstr[1] "Навіть через %(days)s дні ти добре пам’ятаєш ключові думки."
+msgstr[2] "Навіть через %(days)s днів ти добре пам’ятаєш ключові думки."
+msgstr[3] "Навіть через %(days)s дні ти добре пам’ятаєш ключові думки."
+
+#: templates/lessons/reason.html
+msgid "You beat your personal best for this chapter by at least 3 XP."
+msgstr "За цей переказ ти отримуєш щонайменше на 3 бали досвіду більше, ніж за попередній найкращий переказ цього розділу."
+
+#: templates/lessons/reason.html
+msgid "You recalled every key point without contradictions or corrections."
+msgstr "У цьому переказі всі ключові думки передано без суперечностей і виправлень."
+
+#: templates/lessons/reason.html
+msgid "You earned a bonus for reviewing after a break of at least 30 days."
+msgstr "Ти отримуєш бонус за повторення після перерви у 30 днів або більше."
+
+#: templates/lessons/reason.html
+msgid "You’ve mastered three chapters from the same source."
+msgstr "У тебе вже три засвоєні розділи з одного джерела."
+
+#: templates/lessons/reason.html
+msgid "You’ve mastered a book chapter, a course lesson and a video."
+msgstr "Тепер у тебе засвоєно матеріал із трьох джерел — книжки, курсу й відео."
+
+#: templates/lessons/retell.html
+msgid "Retell"
+msgstr "Переказ"
+
+#: templates/lessons/retell.html
+msgid "Explain what you remember from the lesson in your own words. You can type or dictate."
+msgstr "Розкажи своїми словами, що пам’ятаєш з уроку. Можеш набрати текст або надиктувати його."
+
+#: templates/lessons/retell.html
+msgid "How to dictate"
+msgstr "Як диктувати"
+
+#: templates/lessons/retell.html
+msgid "On a phone, tap the text box, then the microphone on your keyboard."
+msgstr "На телефоні торкнися поля для тексту, а потім — значка мікрофона на клавіатурі."
+
+#: templates/lessons/retell.html
+msgid "On a computer, click the text box. Press Windows + H on Windows or choose Edit → Start Dictation on a Mac."
+msgstr "На комп’ютері клацни поле для тексту. У Windows натисни Windows + H, на Mac вибери «Редагування» → «Почати диктування»."
+
+#: templates/lessons/retell.html
+msgid "Your device or its dictation provider processes your speech. Living Ink receives only the text you submit."
+msgstr "Мовлення обробляє твій пристрій або його служба диктування. Living Ink отримує лише надісланий текст."
+
+#: templates/lessons/retell.html
+msgid "Check for misheard words before submitting. You can’t change the text afterwards. Drafts aren’t saved."
+msgstr "Перед надсиланням перевір, чи всі слова розпізнано правильно. Після надсилання текст не можна буде змінити. Чернетки не зберігаються."
+
+#: templates/lessons/retell.html
+msgid "Submit retelling"
+msgstr "Надіслати переказ"
+
+#: templates/lessons/retell.html
+msgid "Saving…"
+msgstr "Зберігаю…"
+
+#: templates/lessons/retell.html
+msgid "We couldn’t confirm that your retelling was saved. Keep this page open. Sign in and check the lesson in another tab. Submit again only if the retelling is missing."
+msgstr "Не вдалося підтвердити, що переказ збережено. Не закривай цю сторінку. В іншій вкладці увійди в обліковий запис і перевір, чи є переказ в уроці. Надішли його ще раз, лише якщо його там немає."
+
+#: templates/lessons/retell.html
+msgid "The text you submitted was saved. Your latest changes are still here. Submit again to save them as a new retelling."
+msgstr "Надісланий текст збережено. Останні зміни залишилися тут. Надішли ще раз, щоб зберегти їх як новий переказ."
+
+#: templates/lessons/retell.html
+msgid "Saved. Opening your retelling…"
+msgstr "Збережено. Відкриваю переказ…"
+
+#: templates/lessons/retelling.html templates/lessons/told.html
+msgid "Retelling"
+msgstr "Переказ"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Recall score: %(percent)s%%"
+msgstr "Результат переказу — %(percent)s%%"
+
+#: templates/lessons/retelling.html
+msgid "First retelling"
+msgstr "Перший переказ"
+
+#: templates/lessons/retelling.html
+msgid "Personal best"
+msgstr "Особистий рекорд"
+
+#: templates/lessons/retelling.html
+msgid "What you remembered"
+msgstr "Що залишилося в пам’яті"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s recalled"
+msgstr "відтворено: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s partial"
+msgstr "частково: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s missing"
+msgstr "пропущено: %(number)s"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "%(number)s contradicted"
+msgstr "суперечностей: %(number)s"
+
+#: templates/lessons/retelling.html
+msgid "Retelling complete!"
+msgstr "Переказ готовий!"
+
+#: templates/lessons/retelling.html
+msgid "First retelling with these key points."
+msgstr "Перший переказ із цими ключовими думками."
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Your best at the time was %(best)s%%"
+msgstr "Рекорд на той момент — %(best)s%%"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Previous best: %(best)s%%"
+msgstr "Попередній рекорд — %(best)s%%"
+
+#: templates/lessons/retelling.html
+msgid "For your first retelling"
+msgstr "За перший переказ"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "For improving from %(before)s%% to %(now)s%%"
+msgstr "За покращення з %(before)s%% до %(now)s%%"
+
+#: templates/lessons/retelling.html
+msgid "For a new XP record"
+msgstr "За рекордну кількість балів досвіду"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "For retelling after %(days)s day"
+msgid_plural "For retelling after %(days)s days"
+msgstr[0] "За повторення через %(days)s день"
+msgstr[1] "За повторення через %(days)s дні"
+msgstr[2] "За повторення через %(days)s днів"
+msgstr[3] "За повторення через %(days)s дні"
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "To earn XP for this chapter, you need at least %(percent)s%% before rounding."
+msgstr "Щоб отримати досвід за розділ, потрібно набрати щонайменше %(percent)s%% до округлення."
+
+#: templates/lessons/retelling.html
+msgid "Your XP total hasn’t changed."
+msgstr "Досвіду не додалося."
+
+#: templates/lessons/retelling.html
+msgid "If you contradict a key point or the AI suggests a correction, you can earn at most 7 XP for this retelling."
+msgstr "Якщо переказ суперечить ключовій думці або ШІ пропонує виправлення, за цей переказ можна отримати не більше ніж 7 балів досвіду."
+
+#: templates/lessons/retelling.html
+msgid "Your score is based only on the key points saved with this retelling. It doesn’t tell you how much of the whole chapter you remember or whether the key points are correct."
+msgstr "Під час підрахунку враховано лише ключові думки, збережені разом із цим переказом. Результат не показує, наскільки добре ти пам’ятаєш увесь розділ і чи правильні самі думки."
+
+#: templates/lessons/retelling.html
+msgid "You recalled all your key points."
+msgstr "Ти пам’ятаєш усі ключові думки."
+
+#: templates/lessons/retelling.html
+msgid "Try explaining the main idea with your own example."
+msgstr "Поясни головну думку на власному прикладі."
+
+#: templates/lessons/retelling.html
+msgid "Go through the whole lesson again, then retell it."
+msgstr "Повтори весь урок і знову перекажи його."
+
+#: templates/lessons/retelling.html
+msgid "Check the source where the key points and your retelling disagree."
+msgstr "Звір із джерелом ті місця, де переказ розходиться з ключовими думками."
+
+#: templates/lessons/retelling.html
+msgid "Review the points you missed or only partly recalled, then try again."
+msgstr "Повтори те, що в переказі пропущено або передано лише частково, і спробуй ще раз."
+
+#: templates/lessons/retelling.html
+#, python-format
+msgid "Start with “%(point)s”"
+msgstr "Почни з думки «%(point)s»"
+
+#: templates/lessons/retelling.html
+msgid "Save labels"
+msgstr "Зберегти позначки"
+
+#: templates/lessons/retelling.html
+msgid "Your retelling is saved. Reopen it when AI is available to check it."
+msgstr "Переказ збережено. Коли ШІ знову буде доступний, відкрий цей переказ для перевірки."
+
+#: templates/lessons/retelling.html
+msgid "Ask the AI again"
+msgstr "Запитати ШІ ще раз"
+
+#: templates/lessons/retelling.html
+msgid "Help the AI identify the source"
+msgstr "Допоможи ШІ визначити джерело"
+
+#: templates/lessons/retelling.html
+msgid "The AI doesn’t know this part well enough to judge your understanding."
+msgstr "ШІ недостатньо добре знає цю частину, щоб оцінити, наскільки правильно ти розумієш автора."
+
+#: templates/lessons/retelling.html
+msgid "If it’s on YouTube, add the video link. Otherwise, check the author, exact title and chapter or lesson. Save your changes, then reopen this retelling and try again."
+msgstr "Якщо відео є на YouTube, додай посилання. Інакше перевір ім’я автора, точну назву джерела та назву розділу або уроку. Збережи зміни, знову відкрий цей переказ і повтори перевірку."
+
+#: templates/lessons/retelling.html
+msgid "Living Ink couldn’t get subtitles from YouTube."
+msgstr "Не вдалося отримати субтитри з YouTube."
+
+#: templates/lessons/retelling.html
+msgid "Check the link, channel name and video title, or try again later."
+msgstr "Перевір посилання, назву каналу й назву відео або спробуй ще раз пізніше."
+
+#: templates/lessons/retelling.html
+msgid "The subtitles don’t give the AI enough information to judge your understanding. Check that the link opens the right video."
+msgstr "За цими субтитрами ШІ не може оцінити, наскільки добре ти розумієш автора. Перевір, чи веде посилання на потрібне відео."
+
+#: templates/lessons/retelling.html
+msgid "You can also add photos of your notes to the lesson and let the AI read them."
+msgstr "Ще можна додати до уроку фото нотаток, щоб ШІ їх прочитав."
+
+#: templates/lessons/retelling.html
+msgid "How well did you understand the author?"
+msgstr "Наскільки добре ти розумієш автора?"
+
+#: templates/lessons/retelling.html
+msgid "Let the AI check your retelling"
+msgstr "Нехай ШІ перевірить переказ"
+
+#: templates/lessons/retelling.html
+msgid "The AI first writes and saves key points without seeing your retelling. Then it checks your retelling against them and assesses your understanding of the author. It can make mistakes."
+msgstr "Спочатку ШІ сформулює й збереже ключові думки, не бачачи твого переказу. Потім порівняє з ними переказ і перевірить, як ти розумієш автора. ШІ може помилятися."
+
+#: templates/lessons/retelling.html
+msgid "Check with AI"
+msgstr "Перевірити за допомогою ШІ"
+
+#: templates/lessons/retelling.html
+msgid "The AI is checking…"
+msgstr "ШІ перевіряє…"
+
+#: templates/lessons/retelling.html
+msgid "Sends the source type, the author’s name, the source title, the chapter or lesson title and your full retelling."
+msgstr "Living Ink надішле тип джерела, ім’я автора, назву джерела, назву розділу або уроку й увесь переказ."
+
+#: templates/lessons/retelling.html
+msgid "The AI checks how well you understood the author and compares your retelling with the saved key points. It adds only the missing labels and keeps the ones you’ve chosen."
+msgstr "ШІ перевірить, як ти розумієш автора, і порівняє переказ зі збереженими ключовими думками. Твої позначки залишаться без змін. ШІ додасть лише ті, яких бракує."
+
+#: templates/lessons/retelling.html
+msgid "Sends the source type, the author’s name, the source title, the chapter or lesson title, your full retelling and all your saved key points."
+msgstr "Living Ink надішле тип джерела, ім’я автора, назву джерела, назву розділу або уроку, увесь переказ і всі збережені ключові думки."
+
+#: templates/lessons/retelling.html
+msgid "The AI also receives each key point’s number and a separate list of the numbers for points that still need a label."
+msgstr "ШІ також отримає номери всіх ключових думок і окремо — номери думок без позначок."
+
+#: templates/lessons/retelling.html
+msgid "Or compare them yourself"
+msgstr "Або порівняти самостійно"
+
+#: templates/lessons/retelling.html
+msgid "Your key points"
+msgstr "Твої ключові думки"
+
+#: templates/lessons/retelling.html
+msgid "Finish labelling your key points"
+msgstr "Вибери позначки для решти ключових думок"
+
+#: templates/lessons/retelling.html
+msgid "Compare with your key points"
+msgstr "Порівняй із ключовими думками"
+
+#: templates/lessons/retelling.html
+msgid "Points that still need a label come first. Compare each one with your retelling and choose a label."
+msgstr "Спочатку йдуть думки без позначки. Порівняй кожну з переказом і вибери позначку."
+
+#: templates/lessons/retelling.html
+msgid "Choose one label for each point based on what you said in your retelling."
+msgstr "Порівняй кожну ключову думку з переказом і вибери для неї одну позначку."
+
+#: templates/lessons/retelling.html
+msgid "Not finished. The score appears when every key point has a label."
+msgstr "Перевірку не завершено. Результат з’явиться, коли кожна ключова думка матиме позначку."
+
+#: templates/lessons/retelling.html
+msgid "What the labels mean"
+msgstr "Що означають позначки"
+
+#: templates/lessons/retelling.html
+msgid "Each label shows how fully you recalled a saved key point. A point marked “Partial” counts half as much as one marked “Recalled”."
+msgstr "Позначка показує, наскільки повно в переказі передано ключову думку. Під час підрахунку результату думка з позначкою «Частково» враховується наполовину."
+
+#: templates/lessons/retelling.html
+msgid "You got the main idea right, even if you used different words."
+msgstr "Суть передано правильно, навіть якщо іншими словами."
+
+#: templates/lessons/retelling.html
+msgid "You got part of it right but left out something important."
+msgstr "Частину передано правильно, але важливе пропущено."
+
+#: templates/lessons/retelling.html
+msgid "You didn’t mention the point."
+msgstr "Цієї думки в переказі немає."
+
+#: templates/lessons/retelling.html
+msgid "You said something that conflicts with the point. Choose this even if part was right, unless you clearly corrected yourself."
+msgstr "Сказане суперечить ключовій думці. Вибери цю позначку, навіть якщо частину думки передано правильно. Якщо в самому переказі помилку явно виправлено, це не суперечність."
+
+#: templates/lessons/retelling.html
+msgid "Your retelling and a saved key point disagree. Check the source to see which is right."
+msgstr "Переказ і збережена ключова думка суперечать одне одному. Звір їх із джерелом, щоб з’ясувати, де помилка."
+
+#: templates/lessons/retelling.html
+msgid "What to review"
+msgstr "Що повторити"
+
+#: templates/lessons/retelling.html
+msgid "Back to videos"
+msgstr "До відео"
+
+#: templates/lessons/retelling.html
+msgid "Back to course"
+msgstr "До курсу"
+
+#: templates/lessons/retelling.html
+msgid "Back to book"
+msgstr "До книжки"
+
+#: templates/lessons/retelling.html
+msgid "Delete retelling"
+msgstr "Видалити переказ"
+
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete the retelling"
+msgstr "Видалити переказ"
+
+#: templates/lessons/retelling_confirm_delete.html
+msgid "Delete this retelling?"
+msgstr "Видалити цей переказ?"
+
+#: templates/lessons/retelling_confirm_delete.html
+msgid "The retelling and its labels will be deleted. The lesson stays."
+msgstr "Переказ і позначки до нього буде видалено. Урок залишиться."
+
+#: templates/lessons/source.html
+msgid "My videos"
+msgstr "Мої відео"
+
+#: templates/lessons/source.html
+msgid "My lessons"
+msgstr "Мої уроки"
+
+#: templates/lessons/source.html
+msgid "My chapters"
+msgstr "Мої розділи"
+
+#: templates/lessons/source.html
+msgid "Add a video"
+msgstr "Додати відео"
+
+#: templates/lessons/source.html
+msgid "Add a lesson"
+msgstr "Додати урок"
+
+#: templates/lessons/source.html
+msgid "Best result"
+msgstr "Найкращий результат"
+
+#: templates/lessons/source.html
+msgid "Retold"
+msgstr "Є переказ"
+
+#: templates/lessons/source.html
+#, python-format
+msgid "Earlier lesson: %(title)s"
+msgstr "Попередній урок: %(title)s"
+
+#: templates/lessons/source.html
+msgid "Delete videos from the library"
+msgstr "Видалити відео з бібліотеки"
+
+#: templates/lessons/source.html
+msgid "Delete the course"
+msgstr "Видалити курс"
+
+#: templates/lessons/source.html
+msgid "Delete the book"
+msgstr "Видалити книжку"
+
+#: templates/lessons/standing.html
+msgid "Highest level"
+msgstr "Найвищий рівень"
+
+#: templates/lessons/standing.html
+#, python-format
+msgid "To reach %(name)s"
+msgstr "До рівня «%(name)s»"
+
+#: templates/lessons/study.html
+msgid "A reader at a desk. In the study:"
+msgstr "Читач за письмовим столом. У кабінеті:"
+
+#: templates/lessons/study.html
+msgid "A reader at a desk with a blank sheet of paper."
+msgstr "Читач за письмовим столом. Перед ним чистий аркуш паперу."
+
+#: templates/lessons/things.html
+msgid "My things"
+msgstr "Мої речі"
+
+#: templates/lessons/things.html
+#, python-format
+msgid "%(count)s of 12"
+msgstr "%(count)s із 12"
+
+#: templates/lessons/things.html
+msgid "All 12 in place"
+msgstr "Усі 12 на місці"
+
+#: templates/lessons/things.html
+msgid "How to get the others"
+msgstr "Як отримати решту"
+
+#: templates/lessons/things.html
+msgid "How to get things"
+msgstr "Як отримати речі"
+
+#: templates/lessons/understanding.html
+msgid "How you understood the author"
+msgstr "Як ти розумієш автора"
+
+#: templates/lessons/understanding.html
+msgid "The AI knows the source but is unsure exactly what this part covers."
+msgstr "ШІ знає джерело, але не впевнений, про що саме йдеться в цій частині."
+
+#: templates/lessons/understanding.html
+msgid "What to reconsider"
+msgstr "Що варто переосмислити"
+
+#: templates/lessons/understanding.html
+msgid "A question to think about"
+msgstr "Запитання для роздумів"
+
+#: templates/lessons/understanding.html
+msgid "The author’s main idea"
+msgstr "Головна думка автора"
+
+#: templates/lessons/understanding.html
+msgid "The AI knows this part of the source well."
+msgstr "Цю частину джерела ШІ знає добре."
+
+#: templates/lessons/understanding.html
+msgid "The AI based this judgement on the video’s subtitles, which can contain errors. This judgement doesn’t affect your recall score."
+msgstr "ШІ спирався на субтитри до відео. У них можуть бути помилки. Цей розбір не впливає на результат переказу."
+
+#: templates/lessons/understanding.html
+msgid "The AI answers from memory and can be wrong, especially about which ideas appear in which chapter. This judgement doesn’t affect your recall score."
+msgstr "ШІ відповідає з пам’яті й може помилятися, особливо коли вказує, з якого розділу взято певну думку. Цей розбір не впливає на результат переказу."
+
+#: templates/lessons/understanding.html
+#, python-format
+msgid "Answered by %(model)s"
+msgstr "Відповіла модель %(model)s"
+
+#: templates/lessons/win.html
+msgid "New thing"
+msgstr "Нова річ"
+
+#: templates/lessons/win.html
+msgid "New things"
+msgstr "Нові речі"
+
+#: templates/lessons/win.html
+msgid "To my study"
+msgstr "До мого кабінету"
+
+#: templates/lessons/xp.html
+msgid "Experience"
+msgstr "Досвід"
+
+#: templates/lessons/xp.html
+msgid "Total experience:"
+msgstr "Усього досвіду:"
+
+#: templates/lessons/xp.html
+msgid "Experience:"
+msgstr "Досвід:"
+
+#: templates/registration/login.html
+msgid "Sign in"
+msgstr "Увійти"

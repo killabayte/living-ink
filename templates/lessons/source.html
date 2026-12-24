@@ -17,7 +17,7 @@
     <h2>{% if kind == "video" %}{% translate "My videos" %}{% elif kind == "course" %}{% translate "My lessons" %}{% else %}{% translate "My chapters" %}{% endif %}</h2>
     <p class="hint">{% blocktranslate with mastered=source.mastered total=source.entries|length %}Mastered {{ mastered }} of {{ total }}{% endblocktranslate %}</p>
   </div>
-  <a class="add" href="{% url 'lesson-new' %}?source={{ source.lesson.pk|unlocalize }}">{% if kind == "video" %}{% translate "Add a video" %}{% elif kind == "course" %}{% translate "Add a part" %}{% else %}{% translate "Add a chapter" %}{% endif %}</a>
+  <a class="add" href="{% url 'lesson-new' %}?source={{ source.lesson.pk|unlocalize }}">{% if kind == "video" %}{% translate "Add a video" %}{% elif kind == "course" %}{% translate "Add a lesson" %}{% else %}{% translate "Add a chapter" %}{% endif %}</a>
 </div>
 <ol class="card list chapters">
   {% for entry in source.entries %}

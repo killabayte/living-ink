@@ -7,7 +7,7 @@ from youtube_transcript_api import YouTubeTranscriptApi
 
 SECONDS = 10
 MAX_CHARACTERS = 150_000  # about three hours of speech
-LANGUAGES = ("en", "ru", "uk")
+LANGUAGES = ("en", "uk", "ru")
 LINK = re.compile(
     r"(?:https?://)?(?:(?:www|m|music)\.)?"
     r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:\S*&)?v=|shorts/|live/|embed/))"

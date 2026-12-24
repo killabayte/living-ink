@@ -51,16 +51,24 @@ THINGS = [
     Thing("quill", _("Quill"), _("Earn XP for a retelling")),
     Thing("book", _("Notebook"), level=LEVELS[1]),
     Thing("specs", _("Round glasses"), level=LEVELS[2]),
-    Thing("lamp", _("Desk lamp"), _("Recall a chapter after 7 days")),
-    Thing("cup", _("Teacup"), _("Beat your chapter best by at least 3 XP")),
+    Thing(
+        "lamp", _("Desk lamp"), _("Retell a chapter from memory after at least 7 days")
+    ),
+    Thing(
+        "cup",
+        _("Cup of tea"),
+        _("Beat your personal best for a chapter by at least 3 XP"),
+    ),
     Thing("machine", _("Typewriter"), _("Earn 10 XP in one retelling before bonuses")),
-    Thing("clock", _("Wall clock"), _("Recall a chapter after 30 days")),
+    Thing(
+        "clock",
+        _("Wall clock"),
+        _("Retell a chapter from memory after at least 30 days"),
+    ),
     Thing(
         "books", _("Three-volume set"), _("Master three chapters from the same source")
     ),
-    Thing(
-        "globe", _("Globe"), _("Master a chapter each from a book, course and video")
-    ),
+    Thing("globe", _("Globe"), _("Master a book chapter, a course lesson and a video")),
     Thing("plant", _("Ivy"), level=LEVELS[3]),
     Thing("bow", _("Bow tie"), level=LEVELS[4]),
     Thing("view", _("Mountain view"), level=LEVELS[5]),

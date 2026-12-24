@@ -34,7 +34,7 @@
   {{ form.kind.as_field_group }}
   {% if form.link.value and not form.link.errors %}
   {% if form.source.errors or form.title.errors %}
-  <p class="hint">{% translate "Enter the channel in the author field and the video title in the lesson field." %}</p>
+  <p class="hint">{% translate "Enter the channel name in the field for the author and title, and the video title in the field for the chapter or lesson." %}</p>
   {% endif %}
   {% endif %}
   {{ form.source.as_field_group }}

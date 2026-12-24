@@ -68,8 +68,10 @@ def start(tmp_path):
     commands.mkdir()
     fakes = {
         "uv": 'echo "$LIVING_INK_HOSTS|$LIVING_INK_HOME$LIVING_INK_DEBUG|$*" >>"$NOTES"; '
-        'echo "$LIVING_INK_TIME_ZONE" >"$HOME/zone"',
+        'echo "$LIVING_INK_TIME_ZONE" >"$HOME/zone"; '
+        'echo "$LIVING_INK_CLI_LANGUAGE" >"$HOME/language"',
         "readlink": "echo /var/db/timezone/zoneinfo/Europe/Berlin",
+        "defaults": 'printf "(\\n    \\"$LANGUAGE\\",\\n    \\"ru-PL\\"\\n)\\n"',
         "caffeinate": 'echo "caffeinate $1" >>"$NOTES"',
         "networksetup": 'printf "Hardware Port: Wi-Fi\\nDevice: en7\\n"',
         "ipconfig": '[ "$2" = en7 ] && [ -n "$ADDRESS" ] && echo "$ADDRESS"',
@@ -78,7 +80,7 @@ def start(tmp_path):
         (commands / name).write_text(f"#!/bin/sh\n{body}\n")
         (commands / name).chmod(0o755)
 
-    def run(*arguments, address="192.0.2.7"):
+    def run(*arguments, address="192.0.2.7", language="en-PL"):
         notes = tmp_path / "notes"
         notes.write_text("")
         result = subprocess.run(
@@ -88,6 +90,7 @@ def start(tmp_path):
                 "PATH": f"{commands}:{os.environ['PATH']}",
                 "NOTES": str(notes),
                 "ADDRESS": address,
+                "LANGUAGE": language,
                 "LIVING_INK_DEBUG": "1",
             },
             capture_output=True,
@@ -123,10 +126,34 @@ def test_phone_mode_adds_the_wifi_address(start):
     assert "localhost,127.0.0.1,192.0.2.7|" in notes and "caffeinate -i" in notes
 
 
+@pytest.mark.parametrize(
+    ("first", "code", "words"),
+    [("en-PL", "en", "On this Mac"), ("uk-UA", "uk", "На цьому Mac")]
+    + [("ru", "ru", "На этом Mac"), ("pl-PL", "ru", "На этом Mac")],
+)
+def test_the_terminal_speaks_the_language_of_the_mac(
+    start, tmp_path, first, code, words
+):
+    result, _ = start("phone", language=first)
+    assert words in result.stdout and "http://192.0.2.7:8000" in result.stdout
+    assert (tmp_path / "language").read_text() == code + "\n"
+
+
 @pytest.mark.parametrize("arguments", [("phone",), ("else",)])
 def test_nothing_starts_without_wifi_or_with_a_wrong_word(start, arguments):
     result, notes = start(*arguments, address="")
     assert result.returncode == 1 and result.stderr and not notes
+
+
+def test_the_first_start_speaks_ukrainian(tmp_path):
+    (tmp_path / "backups").mkdir()
+    chosen = HOME | {"LIVING_INK_CLI_LANGUAGE": "uk"}
+    result = manage(tmp_path, "prepare", answers="anna\nshort\n", **chosen)
+    assert (
+        "Створи обліковий запис." in result.stdout
+        and "Ім’я користувача: " in result.stdout
+    )
+    assert "Пароль" in result.stderr and "password" not in result.stderr
 
 
 @pytest.fixture
@@ -139,7 +166,7 @@ def prepare(tmp_path):
         return result, sorted(path.name for path in folder.iterdir())
 
     result, names = run("anna\ncorrect horse battery\n")
-    assert "Created anna." in result.stdout and names == [], result.stderr
+    assert "Account anna created." in result.stdout and names == [], result.stderr
     return run
 
 

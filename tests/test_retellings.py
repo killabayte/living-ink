@@ -124,13 +124,13 @@ def test_score(client, lesson, counts, coverage, low, again, source):
     lesson.save()
     submit(client, lesson)
     page = label(client, Retelling.objects.get(), names)
-    assert f'"{coverage}% recall coverage"' in page.text  # said by a screen reader
+    assert f'"Recall score: {coverage}%"' in page.text  # said by a screen reader
     page = text_of(page)
     assert f" {coverage}% " in page
     for name, count in zip(LABELS, counts, strict=True):
         assert f"{count} {name}" in page
     assert (LOW in page) == low
-    assert ("Study again" in page) == again
+    assert ("What to review" in page) == again
     assert ("Check against the source" in page) == source
     assert ("You recalled all your key points." in page) == (coverage == 100)
 
@@ -148,16 +148,16 @@ def test_labels_can_be_finished_and_corrected_later(client, lesson):
     submit(client, lesson)
     retelling = Retelling.objects.get()
     page = label(client, retelling, ["recalled", "", "missing"])
-    assert "Not finished." in page.text and "recall coverage" not in page.text
+    assert "Not finished." in page.text and "Recall score" not in page.text
     assert page.text.count(" checked>") == 2
     lesson_page = text_of(client.get(lesson.get_absolute_url()))
     assert "Not finished · Continue labelling" in lesson_page
 
     page = label(client, retelling, ["recalled", "partial", "missing"])
-    assert "50% recall coverage" in page.text
-    assert "It doesn’t measure recall of the whole chapter" in page.text
+    assert "Recall score: 50%" in page.text
+    assert "It doesn’t tell you how much of the whole chapter you remember" in page.text
     page = label(client, retelling, ["recalled", "recalled", "partial"])
-    assert "83% recall coverage" in page.text
+    assert "Recall score: 83%" in page.text
     assert "83% · View result" in text_of(client.get(lesson.get_absolute_url()))
 
     page = label(client, retelling, ["recalled", "wrong", "missing"])

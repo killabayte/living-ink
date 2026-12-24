@@ -26,7 +26,7 @@
           <strong>{{ source.lesson.source }}</strong>
           <span class="contents">{{ source.lesson.get_kind_display }} · {% blocktranslate count number=source.lessons|length %}{{ number }} lesson{% plural %}{{ number }} lessons{% endblocktranslate %}</span>
         </span>
-        <span class="picked">{% translate "Items selected inside" %}</span>
+        <span class="picked">{% translate "Contains selected items" %}</span>
       </summary>
       <ul class="branches">
         {% for lesson in source.lessons %}
@@ -42,7 +42,7 @@
                 <strong>{{ lesson.title }}</strong>
                 <span class="contents">{% include "lessons/amounts.html" with told=told|length pages=pages|length %}</span>
               </span>
-              <span class="picked">{% translate "Items selected inside" %}</span>
+              <span class="picked">{% translate "Contains selected items" %}</span>
             </summary>
             <div class="parts">
               {% for one in told %}

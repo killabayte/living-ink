@@ -63,7 +63,7 @@ def transcript(language, is_generated, *parts):
     [
         ([("sq", False, "sq"), ("en-US", False, "a\nb", " c ")], "a b c"),
         ([("en", True, "machine"), ("ru", False, "people")], "people"),
-        ([("de", True, "de"), ("uk", True, "uk"), ("ru", True, "ru")], "ru"),
+        ([("de", True, "de"), ("ru", True, "ru"), ("uk", True, "uk")], "uk"),
         ([("ja", True, "ja")], "ja"),
         ([], None),
         ([("en", False, " ")], None),

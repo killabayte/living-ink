@@ -2,9 +2,12 @@
 
 > **Early stage.** The [system design](docs/SYSTEM-DESIGN.md) describes the first version. The skill map and the practice plans are earlier ideas and are on hold.
 
-**Write it down, retell it, see what you missed.** [Website](https://killabayte.github.io/living-ink/en/) · [Guide](https://killabayte.github.io/living-ink/en/guide.html) · [На русском](https://killabayte.github.io/living-ink/)
+**Write it down, retell it, see what you missed.** [Website](https://killabayte.github.io/living-ink/) ·
+[Guide](https://killabayte.github.io/living-ink/guide.html) ·
+[Інструкція](https://killabayte.github.io/living-ink/uk/guide.html) ·
+[Инструкция](https://killabayte.github.io/living-ink/ru/guide.html)
 
-Living Ink is a proposed SaaS for people who learn from books, courses and videos. The reader names a chapter or pastes a link to a video, and can photograph handwritten notes. Then they retell it from memory, by voice or by typing, and see which key points came back, which are missing and which they got wrong. They study the gaps and retell it again. Applying the knowledge is the fourth step, and how it should work is still open.
+Living Ink is a free, open-source application for the Mac that helps people remember what they learn from books, courses and videos. The reader names a chapter or pastes a video link and can add photos of handwritten notes. Then they retell the material from memory, by typing or dictating. Living Ink shows which key points they recalled, which they missed and which they got wrong. The library can remind them when to review a chapter. A hosted version and ways to help readers apply what they learn are still open design questions.
 
 *A line to test with readers* — “Turn what you read into who you become.”
 
@@ -51,13 +54,13 @@ cd ~/living-ink
 ./start
 ```
 
-`./start phone` makes Living Ink accessible over your Mac’s Wi-Fi network. The connection is not encrypted. Use this mode only on a trusted home network, use a password you don’t use anywhere else, and press `Ctrl+C` to stop Living Ink before changing networks. Sign out when you’re done. The [guide](https://killabayte.github.io/living-ink/en/guide.html) goes through the first lesson step by step, on a phone and on a computer. It also covers notes, dictation, labels, deleting, other models and what to do when something doesn't work.
+`./start phone` makes Living Ink accessible over your Mac’s Wi-Fi network. The connection is not encrypted. Use this mode only on a trusted home network, use a password you don’t use anywhere else, and press `Ctrl+C` to stop Living Ink before changing networks. Sign out when you’re done. The [guide](https://killabayte.github.io/living-ink/guide.html) goes through the first lesson step by step, on a phone and on a computer. It also covers notes, dictation, labels, deleting, other models and what to do when something doesn't work.
 
 **Your data** is in `~/Library/Application Support/Living Ink/`, not in this folder: the database, a secret key and `backups/`. Only your macOS account can open it.
 
 **Backups.** Initial setup makes no backup. After that, the first start of each day makes a checked copy. A start with pending migrations always makes a checked copy before applying them. One copy covers both cases. The last five copies are kept. Nothing is copied while the application keeps running, so the newest copy can be days old. The copies are on the same disk: if the Mac is lost or breaks, they are gone too. Now and then copy the newest file from `backups/` to an encrypted external disk. Do not copy the database itself while the application runs.
 
-**Restore a backup.** The [guide](https://killabayte.github.io/living-ink/en/guide.html#restore) has the commands. They put the present database aside, so you can check the restored one first.
+**Restore a backup.** The [guide](https://killabayte.github.io/living-ink/guide.html#restore) has the commands. They put the present database aside, so you can check the restored one first.
 
 ## Develop
 
@@ -79,14 +82,14 @@ uv run ruff format --check .
 docker build --tag living-ink . && scripts/smoke.sh living-ink
 ```
 
-The texts in the code are English. The Russian ones are in `config/locale/ru/LC_MESSAGES/django.po`. After changing a text, install GNU gettext, run these commands and commit both files:
+Write application text in English. The Ukrainian and Russian translations are in `config/locale/uk/LC_MESSAGES/django.po` and `config/locale/ru/LC_MESSAGES/django.po`. With GNU gettext installed, run the first command below, update both `django.po` files, then run the second command. Commit both `django.po` files and both compiled `django.mo` files.
 
 ```bash
-uv run python manage.py makemessages --locale ru --no-obsolete --no-wrap --add-location file --ignore .venv --ignore tests
-uv run python manage.py compilemessages --locale ru --ignore .venv
+uv run python manage.py makemessages --locale uk --locale ru --no-obsolete --no-wrap --add-location file --ignore .venv --ignore tests
+uv run python manage.py compilemessages --locale uk --locale ru --ignore .venv
 ```
 
-The website is the folder `site/`: plain pages in Russian and, under `en/`, in English. Change both together. After the merge, `make publish-site` puts them online.
+The website is in `site/`. English pages are at the root, Ukrainian pages in `uk/` and Russian pages in `ru/`. Update all three languages together. The files in `en/` redirect old English URLs. After merging, publish the site with `make publish-site`.
 
 Without `LIVING_INK_DEBUG=1` the application does not start until these are set. `./start` sets them for you.
 

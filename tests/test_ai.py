@@ -183,7 +183,7 @@ def test_ai_labels_what_the_reader_left_open(client, retelling, model):
     assert asked["to_label"] == [1, 3] and asked["retelling"] == TEXT
     assert (asked["source"], asked["part"]) == ("S", "T")
     assert labels(retelling) == ["recalled", "contradicted", "partial", "missing"]
-    assert "38% recall coverage" in page.text and "Check with AI" not in page.text
+    assert "Recall score: 38%" in page.text and "Check with AI" not in page.text
     assert "“a service FINDS pods by name.”" in page.text
     assert "By &lt;label&gt;." in page.text
 
@@ -217,7 +217,7 @@ def test_ai_judges_the_understanding_apart_from_the_score(client, retelling, mod
     model(checked())
     page = client.get(ask(client, retelling).url).text
     assert model.call()["data"]["to_label"] == [] and model.call()["count"] == 1
-    assert "100% recall coverage" in page and "Labels &lt;matter&gt;." in page
+    assert "Recall score: 100%" in page and "Labels &lt;matter&gt;." in page
     assert "“finds PODS by  name”" in page and "“services use labels”" in page
     assert "Invented." not in page and "Nothing quoted." not in page
     assert "Why labels?" in page and "answers from memory" in page
@@ -243,7 +243,7 @@ def test_ai_can_be_asked_again_about_a_source_it_did_not_know(
         "no_subtitles": False,
     }
     assert "doesn’t know this part" in page and "author’s main idea" not in page
-    assert "0% recall coverage" in page and "Check with AI" in page
+    assert "Recall score: 0%" in page and "Check with AI" in page
     model(checked(view=VIEW | {"knowledge": "roughly", "corrections": []}))
     page = client.get(ask(client, retelling).url).text
     assert "unsure exactly what this part covers" in page
@@ -401,8 +401,9 @@ def test_the_call_gets_only_what_it_needs(client, lesson, model, monkeypatch, se
 
 def test_the_page_names_the_model_and_the_company(client, retelling, model, settings):
     page = client.get(retelling.get_absolute_url()).text
-    names = f"{settings.AI.company} gets it through your {settings.AI.account} account"
-    assert f"{names}, and {settings.AI.name} answers." in page
+    company, account = settings.AI.company, settings.AI.account
+    assert f"{company} receives the data through your {account} account." in page
+    assert f"{settings.AI.name} responds." in page
     model(checked(*ALL))
     assert (
         f"Answered by {settings.AI.name}" in client.get(ask(client, retelling).url).text
@@ -497,7 +498,7 @@ def test_the_ai_writes_the_points_of_the_first_retelling(client, bare, told, two
     assert [point["text"] for point in data["points"]] == SAVED
     bare.refresh_from_db()
     assert bare.points == SAVED and labels(told) == ["missing"] * 3
-    assert "0% recall coverage" in client.get(told.get_absolute_url()).text
+    assert "Recall score: 0%" in client.get(told.get_absolute_url()).text
 
     # The next retelling is compared with the same points, by one call.
     asked = two(checked(*verdicts))
@@ -588,7 +589,7 @@ def test_a_check_in_another_tab_is_not_overwritten(client, bare, told, two):
         return {"knowledge": "well", "points": NEW}
 
     two(late)
-    assert "100% recall coverage" in ask(client, told).text
+    assert "Recall score: 100%" in ask(client, told).text
     told.refresh_from_db()
     assert told.points == done
 

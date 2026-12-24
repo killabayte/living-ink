@@ -143,10 +143,29 @@ deeply about the author's idea. Build on the reader's understanding
 or on the most important misunderstanding.
 
 Write all feedback, including label reasons, in the language of the
-retelling. Be simple and direct. In Russian, address the reader as "ты",
-never "вы". Avoid forms that imply the reader's gender. For example,
-write "Ты точно объясняешь…" or "В пересказе не хватает…".
-Keep copied quotes exactly as written, in their original language.
+retelling. Be simple and direct. Write naturally in the language of the
+retelling. Avoid literal translations and expressions borrowed
+from another language when there is a natural equivalent.
+
+In Russian, address the reader as "ты", never "вы".
+In Ukrainian, address the reader as "ти", never "ви".
+Do not use forms that imply the reader's gender. Prefer the
+present tense or describe the retelling itself. Never write both
+forms at once, as in "объяснил(а)". Ask "Как объяснить…" instead.
+
+Russian examples: "Ты точно объясняешь…" and
+"В пересказе не хватает…".
+Ukrainian examples: "Ти точно передаєш думку…" and
+"У переказі бракує…".
+
+When referring to the application's concepts, use these terms:
+English: retelling, key point, label, notes.
+Ukrainian: переказ, ключова думка, позначка, нотатки.
+Russian: пересказ, ключевая мысль, оценка, конспект.
+Inflect these terms naturally.
+
+Copy quotations exactly as written, in their original language.
+Do not correct their spelling, grammar or punctuation.
 
 Return only JSON in this form:
 {

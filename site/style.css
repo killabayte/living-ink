@@ -100,12 +100,17 @@ header a, footer a {
   font-weight: 700;
 }
 .brand img { width: 1.32em }
-header [hreflang], footer [hreflang] { color: var(--gold) }
-header [hreflang]::before, footer [hreflang]::before {
+header .brand, footer .brand { margin-inline-end: auto }
+.languages a { color: var(--gold) }
+.languages a:first-child::before {
   content: "";
   height: 1.15em;
-  border-left: 1px solid var(--rule);
-  margin-right: clamp(.8rem, 2.7vw, 2.4rem);
+  border-inline-start: 1px solid var(--rule);
+  margin-inline-end: .75rem;
+}
+@media (max-width: 36rem) {
+  .languages { flex-basis: 100%; justify-content: center }
+  .languages a:first-child::before { display: none }
 }
 header a:hover, footer a:hover { text-decoration: underline }
 header .extra { display: none }
@@ -497,7 +502,6 @@ details + p { margin-top: 1.5rem }
 }
 @media (max-width: 22rem) {
   .button svg { display: none }
-  header [hreflang]::before, footer [hreflang]::before { display: none }
   header nav, footer nav { gap: .75rem }
   .actions { gap: .8rem }
 }
@@ -529,6 +533,7 @@ details + p { margin-top: 1.5rem }
     margin-left: -.035em;
   }
   .hero:lang(en) h1 { font-size: min(4.75vw, 4.05rem) }
+  .hero:lang(uk) h1 { font-size: min(5.1vw, 4.35rem) }
   .hero > img {
     grid-area: 1 / 2 / -1 / 3;
     width: 104%;
