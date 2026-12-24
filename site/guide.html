@@ -388,7 +388,52 @@
           <p>Для работы через Codex замени <code>sonnet</code> на <code>astra</code>, <code>terra</code> или <code>luna</code>. Понадобятся команда <code>codex</code> и аккаунт OpenAI. При нажатии кнопки с ИИ данные получит OpenAI.</p>
           <h3 id="backup">Резервные копии</h3>
           <p>При самом первом запуске резервной копии ещё нет. При следующих запусках Living Ink делает копию базы данных, если за сегодня копии ещё нет или предстоит обновление структуры базы. Последние пять копий хранятся в папке <code>~/Library/Application Support/Living Ink/backups</code> на том же диске, что и записи. Изменения после создания копии в неё не попадут. На случай поломки диска время от времени копируй самый свежий файл на зашифрованный внешний диск.</p>
-          <p><a href="https://github.com/killabayte/living-ink#run-it-on-your-mac">Как восстановить данные из копии</a> — пошаговая инструкция на английском в README на GitHub.</p>
+          <h3 id="restore">Восстановить записи из копии</h3>
+          <p>После восстановления записи будут такими, какими они были на момент создания копии. Все последующие изменения пропадут. Если с тех пор какие-то записи из копии были удалены, они появятся снова.</p>
+          <ol>
+            <li>Останови Living Ink. Для этого в окне «Терминала», где работает приложение, нажми <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd>.</li>
+            <li>
+              <p>Если нужная копия на другом диске, сначала скопируй её в папку <code>~/Library/Application Support/Living Ink/backups</code>. Оставь исходный файл на другом диске. Выполни команду ниже, чтобы увидеть список копий. Имя каждого файла начинается с даты и времени. Самая свежая копия — последняя в списке. Если список пуст, дальше не продолжай.</p>
+              <pre><code tabindex="0">ls -1 "$HOME/Library/Application Support/Living Ink/backups" | grep '\.sqlite3$'</code></pre>
+            </li>
+            <li>
+              <p>Вставь строку ниже в то же окно «Терминала». Вместо <code>ИМЯ</code> подставь имя файла из списка целиком, вместе с <code>.sqlite3</code>. Например, <code>copy=2026-12-24-093000-123456.sqlite3</code>. Вокруг знака <code>=</code> не должно быть пробелов. Нажми <kbd>Return</kbd>. Снова появится приглашение к вводу без каких-либо сообщений.</p>
+              <pre><code tabindex="0">copy=ИМЯ</code></pre>
+            </li>
+            <li>
+              <p>Скопируй весь блок ниже, вставь его в то же окно «Терминала» и нажми <kbd>Return</kbd>. Команда переместит текущие записи в папку <code>before-restore</code> и восстановит записи из копии.</p>
+              <pre><code tabindex="0">(
+    set -e
+    cd "$HOME/Library/Application Support/Living Ink"
+    if [ ! -f "backups/$copy" ] || [ ! -s "backups/$copy" ] ||
+       [ "${copy%.sqlite3}" = "$copy" ]; then
+        echo "Проверь имя файла. Ничего не изменилось."
+        exit 1
+    fi
+    mkdir before-restore
+    cp "backups/$copy" before-restore/replacement
+    for file in living-ink.sqlite3 living-ink.sqlite3-wal \
+                living-ink.sqlite3-shm living-ink.sqlite3-journal secret-key
+    do
+        if [ -e "$file" ]; then
+            mv "$file" before-restore/
+        fi
+    done
+    mv before-restore/replacement living-ink.sqlite3
+    echo "Записи восстановлены."
+)</code></pre>
+              <p>Переходи к следующему шагу, только если после закрывающей скобки <code>)</code> на отдельной строке появилось сообщение <code>Записи восстановлены.</code> Если «Терминал» просит проверить имя файла, повтори шаги 2–4. При любой другой ошибке не запускай Living Ink и обратись за помощью. Сохрани папку <code>before-restore</code>, даже если «Терминал» сообщает, что она уже существует.</p>
+            </li>
+            <li>
+              <p>Запусти Living Ink на Mac и войди снова. Во всех браузерах потребуется заново войти в аккаунт. Введи пароль, который действовал на момент создания копии.</p>
+              <pre><code tabindex="0">cd ~/living-ink &amp;&amp; ./start</code></pre>
+            </li>
+            <li>
+              <p>Проверь уроки, фото и пересказы. Снова удали записи, которые вернулись из копии и больше тебе не нужны. Если чего-то не хватает или что-то не так, сохрани папку <code>before-restore</code>.</p>
+              <p>Когда убедишься, что прежние записи больше не нужны, открой Finder, нажми <kbd>⇧</kbd>&nbsp;+&nbsp;<kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>G</kbd>, вставь <code>~/Library/Application Support/Living Ink</code> и нажми <kbd>Return</kbd>. Перемести в Корзину только папку <code>before-restore</code>.</p>
+              <p>Чтобы снова пользоваться Living Ink на телефоне, <a href="#start">включи доступ с телефона</a> и заново войди в аккаунт.</p>
+            </li>
+          </ol>
         </section>
 
         <section id="help">

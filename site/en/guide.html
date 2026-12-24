@@ -388,7 +388,52 @@
           <p>To use Codex, replace <code>sonnet</code> with <code>astra</code>, <code>terra</code> or <code>luna</code>. You’ll need the <code>codex</code> command and an OpenAI account. With these models, pressing an AI button sends the data to OpenAI.</p>
           <h3 id="backup">Backups</h3>
           <p>There’s no backup on the very first start. On subsequent starts, Living Ink backs up the database if there’s no backup for today or if the database structure needs updating. It keeps the five most recent backups in <code>~/Library/Application Support/Living Ink/backups</code> on the same drive as your records. A backup doesn’t include changes made after it was created. To protect against drive failure, regularly copy the newest backup to an encrypted external drive.</p>
-          <p>For step-by-step instructions, see <a href="https://github.com/killabayte/living-ink#run-it-on-your-mac">how to restore a backup</a> in the GitHub README.</p>
+          <h3 id="restore">Restore a backup</h3>
+          <p>Living Ink will go back to the way it was when the backup was made. Later changes will be lost. Records that were in the backup and that you’ve since deleted will come back.</p>
+          <ol>
+            <li>Stop Living Ink. In the Terminal window where it’s running, press <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>C</kbd>.</li>
+            <li>
+              <p>If the backup is on another drive, first copy it to <code>~/Library/Application Support/Living Ink/backups</code>. Leave the original on the other drive. Run the command below to list the backups. Each filename starts with the date and time, and the newest backup is last. If the list is empty, stop here.</p>
+              <pre><code tabindex="0">ls -1 "$HOME/Library/Application Support/Living Ink/backups" | grep '\.sqlite3$'</code></pre>
+            </li>
+            <li>
+              <p>Paste the line below into the same Terminal window. Replace <code>NAME</code> with the filename from the list, including <code>.sqlite3</code>. For example, <code>copy=2026-12-24-093000-123456.sqlite3</code>. Leave no spaces around <code>=</code>. Press <kbd>Return</kbd>. The prompt will appear again without a message.</p>
+              <pre><code tabindex="0">copy=NAME</code></pre>
+            </li>
+            <li>
+              <p>Copy the entire block below, paste it into the same Terminal window and press <kbd>Return</kbd>. The command moves your current records to a folder called <code>before-restore</code> and restores the backup.</p>
+              <pre><code tabindex="0">(
+    set -e
+    cd "$HOME/Library/Application Support/Living Ink"
+    if [ ! -f "backups/$copy" ] || [ ! -s "backups/$copy" ] ||
+       [ "${copy%.sqlite3}" = "$copy" ]; then
+        echo "Check the backup filename. Nothing has changed."
+        exit 1
+    fi
+    mkdir before-restore
+    cp "backups/$copy" before-restore/replacement
+    for file in living-ink.sqlite3 living-ink.sqlite3-wal \
+                living-ink.sqlite3-shm living-ink.sqlite3-journal secret-key
+    do
+        if [ -e "$file" ]; then
+            mv "$file" before-restore/
+        fi
+    done
+    mv before-restore/replacement living-ink.sqlite3
+    echo "Restore complete."
+)</code></pre>
+              <p>Continue only if <code>Restore complete.</code> appears on a line of its own after the closing <code>)</code>. If Terminal tells you to check the filename, repeat steps 2–4. For any other error, leave Living Ink stopped and get help. Keep the <code>before-restore</code> folder, even if Terminal says it already exists.</p>
+            </li>
+            <li>
+              <p>Start Living Ink on your Mac and sign in again. All browsers have been signed out. Use the password you had when the backup was made.</p>
+              <pre><code tabindex="0">cd ~/living-ink &amp;&amp; ./start</code></pre>
+            </li>
+            <li>
+              <p>Check your lessons, photos and retellings. Delete any records that came back and that you no longer want. If anything is missing or looks wrong, keep the <code>before-restore</code> folder.</p>
+              <p>Once you’re sure you no longer need the previous records, open Finder, press <kbd>⇧</kbd>&nbsp;+&nbsp;<kbd>⌘</kbd>&nbsp;+&nbsp;<kbd>G</kbd>, paste <code>~/Library/Application Support/Living Ink</code> and press <kbd>Return</kbd>. Move only the <code>before-restore</code> folder to the Trash.</p>
+              <p>To use Living Ink on your phone again, follow the <a href="#start">instructions for phone access</a> and sign in again.</p>
+            </li>
+          </ol>
         </section>
 
         <section id="help">
